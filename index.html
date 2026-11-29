@@ -1988,7 +1988,12 @@ function customCollectionConfirm(msg) {
 
 
     // সাধারণ Confirm Dialog: Logout ও অন্যান্য সাধারণ নিশ্চিতকরণের জন্য
-    function customConfirm(msg) {
+    function customConfirm(msg, options = {}) {
+        const dialogTitle = options.title || "নিশ্চিত করুন";
+        const dialogSubtitle = options.subtitle || "আপনি কি এই কাজটি সম্পন্ন করতে চান?";
+        const dialogIcon = options.icon || "✓";
+        const confirmText = options.confirmText || "নিশ্চিত করুন";
+        const confirmColor = options.confirmColor || "linear-gradient(135deg,#0b2545,#1e40af)";
         return new Promise((resolve) => {
             const overlay = document.createElement('div');
 
@@ -2041,14 +2046,14 @@ function customCollectionConfirm(msg) {
                         align-items:center;
                         justify-content:center;
                         font-size:24px;
-                    ">↪</div>
+                    ">${dialogIcon}</div>
 
                     <div style="font-size:18px;font-weight:700;">
-                        লগ আউট নিশ্চিত করুন
+                        ${dialogTitle}
                     </div>
 
                     <div style="font-size:12px;opacity:.85;margin-top:5px;">
-                        আপনি কি আপনার অ্যাকাউন্ট থেকে বের হতে চান?
+                        ${dialogSubtitle}
                     </div>
                 </div>
 
@@ -2077,11 +2082,11 @@ function customCollectionConfirm(msg) {
                         padding:12px;
                         border:0;
                         border-radius:11px;
-                        background:linear-gradient(135deg,#dc2626,#b91c1c);
+                        background:${confirmColor};
                         color:white;
                         font-size:14px;
                         font-weight:700;
-                    ">লগ আউট</button>
+                    ">${confirmText}</button>
                 </div>
             `;
 
@@ -2676,7 +2681,13 @@ function customCollectionConfirm(msg) {
     }
 
     async function logout() { 
-        if (await customConfirm("আপনি কি নিশ্চিতভাবে লগ আউট করতে চান?")) { 
+        if (await customConfirm("আপনি কি নিশ্চিতভাবে লগ আউট করতে চান?", {
+            title: "লগ আউট নিশ্চিত করুন",
+            subtitle: "আপনি কি আপনার অ্যাকাউন্ট থেকে বের হতে চান?",
+            icon: "↪",
+            confirmText: "লগ আউট",
+            confirmColor: "linear-gradient(135deg,#dc2626,#b91c1c)"
+        })) { 
             localStorage.setItem('isLoggedIn', 'false');
             isAdminMode = false; curId = "";
             suppressAccountSheet = false;
@@ -3926,7 +3937,13 @@ if (!confirmCollection) {
             const approvedMatches = (window.allApprovedTrxMap && window.allApprovedTrxMap[trxKey]) ? window.allApprovedTrxMap[trxKey] : [];
             if (approvedMatches.length > 0) {
                 toggleLoader(false);
-                const ok = await customConfirm(`⚠️ সতর্কতা: এই TrxID (${txCheck.trx}) দিয়ে আগেই একটি পেমেন্ট অ্যাপ্রুভ করা আছে (ID: ${approvedMatches[0].user_id})! তবুও কি অ্যাপ্রুভ করতে চান?`);
+                const ok = await customConfirm(`⚠️ সতর্কতা: এই TrxID (${txCheck.trx}) দিয়ে আগেই একটি পেমেন্ট অ্যাপ্রুভ করা আছে (ID: ${approvedMatches[0].user_id})! তবুও কি অ্যাপ্রুভ করতে চান?`, {
+                    title: "ফান্ড রিকোয়েস্ট অনুমোদন",
+                    subtitle: "পেমেন্টের তথ্য যাচাই করে অনুমোদন নিশ্চিত করুন",
+                    icon: "৳",
+                    confirmText: "অনুমোদন করুন",
+                    confirmColor: "linear-gradient(135deg,#059669,#047857)"
+                });
                 if (!ok) return;
                 toggleLoader(true);
             }
