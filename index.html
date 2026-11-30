@@ -771,6 +771,65 @@
         .bottom-nav { height: 58px; border-radius: 18px; }
         .nav-item { height: 44px; font-size: 9.5px; }
         .nav-item i, #nav-historyPage i { font-size: 15.5px !important; }
+    
+        /* ==================== SCREENSHOT STYLE BANGLA DATE CALENDAR ==================== */
+        .sj-date-field{
+            width:100%; min-height:46px; margin:6px 0; padding:10px 14px;
+            display:flex; align-items:center; justify-content:space-between;
+            background:#fff; border:1.5px solid var(--sk-border); border-radius:12px;
+            color:var(--sk-text-main); font-size:14px; font-weight:700; cursor:pointer;
+        }
+        .sj-date-field i{color:var(--sk-primary);font-size:16px}
+        .sj-calendar-backdrop{
+            position:fixed; inset:0; z-index:100020; display:none;
+            align-items:center; justify-content:center; padding:18px;
+            background:rgba(15,23,42,.48); backdrop-filter:blur(7px);
+            -webkit-backdrop-filter:blur(7px);
+        }
+        .sj-calendar-backdrop.open{display:flex}
+        .sj-calendar-modal{
+            width:min(100%,620px); background:#fff; border:1px solid #e2e8f0;
+            border-radius:38px; padding:30px 32px 28px;
+            box-shadow:0 20px 55px rgba(7,25,48,.25);
+        }
+        .sj-calendar-head{display:grid;grid-template-columns:74px 1fr 74px;align-items:center;gap:12px;margin-bottom:30px}
+        .sj-calendar-head strong{text-align:center;font-size:26px;font-weight:800;color:#0b2545}
+        .sj-cal-nav{
+            width:74px;height:74px;border:1px solid #dbe3ed;border-radius:22px;
+            background:#f1f5f9;color:#0b2545;font-size:30px;cursor:pointer;
+            display:flex;align-items:center;justify-content:center;
+        }
+        .sj-cal-weekdays,.sj-cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+        .sj-cal-weekdays{margin-bottom:18px}
+        .sj-cal-weekdays span{text-align:center;color:#64748b;font-size:17px;font-weight:800}
+        .sj-cal-day{
+            min-width:0;aspect-ratio:1/1;border:1px solid transparent;border-radius:22px;
+            background:#f1f5f9;color:#111827;font-size:21px;font-weight:800;cursor:pointer;
+        }
+        .sj-cal-day:active{transform:scale(.96)}
+        .sj-cal-day.selected{background:#0b2545;color:#fff;border:2px solid #0f9b8e;box-shadow:0 0 0 1px rgba(15,155,142,.15)}
+        .sj-cal-day.today:not(.selected){border:2px solid #0f9b8e;color:#047857}
+        .sj-cal-day.empty{visibility:hidden;pointer-events:none}
+        .sj-calendar-actions{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:14px}
+        .sj-cal-action{
+            min-height:76px;padding:12px 25px;border:0;border-radius:22px;
+            font-family:inherit;font-size:22px;font-weight:800;cursor:pointer
+        }
+        .sj-cal-close{background:#e2e8f0;color:#0b2545}
+        .sj-cal-today{background:#0f766e;color:#fff}
+        @media(max-width:420px){
+            .sj-calendar-modal{padding:20px 16px 18px;border-radius:30px}
+            .sj-calendar-head{grid-template-columns:58px 1fr 58px;gap:8px;margin-bottom:22px}
+            .sj-calendar-head strong{font-size:21px}
+            .sj-cal-nav{width:58px;height:58px;border-radius:18px;font-size:26px}
+            .sj-cal-weekdays,.sj-cal-days{gap:7px}
+            .sj-cal-weekdays{margin-bottom:13px}
+            .sj-cal-weekdays span{font-size:14px}
+            .sj-cal-day{border-radius:16px;font-size:17px}
+            .sj-calendar-actions{margin-top:20px}
+            .sj-cal-action{min-height:60px;padding:10px 18px;border-radius:18px;font-size:18px}
+        }
+
     </style>
 </head>
 <body>
@@ -1108,7 +1167,11 @@
             <div style="background:#e0f2fe; color:#0369a1; padding:12px; border-radius:12px; margin-bottom:14px; font-size:12px; text-align:center; border: 1px dashed #7dd3fc;">
                 <b>বিকাশ/নগদ: <span id="dispPayNum">01675564435</span></b><br><b>পার্সোনাল নাম্বার</b>
             </div>
-            <label style="font-size:11px; font-weight:bold;">জমার তারিখ:</label> <input type="date" id="fDate">
+            <label style="font-size:11px; font-weight:bold;">জমার তারিখ:</label>
+            <input type="hidden" id="fDate">
+            <div class="sj-date-field" id="fDateDisplay" role="button" tabindex="0" onclick="openSjCalendar('fDate')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSjCalendar('fDate')}">
+                <span class="sj-date-value">তারিখ নির্বাচন করুন</span><i class="fas fa-calendar-alt"></i>
+            </div>
             <label style="font-size:11px; font-weight:bold;">টাকার পরিমাণ:</label> <input type="number" id="fAmt" placeholder="৳ 0.00" oninput="toggleCopyNumber()">
             
             <div id="copyNumberContainer" style="display: none; background: #f8fafc; border: 1.5px dashed #cbd5e1; padding: 14px; border-radius: 14px; margin: 12px 0; text-align: center;">
@@ -1511,7 +1574,11 @@
 
             <div style="background: #ffffff; border: 1.5px solid #fed7aa; padding: 12px; border-radius: 14px; margin-bottom: 14px;">
                 <h4 style="margin: 0 0 8px 0; color: var(--sk-primary); font-size: 12.5px;"><i class="fas fa-plus-circle"></i> সরাসরি ফান্ড জমা দিন</h4>
-                <label style="font-size:11px; font-weight:bold;">জমার তারিখ:</label> <input type="date" id="colDate" style="padding: 8px;">
+                <label style="font-size:11px; font-weight:bold;">জমার তারিখ:</label>
+                <input type="hidden" id="colDate">
+                <div class="sj-date-field" id="colDateDisplay" role="button" tabindex="0" onclick="openSjCalendar('colDate')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSjCalendar('colDate')}">
+                    <span class="sj-date-value">তারিখ নির্বাচন করুন</span><i class="fas fa-calendar-alt"></i>
+                </div>
                 <label style="font-size:11px; font-weight:bold;">টাকার পরিমাণ (৳):</label> <input type="number" id="colAmt" placeholder="৳ 0.00" style="padding: 8px;">
                 <label style="font-size:11px; font-weight:bold;">মাধ্যম:</label>
                 <select id="colMethod" style="padding: 8px;">
@@ -2505,6 +2572,7 @@ function customCollectionConfirm(msg) {
         if (mm < 10) mm = '0' + mm;
         document.getElementById('fDate').value = `${yyyy}-${mm}-${dd}`;
         document.getElementById('colDate').value = `${yyyy}-${mm}-${dd}`;
+        updateSjDateDisplays();
     }
 
     function toggleMonthChip(element) {
@@ -2604,6 +2672,58 @@ function customCollectionConfirm(msg) {
 
     function filterHistory() { renderHistory(); }
 
+    // Pending registration approval dialog
+    function showApprovalDialog() {
+        const overlay = document.createElement('div');
+
+        overlay.style.cssText = `
+            position:fixed;
+            inset:0;
+            z-index:999999;
+            background:rgba(0,0,0,0.65);
+            backdrop-filter:blur(5px);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:18px;
+        `;
+
+        overlay.innerHTML = `
+            <div style="
+                width:100%;
+                max-width:360px;
+                background:var(--card-bg,#fff);
+                color:var(--text-color,#111827);
+                border-radius:20px;
+                padding:25px 20px;
+                text-align:center;
+                box-shadow:0 15px 45px rgba(0,0,0,.25);
+            ">
+                <div style="font-size:42px;margin-bottom:12px;">⏳</div>
+                <div style="font-size:19px;font-weight:700;margin-bottom:12px;">
+                    অনুমোদনের অপেক্ষায়
+                </div>
+                <div style="font-size:15px;line-height:1.7;margin-bottom:22px;">
+                    অ্যাডমিন অনুমোদনের পর লগইন করতে পারবেন।
+                </div>
+                <button id="approvalOk" style="
+                    width:100%;
+                    padding:13px;
+                    border:0;
+                    border-radius:12px;
+                    background:linear-gradient(135deg,#4338ca,#6366f1);
+                    color:white;
+                    font-size:15px;
+                    font-weight:700;
+                    cursor:pointer;
+                ">ঠিক আছে</button>
+            </div>
+        `;
+
+        document.body.appendChild(overlay);
+        overlay.querySelector('#approvalOk').onclick = () => overlay.remove();
+    }
+
     async function login() {
         const id = document.getElementById('lId').value.trim();
         const pass = document.getElementById('lPass').value;
@@ -2638,7 +2758,7 @@ function customCollectionConfirm(msg) {
                         checkAndPromptSavePassword(id, pass, u.name || "মেম্বার", u.avatar_url || "");
                     }, 350);
                 } else {
-                    customAlert("আপনার একাউন্টটি এখনও অনুমোদনের অপেক্ষায় আছে!");
+                    showApprovalDialog();
                 }
             } else {
                 customAlert("ভুল পাসওয়ার্ড!");
@@ -5521,6 +5641,99 @@ if (!confirmCollection) {
     }
 
     document.addEventListener('DOMContentLoaded', initDateWiseStmtInputs);
+</script>
+
+<script>
+/* Screenshot-matched Bengali calendar: only replaces the two fund-date pickers. */
+(function(){
+    const sjMonths = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+    const sjWeekdays = ['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'];
+    let sjTarget = 'fDate', sjViewYear = new Date().getFullYear(), sjViewMonth = new Date().getMonth();
+
+    function sjPad(n){ return String(n).padStart(2,'0'); }
+    function sjISO(d){ return d.getFullYear()+'-'+sjPad(d.getMonth()+1)+'-'+sjPad(d.getDate()); }
+    function sjDisplay(iso){
+        if(!iso) return 'তারিখ নির্বাচন করুন';
+        const a=iso.split('-'); return a.length===3 ? a[2]+'/'+a[1]+'/'+a[0] : iso;
+    }
+    window.updateSjDateDisplays = function(){
+        ['fDate','colDate'].forEach(id=>{
+            const input=document.getElementById(id), box=document.querySelector('#'+id+'Display .sj-date-value');
+            if(input && box) box.textContent=sjDisplay(input.value);
+        });
+    };
+    window.openSjCalendar = function(target){
+        sjTarget=target;
+        const input=document.getElementById(target);
+        const val=input && input.value ? input.value : sjISO(new Date());
+        const parts=val.split('-').map(Number);
+        sjViewYear=parts[0] || new Date().getFullYear();
+        sjViewMonth=(parts[1] ? parts[1]-1 : new Date().getMonth());
+        document.getElementById('sjCalendarBackdrop').classList.add('open');
+        document.body.style.overflow='hidden';
+        renderSjCalendar();
+    };
+    window.closeSjCalendar = function(){
+        document.getElementById('sjCalendarBackdrop').classList.remove('open');
+        document.body.style.overflow='';
+    };
+    window.changeSjCalendarMonth = function(delta){
+        const d=new Date(sjViewYear,sjViewMonth+delta,1);
+        sjViewYear=d.getFullYear(); sjViewMonth=d.getMonth(); renderSjCalendar();
+    };
+    window.chooseSjCalendarDate = function(day){
+        const d=new Date(sjViewYear,sjViewMonth,day);
+        const input=document.getElementById(sjTarget);
+        if(input) input.value=sjISO(d);
+        updateSjDateDisplays();
+        closeSjCalendar();
+    };
+    window.chooseSjToday = function(){
+        const d=new Date();
+        sjViewYear=d.getFullYear(); sjViewMonth=d.getMonth();
+        chooseSjCalendarDate(d.getDate());
+    };
+    function renderSjCalendar(){
+        const title=document.getElementById('sjCalendarMonthTitle');
+        const days=document.getElementById('sjCalendarDays');
+        if(!title || !days) return;
+        title.textContent=sjMonths[sjViewMonth]+' '+sjViewYear;
+        const first=new Date(sjViewYear,sjViewMonth,1).getDay();
+        const total=new Date(sjViewYear,sjViewMonth+1,0).getDate();
+        const selected=(document.getElementById(sjTarget)||{}).value || '';
+        const today=sjISO(new Date());
+        let html='';
+        for(let i=0;i<first;i++) html+='<button type="button" class="sj-cal-day empty" tabindex="-1"></button>';
+        for(let day=1;day<=total;day++){
+            const iso=sjViewYear+'-'+sjPad(sjViewMonth+1)+'-'+sjPad(day);
+            const cls=['sj-cal-day'];
+            if(iso===selected) cls.push('selected');
+            if(iso===today) cls.push('today');
+            html+=`<button type="button" class="${cls.join(' ')}" onclick="chooseSjCalendarDate(${day})">${day}</button>`;
+        }
+        days.innerHTML=html;
+    }
+    document.addEventListener('DOMContentLoaded',function(){
+        const modal=document.createElement('div');
+        modal.id='sjCalendarBackdrop'; modal.className='sj-calendar-backdrop';
+        modal.innerHTML=`<div class="sj-calendar-modal" role="dialog" aria-modal="true" aria-label="তারিখ নির্বাচন করুন">
+            <div class="sj-calendar-head">
+                <button type="button" class="sj-cal-nav" onclick="changeSjCalendarMonth(-1)" aria-label="আগের মাস"><i class="fas fa-chevron-left"></i></button>
+                <strong id="sjCalendarMonthTitle"></strong>
+                <button type="button" class="sj-cal-nav" onclick="changeSjCalendarMonth(1)" aria-label="পরের মাস"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="sj-cal-weekdays">${sjWeekdays.map(x=>'<span>'+x+'</span>').join('')}</div>
+            <div class="sj-cal-days" id="sjCalendarDays"></div>
+            <div class="sj-calendar-actions">
+                <button type="button" class="sj-cal-action sj-cal-close" onclick="closeSjCalendar()">বন্ধ করুন</button>
+                <button type="button" class="sj-cal-action sj-cal-today" onclick="chooseSjToday()">আজকের তারিখ</button>
+            </div>
+        </div>`;
+        modal.addEventListener('click',e=>{if(e.target===modal) closeSjCalendar();});
+        document.body.appendChild(modal);
+        updateSjDateDisplays();
+    });
+})();
 </script>
 </body>
 </html>
