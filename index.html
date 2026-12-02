@@ -15,7 +15,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root { 
@@ -39,7 +39,7 @@
             --shadow-float: 0 10px 26px rgba(11, 37, 69, 0.22);
         }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Hind Siliguri', 'Segoe UI', Arial, sans-serif; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Segoe UI', Arial, sans-serif; }
         body { 
             margin: 0; 
             background: var(--sk-bg); 
@@ -399,11 +399,10 @@
         .search-container input:focus { border-color: var(--sk-primary); }
         .search-container i { position: absolute; left: 14px; top: 15px; color: var(--sk-primary); font-size: 15px; }
 
-        /* অ্যাডমিন ট্যাব */
-        /* ==================== 3x2 FULL-WIDTH TABLAYOUT (NO RIGHT GAP) ==================== */
+        /* ==================== SINGLE-ROW 5-TAB LAYOUT ==================== */
         .admin-tabs {
             display: grid !important;
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
             gap: 0 !important;
             width: 100% !important;
             background: #ffffff !important;
@@ -418,25 +417,27 @@
             width: 100% !important;
             background: transparent !important;
             border: none !important;
-            border-bottom: 3px solid #f1f5f9 !important;
+            border-bottom: 3px solid transparent !important;
             border-right: 1px solid #f1f5f9 !important;
             border-radius: 0 !important;
-            padding: 11px 4px !important;
+            padding: 10px 2px 8px !important;
             display: flex !important;
-            flex-direction: row !important;
+            flex-direction: column !important;
             align-items: center !important;
             justify-content: center !important;
-            gap: 5px !important;
-            font-size: 11.5px !important;
+            gap: 4px !important;
+            font-size: clamp(9px, 2.55vw, 10.5px) !important;
             font-weight: 700 !important;
             color: var(--sk-text-muted) !important;
             box-shadow: none !important;
             position: relative !important;
             white-space: nowrap !important;
             overflow: hidden !important;
+            cursor: pointer;
+            letter-spacing: -0.2px;
             transition: all 0.2s ease !important;
         }
-        .admin-tab:nth-child(3n) { border-right: none !important; }
+        .admin-tab:last-child { border-right: none !important; }
         .admin-tab i {
             width: auto !important;
             height: auto !important;
@@ -444,7 +445,7 @@
             border: none !important;
             border-radius: 0 !important;
             color: inherit !important;
-            font-size: 12.5px !important;
+            font-size: 14px !important;
             display: inline-block !important;
         }
         .admin-tab.active {
@@ -745,32 +746,6 @@
         .bottom-nav { height: 58px; border-radius: 18px; }
         .nav-item { height: 44px; font-size: 9.5px; }
         .nav-item i, #nav-historyPage i { font-size: 15.5px !important; }
-        /* ==================== COMPACT FONT & SIZE ADJUSTMENT ==================== */
-        html, body {
-            -webkit-text-size-adjust: 100% !important;
-            text-size-adjust: 100% !important;
-            font-size: 13px;
-        }
-        header { height: 58px; padding: 0 12px; }
-        header .brand { font-size: 13.5px; }
-        header .brand img { width: 32px; height: 32px; }
-        .container { padding: 10px; }
-        .card { padding: 14px; margin-bottom: 11px; border-radius: 15px; }
-        .card h3 { font-size: 14.5px; }
-        .user-profile-strip { padding: 10px 13px; }
-        .sk-banner-card { padding: 11px 10px; }
-        .sk-banner-card b { font-size: 15px; }
-        #homePage .sk-dashboard-banner .sk-banner-card:first-child { padding: 15px 15px; }
-        #homePage .sk-dashboard-banner .sk-banner-card:first-child b { font-size: 21px; }
-        .sk-option-grid { padding: 10px 6px; }
-        .sk-opt-icon { width: 42px; height: 42px; font-size: 17px; border-radius: 13px; }
-        .sk-opt-title { font-size: 11px; }
-        input, select, textarea { min-height: 42px; padding: 9px 12px; font-size: 13px; }
-        .btn { min-height: 42px; padding: 10px 14px; font-size: 13px; }
-        .somiti-table, .statement-table { font-size: 11px !important; }
-        .bottom-nav { height: 58px; border-radius: 18px; }
-        .nav-item { height: 44px; font-size: 9.5px; }
-        .nav-item i, #nav-historyPage i { font-size: 15.5px !important; }
     
         /* ==================== SCREENSHOT STYLE BANGLA DATE CALENDAR ==================== */
         .sj-date-field{
@@ -829,7 +804,10 @@
             .sj-calendar-actions{margin-top:20px}
             .sj-cal-action{min-height:60px;padding:10px 18px;border-radius:18px;font-size:18px}
         }
-
+#mList .member-card-item {
+            display: flex;
+            align-items: center;
+        }
     </style>
 </head>
 <body>
@@ -1249,6 +1227,7 @@
         </div>
         <button class="btn" style="background:#64748b !important; box-shadow:none;" onclick="handleBackPress()">ফিরে যান</button>
     </div>
+
     <!-- ==================== ADMIN DASHBOARD PAGE ==================== -->
     <div id="adminDashboardPage" class="page">
         <!-- ৩টি স্ট্যাটাস কার্ড -->
@@ -1273,41 +1252,25 @@
             <h1 id="totalSum" style="margin: 0; color: #fde047; font-size: 32px; font-weight: 800; letter-spacing: -0.5px;">৳ ০</h1>
         </div>
 
-        <!-- সাব-ট্যাব বার (Smart 3x2 Icon Cards) -->
+        <!-- সাব-ট্যাব বার (সদস্য, অল স্টেটমেন্ট, ভেরিফাই, পেমেন্ট, সেটিংস) -->
         <div class="admin-tabs">
             <div id="tabMAdmin" class="admin-tab active" onclick="showAdminTab('mPage', this)"><i class="fas fa-users"></i><span>সদস্য</span></div>
-            <div id="tabColAdmin" class="admin-tab col-tab" onclick="showAdminTab('colPage', this)"><i class="fas fa-hand-holding-dollar"></i><span>কালেকশন</span></div>
-            <div id="tabKAdmin" class="admin-tab stmt-tab" onclick="showAdminTab('kPage', this)"><i class="fas fa-file-invoice-dollar"></i><span>স্টেটমেন্ট</span></div>
+            <div id="tabKAdmin" class="admin-tab stmt-tab" onclick="showAdminTab('kPage', this)"><i class="fas fa-file-invoice-dollar"></i><span>রিপোর্ট</span></div>
             <div id="tabVAdmin" class="admin-tab ver-tab" onclick="showAdminTab('vPage', this)"><i class="fas fa-user-check"></i><span>ভেরিফাই</span><span id="vBadge" class="dot-badge"></span></div>
             <div id="tabPAdmin" class="admin-tab pay-tab" onclick="showAdminTab('pPage', this)"><i class="fas fa-wallet"></i><span>পেমেন্ট</span><span id="pBadge" class="dot-badge"></span></div>
             <div id="tabSAdmin" class="admin-tab set-tab" onclick="showAdminTab('sPage', this)"><i class="fas fa-cog"></i><span>সেটিংস</span></div>
         </div>
 
-        <!-- Member List Sub-page -->
+        <!-- Member List Sub-page (সদস্য + কালেকশন জমা + খাতা অ্যাকশনসহ) -->
         <div id="mPage" class="admin-sub-page" style="display: block;">
             <div class="search-container">
                 <i class="fas fa-search"></i>
-                <input type="text" id="srch" placeholder="সদস্য খুঁজুন..." onkeyup="filter()">
+                <input type="text" id="srch" placeholder="নাম, আইডি বা তথ্য খুঁজুন..." oninput="filter()">
             </div>
             <div id="mList">লোড হচ্ছে...</div>
         </div>
 
-        <!-- Collection Sub-page -->
-        <div id="colPage" class="admin-sub-page" style="display: none;">
-            <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
-                <h3 style="color: var(--sk-primary); font-size: 14px; margin-bottom: 8px; justify-content: flex-start;"><i class="fas fa-hand-holding-dollar"></i> মাই কালেকশন (ফান্ড জমা ও কারেকশন)</h3>
-                <select id="colUserDropdown" onfocus="window.colDropdownBusyUntil = Date.now() + 20000" ontouchstart="window.colDropdownBusyUntil = Date.now() + 20000" onmousedown="window.colDropdownBusyUntil = Date.now() + 20000" onblur="window.colDropdownBusyUntil = 0" onchange="window.colDropdownBusyUntil = 0; if(this.value) openCollectionPage(this.value)">
-                    <option value="">-- মেম্বার নির্বাচন করুন (নাম বা আইডি) --</option>
-                </select>
-            </div>
-            <div class="search-container">
-                <i class="fas fa-search"></i>
-                <input type="text" id="colSrch" placeholder="আইডি বা নাম দিয়ে খুঁজুন..." onkeyup="filterCollectionList()">
-            </div>
-            <div id="colUserList"></div>
-        </div>
-
-        <!-- Statement Sub-page -->
+        <!-- All Statement Sub-page (মাসিক সামারি, রিপোর্ট PDF, পেমেন্ট/নন-পেমেন্ট লিস্ট, তারিখ অনুযায়ী ট্রাঞ্জেকশন) -->
         <div id="kPage" class="admin-sub-page" style="display: none;">
             <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
                 <h3 style="color: var(--sk-primary); font-size: 14px; margin-bottom: 10px; justify-content: flex-start;"><i class="fas fa-chart-pie"></i> মাসিক সামারি</h3>
@@ -1413,11 +1376,6 @@
                 </div>
                 <div id="dateWiseStmtResult" style="margin-top: 12px;"></div>
             </div>
-            <div class="search-container">
-                <i class="fas fa-search"></i>
-                <input type="text" id="khataSrch" placeholder="আইডি বা নাম দিয়ে খুঁজুন..." onkeyup="filterKhata()">
-            </div>
-            <div id="idKhataList"></div>
         </div>
 
         <div id="vPage" class="admin-sub-page" style="display: none;"><div id="vList"></div></div>
@@ -1537,7 +1495,7 @@
                 <button class="btn" style="flex: 1.5; margin: 0; padding: 9px; font-size: 11px;" onclick="downloadSingleMemberPDF(currentKhataUid)">
                     <i class="fas fa-file-pdf"></i> মেম্বার স্টেটমেন্ট (PDF)
                 </button>
-                <button class="btn" style="background:#e2e8f0; color:#334155 !important; flex: 1; margin: 0; padding: 9px; font-size: 11px; box-shadow:none;" onclick="showAdminTab('kPage', document.getElementById('tabKAdmin')); showPage('adminDashboardPage');">
+                <button class="btn" style="background:#e2e8f0; color:#334155 !important; flex: 1; margin: 0; padding: 9px; font-size: 11px; box-shadow:none;" onclick="showAdminTab('mPage', document.getElementById('tabMAdmin')); showPage('adminDashboardPage');">
                     ফিরে যান
                 </button>
             </div>
@@ -1604,7 +1562,7 @@
             </div>
 
             <button class="btn" onclick="submitAdminCollection()">সাবমিট ও আপডেট</button>
-            <button class="btn" style="background:#64748b !important; box-shadow:none; margin-top: 8px;" onclick="showAdminTab('colPage', document.getElementById('tabColAdmin')); showPage('adminDashboardPage');">ফিরে যান</button>
+            <button class="btn" style="background:#64748b !important; box-shadow:none; margin-top: 8px;" onclick="showAdminTab('mPage', document.getElementById('tabMAdmin')); showPage('adminDashboardPage');">ফিরে যান</button>
         </div>
     </div>
 
@@ -2818,10 +2776,12 @@ function customCollectionConfirm(msg) {
     }
 
     function handleBackPress() { 
-        if (currentPage === 'adminCollectionPage') {
-            showAdminTab('colPage', document.getElementById('tabColAdmin')); 
+        if (currentPage === 'adminCollectionPage' || currentPage === 'adminMemberDetPage' || currentPage === 'adminKhataPage') {
+            showAdminTab('mPage', document.getElementById('tabMAdmin')); 
             showPage('adminDashboardPage');
-        } else if (currentPage === 'adminMemberDetPage' || currentPage === 'adminKhataPage' || currentPage === 'adminPaymentListPage' || currentPage === 'adminReportPreviewPage' || currentPage === 'adminTxnEditPage') {
+        } else if (currentPage === 'adminTxnEditPage') {
+            openKhata(editingUid);
+        } else if (currentPage === 'adminPaymentListPage' || currentPage === 'adminReportPreviewPage') {
             showAdminTab('kPage', document.getElementById('tabKAdmin')); 
             showPage('adminDashboardPage');
         } else if (currentPage === 'adminDashboardPage') {
@@ -3122,7 +3082,7 @@ function customCollectionConfirm(msg) {
                         alertInner.style.cssText = "background: #ecfdf5; border: 1.5px solid #a7f3d0; padding: 12px 14px; border-radius: 12px; border-left: 4px solid #10b981;";
                         remTitle.style.cssText = "color: #065f46; font-weight: 800; font-size: 12px; display: block; margin-bottom: 2px;";
                         remMsg.style.cssText = "font-size: 12px; color: #022c22; line-height: 1.45; font-weight: 600;";
-                        remTitle.innerHTML = `<i class="fas fa-calendar-check" style="color: #10b981;"></i> সঞ্চয় রিমাইন্ডার (${dueCount} মাসের বকেয়া):`;
+                        remTitle.innerHTML = `<i class="fas fa-calendar-check" style="color: #10b981;"></i> সঞ্চয় রিমাইন্ডার (${toBnDigits(dueCount)} মাসের বকেয়া):`;
                         remMsg.innerHTML = `আপনার বকেয়া পাওনা: <b>৳${totalDues.toLocaleString('bn-BD')}</b>। আগামী ১৫ তারিখের মধ্যে পরিশোধ করুন।`;
                     } else {
                         alertInner.style.cssText = "background: #fef2f2; border: 1.5px solid #fecaca; padding: 12px 14px; border-radius: 12px; border-left: 4px solid #dc2626;";
@@ -3286,7 +3246,9 @@ function customCollectionConfirm(msg) {
             showToast("নতুন অ্যাডমিন যুক্ত হয়েছে!");
             if (input) input.value = "";
             fetchAndRenderAdmins();
-        } catch (e) { toggleLoader(false); customAlert("সার্ভার সমস্যা!"); }
+        }
+
+    catch (e) { toggleLoader(false); customAlert("সার্ভার সমস্যা!"); }
     }
 
     async function removeAdminRole(targetId) {
@@ -3307,8 +3269,9 @@ function customCollectionConfirm(msg) {
         for(let id in users) { 
             if(users[id].status === "Approved") { total += parseFloat(users[id].balance || 0); count++; } 
         }
+        const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
         document.getElementById('totalSum').innerText = "৳ " + total.toLocaleString('bn-BD');
-        document.getElementById('totalApprovedMembers').innerText = count + " জন";
+        document.getElementById('totalApprovedMembers').innerText = toBn(count) + " জন";
     }
 
     async function updateMonthlySummary() {
@@ -3427,63 +3390,158 @@ function customCollectionConfirm(msg) {
         if(!ml || !vl) return;
         ml.innerHTML = ""; vl.innerHTML = "";
         let pV = 0, approvedCount = 0;
-        
-        let mTableHTML = `
-        <div class="table-container" style="overflow-x: hidden !important;">
-            <table class="somiti-table" style="table-layout: fixed; width: 100% !important;">
-                <thead>
-                    <tr>
-                        <th style="width: 7%;">#</th>
-                        <th style="width: 65%; text-align: left; padding-left: 8px !important;">সদস্যের তথ্য</th>
-                        <th style="width: 18%;">সঞ্চয়</th>
-                        <th style="width: 10%;">ভিউ</th>
-                    </tr>
-                </thead>
-                <tbody>`;
+        let rowsHTML = "";
+        const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 
         getSortedUserIds().forEach(id => {
             const u = users[id];
             if(u.status === "Pending") { 
                 pV++; 
-                vl.innerHTML += `<div class="card"><b>${u.name}</b> (ID: ${id}${u.phone ? ' | 📞 ' + u.phone : ''})<div style="display:flex;gap:10px;margin-top:10px;"><button class="btn" style="background:#16a34a;flex:1" onclick="approveMember('${id}')">Approve</button><button class="btn" style="background:#dc2626;flex:1" onclick="rejectMember('${id}')">Reject</button></div></div>`; 
+                vl.innerHTML += `<div class="card"><b>${u.name}</b> (আইডি: ${id}${u.phone ? ' | 📞 ' + u.phone : ''})<div style="display:flex;gap:10px;margin-top:10px;"><button class="btn" style="background:#16a34a;flex:1" onclick="approveMember('${id}')">অনুমোদন</button><button class="btn" style="background:#dc2626;flex:1" onclick="rejectMember('${id}')">বাতিল</button></div></div>`; 
             } else { 
                 approvedCount++;
-                let avatarHTML = u.avatar_url 
-                    ? `<img src="${u.avatar_url}" style="width:32px; height:32px; min-width:32px; border-radius:50%; object-fit:cover; border:1.5px solid #a7f3d0;" alt="avatar">` 
-                    : `<div style="width:32px; height:32px; min-width:32px; border-radius:50%; background:#ecfdf5; color:var(--sk-primary); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; border:1px solid #a7f3d0;">${(u.name || 'U').charAt(0).toUpperCase()}</div>`;
-                let phoneHTML = u.phone 
-                    ? `<button type="button" onclick="event.stopPropagation(); callMember('${u.phone}')" style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; border-radius:6px; padding:1px 7px; font-size:10px; font-weight:700; display:inline-flex; align-items:center; gap:4px; cursor:pointer; white-space:nowrap;"><i class="fas fa-phone-alt" style="font-size:8.5px;"></i>${u.phone}</button>` 
+                const avatarHTML = u.avatar_url 
+                    ? `<img src="${u.avatar_url}" style="width:38px; height:38px; min-width:38px; border-radius:50%; object-fit:cover; border:1px solid #e2e8f0;" alt="avatar">` 
+                    : `<div style="width:38px; height:38px; min-width:38px; border-radius:50%; background:#f1f5f9; color:#0b2545; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; border:1px solid #dbe3ed;">${(u.name || 'U').charAt(0).toUpperCase()}</div>`;
+
+                const info = (window.userDueInfoMap && window.userDueInfoMap[id.toString().trim().toLowerCase()]) || {};
+                const dueVal = (info.totalDue !== undefined) ? info.totalDue : 0;
+                const dueMonthsCount = info.dueCount || 0;
+                const dueTextHTML = (dueVal > 0)
+                    ? `<span style="font-size:10px; font-weight:700; color:#dc2626; white-space:nowrap;">বকেয়া ৳${dueVal.toLocaleString('bn-BD')} (${toBn(dueMonthsCount)}ম)</span>`
+                    : `<span style="font-size:10px; font-weight:600; color:#059669; white-space:nowrap;">পরিশোধিত ✓</span>`;
+
+                const phoneRowHTML = u.phone 
+                    ? `<div style="font-size:10.5px; color:#047857; font-weight:600; margin-top:2px;"><i class="fas fa-phone-alt" style="font-size:9px; margin-right:4px;"></i>${u.phone}</div>` 
                     : '';
-                mTableHTML += `
-                    <tr>
-                        <td style="color:var(--sk-text-muted); font-weight:600; font-size:11px;">${approvedCount}</td>
-                        <td style="text-align:left; padding:9px 5px !important;">
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                ${avatarHTML}
-                                <div style="flex:1; min-width:0;">
-                                    <div style="font-weight:700; color:var(--sk-text-main); font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${u.name}</div>
-                                    <div style="display:flex; align-items:center; gap:6px; margin-top:3px; flex-wrap:wrap;">
-                                        <span class="id-badge" style="font-size:9.5px; padding:1px 6px;">${id}</span>
-                                        ${phoneHTML}
-                                    </div>
-                                </div>
+
+                rowsHTML += `
+                    <div class="member-card-item" onclick="openMemberActionSheet('${id}')" style="display:flex; align-items:center; gap:10px; padding:10px 11px; border-bottom:1px solid #f1f5f9; cursor:pointer; text-align:left; transition:background 0.15s;" ontouchstart="this.style.background='#f8fafc'" ontouchend="this.style.background='#ffffff'">
+                        ${avatarHTML}
+                        <div style="flex:1; min-width:0;">
+                            <div style="display:flex; justify-content:flex-end;">
+                                <span style="font-size:14px; font-weight:800; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; padding:2px 10px; border-radius:8px; line-height:1.25; white-space:nowrap;">৳${parseFloat(u.balance || 0).toLocaleString('bn-BD')}</span>
                             </div>
-                        </td>
-                        <td style="font-weight:800; color:var(--sk-primary); font-size:11.5px; white-space:nowrap;">৳${parseFloat(u.balance || 0).toLocaleString('bn-BD')}</td>
-                        <td>
-                            <button class="tbl-btn" onclick="openMemberDetails('${id}')"><i class="fas fa-eye"></i></button>
-                        </td>
-                    </tr>`;
+                            <div style="font-size:12.5px; font-weight:700; color:#0f172a; line-height:1.3; margin-top:2px; word-break:break-word;">${u.name}</div>
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:3px;">
+                                <div style="font-size:11px; color:#64748b; font-weight:600; white-space:nowrap;">#${toBn(approvedCount)} • আইডি: ${id}</div>
+                                <div style="flex-shrink:0;">${dueTextHTML}</div>
+                            </div>
+                            ${phoneRowHTML}
+                        </div>
+                        <span style="width:20px; height:20px; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="fas fa-chevron-right" style="font-size:11px;"></i></span>
+                    </div>`;
             }
         });
 
-        mTableHTML += `</tbody></table></div>`;
-        ml.innerHTML = approvedCount > 0 ? mTableHTML : "<center><small style='color:var(--sk-text-muted);'>কোনো অনুমোদিত সদস্য নেই</small></center>";
+        ml.innerHTML = approvedCount > 0 
+            ? `<div style="font-size:11px; color:#1e40af; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:6px 10px; margin-bottom:8px; text-align:center; font-weight:700;">👆 জমা, স্টেটমেন্ট ও প্রোফাইলের জন্য সদস্যের ওপর ট্যাপ করুন</div><div style="background:#ffffff; border:1px solid #dbe3ed; border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(11,37,69,0.05); margin-bottom:14px;">${rowsHTML}</div>` 
+            : "<center><small style='color:var(--sk-text-muted);'>কোনো অনুমোদিত সদস্য নেই</small></center>";
 
-        document.getElementById('vBadgeVal').innerText = pV + " জন";
+        if (document.getElementById('srch')?.value) {
+            filter();
+        }
+
+        document.getElementById('vBadgeVal').innerText = toBn(pV) + " জন";
         const badge = document.getElementById('vBadge');
         if(badge) badge.style.display = pV > 0 ? "block" : "none";
     }
+
+    function openMemberActionSheet(id) {
+        const u = users[id];
+        if (!u) return;
+
+        closeMemberActionSheet(true);
+
+        const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+        const info = (window.userDueInfoMap && window.userDueInfoMap[id.toString().trim().toLowerCase()]) || {};
+        const dueVal = (info.totalDue !== undefined) ? info.totalDue : 0;
+        const dueMonthsCount = info.dueCount || 0;
+
+        const avatarHTML = u.avatar_url 
+            ? `<img src="${u.avatar_url}" style="width:44px; height:44px; min-width:44px; border-radius:50%; object-fit:cover; border:1.5px solid #cbd5e1;" alt="avatar">` 
+            : `<div style="width:44px; height:44px; min-width:44px; border-radius:50%; background:#eff6ff; color:#0b2545; font-size:17px; font-weight:800; display:flex; align-items:center; justify-content:center; border:1px solid #bfdbfe;">${(u.name || 'U').charAt(0).toUpperCase()}</div>`;
+
+        const dueLabel = (dueVal > 0)
+            ? `<span style="color:#dc2626; font-weight:700; font-size:11px;">বকেয়া: ৳${dueVal.toLocaleString('bn-BD')} (${toBn(dueMonthsCount)}ম)</span>`
+            : `<span style="color:#059669; font-weight:700; font-size:11px;">কোনো বকেয়া নেই ✓</span>`;
+
+        const backdrop = document.createElement('div');
+        backdrop.id = 'memberActionBackdrop';
+        backdrop.style.cssText = 'position:fixed; inset:0; background:rgba(7,25,48,0.52); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); z-index:99990; opacity:0; transition:opacity 0.2s ease;';
+        backdrop.onclick = () => closeMemberActionSheet();
+
+        const sheet = document.createElement('div');
+        sheet.id = 'memberActionSheet';
+        sheet.style.cssText = 'position:fixed; left:0; right:0; bottom:0; max-width:540px; margin:0 auto; background:#ffffff; border-radius:24px 24px 0 0; padding:10px 16px 22px; z-index:99991; border-top:3px solid #d97706; box-shadow:0 -12px 36px rgba(7,25,48,0.25); transform:translateY(100%); transition:transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);';
+
+        sheet.innerHTML = `
+            <div style="width:42px; height:4px; background:#cbd5e1; border-radius:4px; margin:2px auto 12px;"></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex; align-items:center; gap:11px; min-width:0; flex:1;">
+                    ${avatarHTML}
+                    <div style="min-width:0;">
+                        <div style="font-size:14.5px; font-weight:800; color:#0f172a; line-height:1.25;">${u.name}</div>
+                        <div style="font-size:11.5px; color:#64748b; font-weight:600; margin-top:2px;">আইডি: ${id} • সঞ্চয়: <b style="color:#0b2545;">৳${parseFloat(u.balance || 0).toLocaleString('bn-BD')}</b></div>
+                        <div style="margin-top:2px;">${dueLabel}</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMemberActionSheet()" style="width:32px; height:32px; border-radius:50%; border:none; background:#f1f5f9; color:#475569; font-size:18px; cursor:pointer; flex-shrink:0;">&times;</button>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+                <div onclick="closeMemberActionSheet(true); openCollectionPage('${id}');" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; background:#ecfdf5; border:1px solid #a7f3d0; cursor:pointer;">
+                    <div style="width:36px; height:36px; border-radius:10px; background:#047857; color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:15px;"><i class="fas fa-hand-holding-dollar"></i></div>
+                    <div style="flex:1;"><b style="font-size:13.5px; color:#065f46; display:block;">সঞ্চয় জমা করুন</b><small style="font-size:11px; color:#047857;">নতুন কিস্তি জমা ও বকেয়া আপডেট</small></div>
+                    <i class="fas fa-chevron-right" style="color:#047857; font-size:12px;"></i>
+                </div>
+
+                <div onclick="closeMemberActionSheet(true); openKhata('${id}');" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; cursor:pointer;">
+                    <div style="width:36px; height:36px; border-radius:10px; background:#dbeafe; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:15px;"><i class="fas fa-file-invoice"></i></div>
+                    <div style="flex:1;"><b style="font-size:13.5px; color:#0f172a; display:block;">স্টেটমেন্ট</b><small style="font-size:11px; color:#64748b;">সব লেনদেন, রসিদ ও এডিট</small></div>
+                    <i class="fas fa-chevron-right" style="color:#94a3b8; font-size:12px;"></i>
+                </div>
+
+                <div onclick="closeMemberActionSheet(true); openMemberDetails('${id}');" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; cursor:pointer;">
+                    <div style="width:36px; height:36px; border-radius:10px; background:#e2e8f0; color:#0b2545; display:flex; align-items:center; justify-content:center; font-size:15px;"><i class="fas fa-user"></i></div>
+                    <div style="flex:1;"><b style="font-size:13.5px; color:#0f172a; display:block;">প্রোফাইল</b><small style="font-size:11px; color:#64748b;">সদস্য তথ্য সংশোধন ও আইডি কার্ড</small></div>
+                    <i class="fas fa-chevron-right" style="color:#94a3b8; font-size:12px;"></i>
+                </div>
+
+                ${u.phone ? `
+                <div onclick="closeMemberActionSheet(true); callMember('${u.phone}');" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; cursor:pointer;">
+                    <div style="width:36px; height:36px; border-radius:10px; background:#dcfce7; color:#15803d; display:flex; align-items:center; justify-content:center; font-size:14px;"><i class="fas fa-phone-alt"></i></div>
+                    <div style="flex:1;"><b style="font-size:13.5px; color:#0f172a; display:block;">কল করুন</b><small style="font-size:11px; color:#15803d; font-weight:700;">${u.phone}</small></div>
+                    <i class="fas fa-chevron-right" style="color:#94a3b8; font-size:12px;"></i>
+                </div>` : ''}
+            </div>
+        `;
+
+        document.body.appendChild(backdrop);
+        document.body.appendChild(sheet);
+
+        requestAnimationFrame(() => {
+            backdrop.style.opacity = '1';
+            sheet.style.transform = 'translateY(0)';
+        });
+    }
+
+    function closeMemberActionSheet(instant = false) {
+        const backdrop = document.getElementById('memberActionBackdrop');
+        const sheet = document.getElementById('memberActionSheet');
+        if (!backdrop && !sheet) return;
+        if (instant) {
+            backdrop?.remove();
+            sheet?.remove();
+            return;
+        }
+        if (backdrop) backdrop.style.opacity = '0';
+        if (sheet) sheet.style.transform = 'translateY(100%)';
+        setTimeout(() => {
+            backdrop?.remove();
+            sheet?.remove();
+        }, 220);
+    }    
 
     function openMemberDetails(id) {
         activeId = id;
@@ -3590,9 +3648,11 @@ function customCollectionConfirm(msg) {
         }
     }
 
-    function filterCollectionList() {
-        let q = document.getElementById('colSrch').value.toLowerCase();
-        document.querySelectorAll('#colUserList table tbody tr').forEach(r => r.style.display = r.innerText.toLowerCase().includes(q) ? "" : "none");
+    function filter() { 
+        let q = document.getElementById('srch').value.toLowerCase(); 
+        document.querySelectorAll('#mList .member-card-item').forEach(card => {
+            card.style.display = card.innerText.toLowerCase().includes(q) ? "flex" : "none";
+        }); 
     }
 
     async function openCollectionPage(uid) {
@@ -3639,29 +3699,29 @@ function customCollectionConfirm(msg) {
 
         let selectedMonths = [];
         document.querySelectorAll('#colMonthContainer input[type="checkbox"]').forEach(cb => { if(cb.checked) selectedMonths.push(cb.value); });
-// টাকার পরিমাণ যাচাই
-if (colAmt <= 0) {
-    return customAlert("আগে জমার টাকার পরিমাণ লিখুন!");
-}
+        // টাকার পরিমাণ যাচাই
+        if (colAmt <= 0) {
+            return customAlert("আগে জমার টাকার পরিমাণ লিখুন!");
+        }
 
-// তারিখ ও মাস যাচাই
-if (!colDate || selectedMonths.length === 0) {
-    return customAlert("জমার তারিখ ও মাস সিলেক্ট করুন!");
-}
+        // তারিখ ও মাস যাচাই
+        if (!colDate || selectedMonths.length === 0) {
+            return customAlert("জমার তারিখ ও মাস সিলেক্ট করুন!");
+        }
 
-// জমা দেওয়ার আগে নিশ্চিতকরণ
-const confirmCollection = await customCollectionConfirm(
-    `জমার তথ্য যাচাই করুন:\n\n` +
-    `সদস্য: ${users[uid].name}\n` +
-    `আইডি: ${uid}\n` +
-    `জমার পরিমাণ: ৳${colAmt.toLocaleString('en-US')}\n` +
-    `মাস: ${selectedMonths.join(', ')}\n\n` +
-    `সব তথ্য ঠিক আছে কি?`
-);
+        // জমা দেওয়ার আগে নিশ্চিতকরণ
+        const confirmCollection = await customCollectionConfirm(
+            `জমার তথ্য যাচাই করুন:\n\n` +
+            `সদস্য: ${users[uid].name}\n` +
+            `আইডি: ${uid}\n` +
+            `জমার পরিমাণ: ৳${colAmt.toLocaleString('en-US')}\n` +
+            `মাস: ${selectedMonths.join(', ')}\n\n` +
+            `সব তথ্য ঠিক আছে কি?`
+        );
 
-if (!confirmCollection) {
-    return;
-}
+        if (!confirmCollection) {
+            return;
+        }
         toggleLoader(true);
         try {
             let updatedBalance = newBal;
@@ -3683,7 +3743,7 @@ if (!confirmCollection) {
             if (colAmt > 0 && users[uid]?.phone) {
                 sendBulkDepositSMS(users[uid].phone, users[uid].name, uid, colAmt, updatedBalance);
             }
-            showAdminTab('colPage', document.getElementById('tabColAdmin'));
+            showAdminTab('mPage', document.getElementById('tabMAdmin'));
             showPage('adminDashboardPage');
             refreshAdminData();
         } catch(e) { toggleLoader(false); customAlert("সার্ভারে ত্রুটি হয়েছে!"); }
@@ -3950,7 +4010,8 @@ if (!confirmCollection) {
     function renderR(data) {
         const l = document.getElementById('pList'); if(!l) return; l.innerHTML = "";
         let pP = data ? data.length : 0;
-        document.getElementById('pBadgeVal').innerText = pP + " টি";
+        const toBnR = n => n.toString().replace(/\d/g, d => ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][d]);
+        document.getElementById('pBadgeVal').innerText = toBnR(pP) + " টি";
         const badge = document.getElementById('pBadge');
         if (badge) {
             const toBn = n => n.toString().replace(/\d/g, d => ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][d]);
@@ -4116,11 +4177,6 @@ if (!confirmCollection) {
         openMemberDetails(activeId);
     }
 
-    function filter() { 
-        let q = document.getElementById('srch').value.toLowerCase(); 
-        document.querySelectorAll('#mList table tbody tr').forEach(r => r.style.display = r.innerText.toLowerCase().includes(q) ? "" : "none"); 
-    }
-
     function filterKhata() { 
         let q = document.getElementById('khataSrch').value.toLowerCase(); 
         document.querySelectorAll('#idKhataList table tbody tr').forEach(r => r.style.display = r.innerText.toLowerCase().includes(q) ? "" : "none"); 
@@ -4250,10 +4306,10 @@ if (!confirmCollection) {
         for (let id in users) { 
             if(users[id].status === "Pending") pV++; 
         }
-        document.getElementById('vBadgeVal').innerText = pV + " জন";
+        const toBn = n => n.toString().replace(/\d/g, d => ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][d]);
+        document.getElementById('vBadgeVal').innerText = toBn(pV) + " জন";
         const b = document.getElementById('vBadge');
         if (b) {
-            const toBn = n => n.toString().replace(/\d/g, d => ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][d]);
             b.innerText = toBn(pV);
             if (pV > 0) {
                 b.style.cssText = "display: inline-flex !important; position: absolute !important; top: 2px !important; right: 2px !important; background: #dc2626 !important; color: #ffffff !important; font-size: 8.5px !important; font-weight: 800 !important; min-width: 14px !important; height: 14px !important; border-radius: 10px !important; align-items: center !important; justify-content: center !important; line-height: 1 !important; padding: 0 2px !important; box-shadow: 0 1px 4px rgba(220, 38, 38, 0.5) !important;";
@@ -4265,10 +4321,10 @@ if (!confirmCollection) {
     
     function updatePaymentBadge(data) {
         let pP = data ? data.length : 0;
-        document.getElementById('pBadgeVal').innerText = pP + " টি";
+        const toBn = n => n.toString().replace(/\d/g, d => ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][d]);
+        document.getElementById('pBadgeVal').innerText = toBn(pP) + " টি";
         const b = document.getElementById('pBadge');
         if (b) {
-            const toBn = n => n.toString().replace(/\d/g, d => ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][d]);
             b.innerText = toBn(pP);
             if (pP > 0) {
                 b.style.cssText = "display: inline-flex !important; position: absolute !important; top: 2px !important; right: 2px !important; background: #dc2626 !important; color: #ffffff !important; font-size: 8.5px !important; font-weight: 800 !important; min-width: 14px !important; height: 14px !important; border-radius: 10px !important; align-items: center !important; justify-content: center !important; line-height: 1 !important; padding: 0 2px !important; box-shadow: 0 1px 4px rgba(220, 38, 38, 0.5) !important;";
@@ -4277,9 +4333,11 @@ if (!confirmCollection) {
             }
         }
     }
+    
     function showAdminTab(id, el) {
         document.querySelectorAll('.admin-sub-page').forEach(p => p.style.display = 'none');
-        document.getElementById(id).style.display = 'block';
+        const targetEl = document.getElementById(id);
+        if (targetEl) targetEl.style.display = 'block';
         document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
         if (el) el.classList.add('active');
 
@@ -5737,3 +5795,4 @@ if (!confirmCollection) {
 </script>
 </body>
 </html>
+    
