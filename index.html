@@ -2481,7 +2481,9 @@ function customCollectionConfirm(msg) {
     }
 
     function showPage(id) {
+        if (typeof closeMemberActionSheet === 'function') closeMemberActionSheet(true);
         toggleLoader(true);
+        
         setTimeout(() => {
             const pageEl = document.getElementById(id);
             if (!pageEl) { toggleLoader(false); return; }
@@ -2776,6 +2778,25 @@ function customCollectionConfirm(msg) {
     }
 
     function handleBackPress() { 
+        // মেম্বার অ্যাকশন ডায়লগ বক্স খোলা থাকলে আগে সেটি বন্ধ হবে
+        if (document.getElementById('memberActionSheet') || document.getElementById('memberActionBackdrop')) {
+            closeMemberActionSheet();
+            return;
+        }
+        // ক্যালেন্ডার, ড্রয়ার বা সেভড অ্যাকাউন্ট শিট খোলা থাকলে আগে সেটি বন্ধ হবে
+        if (document.getElementById('sjCalendarBackdrop')?.classList.contains('open')) {
+            closeSjCalendar();
+            return;
+        }
+        if (document.getElementById('appDrawer')?.classList.contains('open')) {
+            closeAppDrawer();
+            return;
+        }
+        if (document.getElementById('gAccountsSheet')?.classList.contains('open')) {
+            closeSavedAccountsSheet();
+            return;
+        }
+
         if (currentPage === 'adminCollectionPage' || currentPage === 'adminMemberDetPage' || currentPage === 'adminKhataPage') {
             showAdminTab('mPage', document.getElementById('tabMAdmin')); 
             showPage('adminDashboardPage');
@@ -5795,4 +5816,3 @@ function customCollectionConfirm(msg) {
 </script>
 </body>
 </html>
-    
