@@ -86,84 +86,88 @@
         }
         header .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* ==================== স্লাইড-আউট নেভিগেশন ড্রয়ার ==================== */
+        /* ==================== আধুনিক মিনিমালিস্ট ড্রয়ার ==================== */
         .app-drawer-backdrop {
             position: fixed; inset: 0;
-            background: rgba(7, 25, 48, 0.6);
-            backdrop-filter: blur(3px);
-            -webkit-backdrop-filter: blur(3px);
-            z-index: 9998;
-            opacity: 0; pointer-events: none;
-            transition: opacity 0.25s ease;
+            background: rgba(7, 25, 48, 0.55);
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            z-index: 9998; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
         }
         .app-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
         .app-drawer {
             position: fixed; top: 0; left: 0; bottom: 0;
-            width: 280px; max-width: 82vw;
-            background: #ffffff;
-            z-index: 9999;
-            transform: translateX(-105%);
+            width: 282px; max-width: 84vw;
+            background: #ffffff !important;
+            z-index: 9999; transform: translateX(-105%);
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             display: flex; flex-direction: column;
-            box-shadow: 10px 0 32px rgba(7, 25, 48, 0.3);
-            border-right: 1px solid var(--sk-border);
+            padding: 14px 14px 12px;
+            box-shadow: 12px 0 40px rgba(7, 25, 48, 0.25);
         }
         .app-drawer.open { transform: translateX(0); }
 
-        .drawer-header {
-            background: linear-gradient(145deg, #071930 0%, #0b2545 70%, #1e40af 100%);
-            padding: 22px 16px 18px;
-            color: #ffffff;
-            border-bottom: 3px solid #d97706;
-            position: relative;
+        .drawer-top-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 12px; padding: 0 2px;
         }
-        .drawer-close {
-            position: absolute; top: 12px; right: 12px;
+        .drawer-close-btn {
             width: 30px; height: 30px; border-radius: 50%;
-            background: rgba(255,255,255,0.15); color: #fff;
-            border: none; font-size: 18px; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
+            background: #f1f5f9; color: #475569; border: none;
+            font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
         }
-        .drawer-user-row { display: flex; align-items: center; gap: 12px; }
+
+        .drawer-member-card {
+            background: linear-gradient(135deg, #071930 0%, #0b2545 65%, #163a6b 100%);
+            border-radius: 16px; padding: 13px; color: #ffffff;
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 8px 20px rgba(11, 37, 69, 0.18);
+            margin-bottom: 14px;
+        }
         .drawer-avatar {
-            width: 50px; height: 50px; border-radius: 50%;
+            width: 44px; height: 44px; border-radius: 50%;
             background: linear-gradient(135deg, #f59e0b, #b45309);
-            color: #fff; font-weight: 800; font-size: 20px;
+            color: #fff; font-weight: 800; font-size: 18px;
             display: flex; align-items: center; justify-content: center;
             overflow: hidden; border: 2px solid #fde68a; flex-shrink: 0;
         }
         .drawer-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .drawer-bal-pill {
-            margin-top: 14px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            border-radius: 10px;
-            padding: 8px 12px;
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 12px;
-        }
-        .drawer-bal-pill b { color: #fbbf24; font-size: 15px; font-weight: 800; }
 
         .drawer-menu {
-            flex: 1; overflow-y: auto; padding: 12px 10px;
-            display: flex; flex-direction: column; gap: 4px;
+            flex: 1; overflow-y: auto; padding: 2px 0 !important;
+            display: flex; flex-direction: column; gap: 3px !important;
         }
         .drawer-item {
             display: flex; align-items: center; gap: 12px;
-            padding: 10px 12px; border-radius: 10px;
-            color: var(--sk-text-main); font-size: 13.5px; font-weight: 700;
-            cursor: pointer; transition: 0.18s;
+            padding: 10px 12px !important; border-radius: 12px;
+            color: #334155; font-size: 13.5px !important; font-weight: 700;
+            cursor: pointer; transition: 0.16s; border: none !important; background: transparent;
         }
-        .drawer-item:hover, .drawer-item:active { background: #eff6ff; color: var(--sk-primary); }
+        .drawer-item:active { background: #f1f5f9; transform: scale(0.98); }
         .drawer-item i {
-            width: 30px; height: 30px; border-radius: 8px;
-            background: #f1f5f9; color: var(--sk-primary);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 14px;
+            width: 20px !important; height: auto !important;
+            background: transparent !important; border: none !important; border-radius: 0 !important;
+            color: #64748b; font-size: 15px !important; text-align: center; flex-shrink: 0;
         }
-        .drawer-item.drawer-admin i { background: #fef3c7; color: #b45309; }
-        .drawer-footer { padding: 12px; border-top: 1px solid var(--sk-border); background: #f8fafc; }
+        .drawer-item.active-drawer-item {
+            background: #eff6ff !important;
+            color: #0b2545 !important;
+            box-shadow: none !important;
+            border: 1px solid #dbeafe !important;
+        }
+        .drawer-item.active-drawer-item i {
+            color: #d97706 !important;
+        }
+        .drawer-item.drawer-admin.active-drawer-item {
+            background: #fef3c7 !important;
+            color: #92400e !important;
+            border: 1px solid #fde68a !important;
+        }
+        .drawer-item.drawer-admin i { color: #d97706 !important; }
+        .drawer-item.drawer-admin.active-drawer-item { background: #0b2545 !important; color: #fbbf24 !important; }
+
+        .drawer-divider { height: 1px; background: #e2e8f0; margin: 7px 6px; }
+        .drawer-footer-clean { padding-top: 10px; border-top: 1px solid #e2e8f0; }
 
         .container { width: 100%; max-width: 650px; margin: 0 auto; padding: 12px; }
         .page { display: none; animation: skFadeIn 0.2s ease-out; min-height: calc(100vh - 70px); box-sizing: border-box; }
@@ -808,6 +812,98 @@
             display: flex;
             align-items: center;
         }
+        /* ==================== DESIGN POLISH OVERRIDES ==================== */
+        /* ১. হেডার টাইটেল পুরো দেখানো */
+        header {
+            height: auto !important;
+            min-height: 58px;
+            padding: 7px 12px !important;
+        }
+        header .brand {
+            flex: 1;
+            min-width: 0;
+        }
+        header .brand span {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: unset !important;
+            line-height: 1.25;
+            font-size: clamp(12px, 3.4vw, 14px);
+        }
+
+        /* ২. প্রোফাইল স্ট্রিপে বড় নাম ও আইডি অ্যালাইনমেন্ট */
+        .user-profile-strip {
+            gap: 10px;
+        }
+        .user-profile-strip > div:first-child {
+            flex: 1;
+            min-width: 0;
+        }
+        #uNameDisp {
+            word-break: break-word;
+            line-height: 1.3;
+        }
+        #uIdDisp {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        /* ৩. সার্ভিস মেনু (ছোট আইকন + একলাইনে লেখা) */
+        .sk-option-grid {
+            padding: 10px 6px !important;
+            gap: 6px 4px !important;
+        }
+        .sk-option-card {
+            padding: 8px 2px !important;
+            min-width: 0;
+        }
+        .sk-opt-icon {
+            width: 38px !important;
+            height: 38px !important;
+            font-size: 15.5px !important;
+            border-radius: 12px !important;
+            margin-bottom: 5px !important;
+        }
+        .sk-opt-title {
+            width: 100%;
+            font-size: clamp(9.5px, 2.7vw, 11px) !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ৪. খাতা টেবিল ও প্রিভিউ KPI কার্ড রেসপন্সিভ ফিক্স */
+        #adminKhataPage .table-container {
+            overflow-x: auto !important;
+        }
+        .sk-banner-card,
+        #previewKpiContainer > div {
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* ৫. বেল আইকনের কোনায় লাল নোটিশ ব্যাজ ও অ্যাডমিন নোটিশ অ্যালাইনমেন্ট */
+        .notice-unread-dot {
+            top: 3px !important;
+            right: calc(50% - 19px) !important;
+        }
+        #nList .item-row {
+            align-items: flex-start !important;
+        }
+        #sopno-ai-window {
+            max-height: calc(100vh - 110px) !important;
+        }
+        .drawer-top-bar { margin-bottom: 9px !important; }
+        .drawer-member-card { padding: 11px 13px !important; margin-bottom: 10px !important; }
+        ..drawer-menu { gap: 4px !important; }
+        .drawer-item { padding: 9.5px 11px !important; font-size: 13px !important; flex-shrink: 0; margin: 0 !important; }
+        .drawer-divider {
+            height: 1px !important;
+            min-height: 1px !important;
+            flex-shrink: 0 !important;
+            background: #e2e8f0 !important;
+            margin: 4px 6px !important;
+        }
     </style>
 </head>
 <body>
@@ -835,39 +931,61 @@
     <div id="userBadge" class="avatar" style="display: none; cursor: pointer;" onclick="showPage('profilePage')" title="প্রোফাইল">U</div>
 </header>
 
-<!-- স্লাইড-আউট নেভিগেশন ড্রয়ার -->
+<!-- স্লাইড-আউট নেভিগেশন ড্রয়ার (আধুনিক মিনিমালিস্ট) -->
 <div id="appDrawerBackdrop" class="app-drawer-backdrop" onclick="closeAppDrawer()"></div>
 <aside id="appDrawer" class="app-drawer">
-    <div class="drawer-header">
-        <button class="drawer-close" onclick="closeAppDrawer()">&times;</button>
-        <div class="drawer-user-row">
+    
+    <!-- টপ ব্র্যান্ড রো -->
+    <div class="drawer-top-bar">
+        <div style="display:flex; align-items:center; gap:8px;">
+            <img src="https://i.ibb.co.com/qL1pzwXD/ei-1780837828216-removebg-preview.webp" style="width:26px; height:26px; border-radius:50%; object-fit:contain;" alt="logo">
+            <b style="font-size:13.5px; color:#0b2545; font-weight:800;">স্বপ্নযাত্রা ২০০৫</b>
+        </div>
+        <button class="drawer-close-btn" onclick="closeAppDrawer()">&times;</button>
+    </div>
+
+    <!-- ভাসমান নেভি-গোল্ড মেম্বার কার্ড -->
+    <div class="drawer-member-card">
+        <div style="display:flex; align-items:center; gap:10px;">
             <div id="drawerAvatar" class="drawer-avatar">U</div>
-            <div style="min-width:0;">
-                <b id="drawerUserName" style="font-size:15px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">লোড হচ্ছে...</b>
-                <small id="drawerUserId" style="font-size:11px; color:#fde68a; font-weight:700;">ID: ---</small>
-                <small id="drawerUserPhone" style="font-size:10.5px; color:#e2e8f0; font-weight:600; display:block;"></small>
+            <div style="min-width:0; flex:1;">
+                <b id="drawerUserName" style="font-size:14px; display:block; line-height:1.25; white-space:normal; word-break:break-word;">লোড হচ্ছে...</b>
+                <small id="drawerUserId" style="font-size:11px; color:#fde68a; font-weight:700; display:block; margin-top:2px;">ID: ---</small>
             </div>
         </div>
-        <div class="drawer-bal-pill">
-            <span>মোট সঞ্চয় স্থিতি</span>
-            <b id="drawerUserBal">৳ ০</b>
+        <div style="height:1px; background:rgba(255,255,255,0.14); margin:10px 0 8px;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px;">
+            <span>সঞ্চয়: <b id="drawerUserBal" style="color:#fbbf24; font-weight:800;">৳ ০</b></span>
+            <span>বকেয়া: <b id="drawerUserDue" style="color:#fca5a5; font-weight:800;">৳ ০</b></span>
         </div>
     </div>
 
+    <!-- পরিচ্ছন্ন মেনু -->
     <div class="drawer-menu">
-        <div class="drawer-item" onclick="drawerGo('homePage')"><i class="fas fa-home"></i><span>হোম পাসবুক</span></div>
-        <div class="drawer-item" onclick="drawerGo('fundPage')"><i class="fas fa-plus-circle"></i><span>সঞ্চয় জমা দিন</span></div>
-        <div class="drawer-item" onclick="drawerGo('historyPage')"><i class="fas fa-receipt"></i><span>লেনদেন ইতিহাস ও রসিদ</span></div>
-        <div class="drawer-item" onclick="drawerGo('reportPage')"><i class="fas fa-file-invoice-dollar"></i><span>সঞ্চয় স্টেটমেন্ট</span></div>
-        <div class="drawer-item" onclick="drawerGo('noticePage')"><i class="fas fa-bell"></i><span>সমিতির নোটিশ বোর্ড</span></div>
-        <div class="drawer-item" onclick="drawerGo('profilePage')"><i class="fas fa-user-cog"></i><span>প্রোফাইল ও পাসওয়ার্ড</span></div>
-        <div id="drawerAdminBtn" class="drawer-item drawer-admin" style="display:none;" onclick="drawerGo('adminDashboardPage')"><i class="fas fa-user-shield"></i><span>অ্যাডমিন প্যানেল</span></div>
-        <div class="drawer-item" onclick="closeAppDrawer(); toggleSopnoAI();"><i class="fas fa-robot"></i><span>AI সহায়তা ডেস্ক</span></div>
-        <div class="drawer-item" onclick="drawerGo('devPage')"><i class="fas fa-headset"></i><span>কারিগরি যোগাযোগ</span></div>
+        <div class="drawer-item" data-page="homePage" onclick="drawerGo('homePage')"><i class="fas fa-home"></i><span>হোম পাসবুক</span></div>
+        <div class="drawer-item" data-page="fundPage" onclick="drawerGo('fundPage')"><i class="fas fa-plus-circle"></i><span>সঞ্চয় জমা দিন</span></div>
+        <div class="drawer-item" data-page="historyPage" onclick="drawerGo('historyPage')"><i class="fas fa-receipt"></i><span>লেনদেন ইতিহাস</span></div>
+        <div class="drawer-item" data-page="reportPage" onclick="drawerGo('reportPage')"><i class="fas fa-chart-pie"></i><span>সঞ্চয় রিপোর্ট</span></div>
+        <div class="drawer-item" data-page="noticePage" onclick="drawerGo('noticePage')"><i class="fas fa-bell"></i><span>নোটিশ বোর্ড</span></div>
+
+        <div id="drawerAdminBtn" class="drawer-item drawer-admin" data-page="adminDashboardPage" style="display:none; margin-top:4px;" onclick="drawerGo('adminDashboardPage')">
+            <i class="fas fa-user-shield"></i><span>অ্যাডমিন প্যানেল</span>
+            <span style="margin-left:auto; font-size:9px; font-weight:800; background:#d97706; color:#fff; padding:2px 6px; border-radius:999px;">ADMIN</span>
+        </div>
+
+        <div class="drawer-divider"></div>
+
+        <div class="drawer-item" data-page="profilePage" onclick="drawerGo('profilePage')"><i class="fas fa-user-cog"></i><span>প্রোফাইল ও পাসওয়ার্ড</span></div>
+        <div class="drawer-item" onclick="closeAppDrawer(); toggleSopnoAI();"><i class="fas fa-robot"></i><span>AI সহকারী</span></div>
+        <div class="drawer-item" data-page="devPage" onclick="drawerGo('devPage')"><i class="fas fa-headset"></i><span>কারিগরি সহায়তা</span></div>
     </div>
 
-    <div class="drawer-footer">
-        <div class="logout-btn" style="margin-top:0;" onclick="closeAppDrawer(); logout();"><i class="fas fa-sign-out-alt"></i> লগ আউট করুন</div>
+    <!-- ফুটার -->
+    <div class="drawer-footer-clean">
+        <div onclick="closeAppDrawer(); logout();" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:10px; border-radius:12px; background:#fff5f5; color:#dc2626; font-size:13px; font-weight:800; border:1px solid #fecaca; cursor:pointer;">
+            <i class="fas fa-sign-out-alt"></i> লগ আউট করুন
+        </div>
+        <div style="text-align:center; font-size:10px; color:#94a3b8; font-weight:700; margin-top:7px;">মাসিক কিস্তি ৳১,০০০ • ১–১৫ তারিখ</div>
     </div>
 </aside>
 
@@ -1427,75 +1545,112 @@
         </div>
     </div>
 
-    <!-- Full-page Member Details -->
+    <!-- Full-page Member Details (Compact & Organized) -->
     <div id="adminMemberDetPage" class="page">
-        <div class="card" style="text-align: left; padding: 18px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <h3 id="detPageName" style="color: var(--sk-primary); margin: 0; font-size: 16px;">সদস্য বিবরণ</h3>
-                <span style="color: var(--sk-text-muted); font-size: 12px; font-weight: bold;" id="detPageId">ID: 000</span>
-            </div>
-
-            <center style="margin: 12px 0;">
-                <div id="detMemberPhotoBox" style="width: 76px; height: 76px; border-radius: 50%; background: #e0f2fe; color: #0284c7; font-size: 28px; font-weight: bold; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid var(--sk-primary); margin: auto;">U</div>
-            </center>
+        <div class="card" style="text-align: left; padding: 14px;">
             
-            <button class="btn" style="background:#047857; margin-bottom: 8px;" onclick="downloadSingleMemberPDF(activeId)"><i class="fas fa-file-pdf"></i> মেম্বার স্টেটমেন্ট (PDF)</button>
-            <button class="btn" style="background:#0f172a; margin-bottom: 12px;" onclick="downloadDigitalIDCard(activeId)"><i class="fas fa-id-card"></i> ডিজিটাল আইডি কার্ড (JPG)</button>
-
-            <div class="sk-dashboard-banner" style="margin-top: 8px;">
-                <div class="sk-banner-card sk-card-green"><small>সঞ্চয়</small><b id="detPageBal">৳ ০</b></div>
-                <div class="sk-banner-card sk-card-purple"><small>ঋণ</small><b id="detPageLoan">৳ ০</b></div>
-                <div class="sk-banner-card" style="background: #f97316;"><small>বকেয়া</small><b id="detPageDues">৳ ০</b></div>
+            <!-- প্রোফাইল হেডার -->
+            <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px dashed #dbe3ed;">
+                <div id="detMemberPhotoBox" style="width: 68px; height: 68px; border-radius: 50%; background: #e0f2fe; color: #0284c7; font-size: 26px; font-weight: bold; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2.5px solid #d97706; box-shadow: 0 3px 10px rgba(11,37,69,0.12); margin-bottom: 7px;">U</div>
+                <h3 id="detPageName" style="color: var(--sk-primary); margin: 0 0 5px 0; font-size: 15.5px; font-weight: 800; line-height: 1.25; word-break: break-word;">সদস্য বিবরণ</h3>
+                <span id="detPageId" style="display: inline-block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;">ID: 000</span>
             </div>
 
-            <div style="background:#f8fafc; border:1px solid var(--sk-border); padding:14px; border-radius:14px; margin-top:14px;">
-                <h4 style="margin:0 0 8px 0; color:var(--sk-primary); font-size:13px;"><i class="fas fa-user-edit"></i> তথ্য সংশোধন</h4>
-                <small style="color:var(--sk-text-muted); font-size: 11px;">নাম:</small> <input type="text" id="editName" style="padding:8px;">
-                <small style="color:var(--sk-text-muted); font-size: 11px;">আইডি:</small> <input type="text" id="editId" style="padding:8px;">
-                <small style="color:var(--sk-text-muted); font-size: 11px;">মোবাইল নম্বর:</small> <input type="tel" id="editPhone" style="padding:8px;">
-                <small style="color:var(--sk-text-muted); font-size: 11px;">পাসওয়ার্ড:</small> <input type="text" id="editPass" style="padding:8px;">
+            <!-- ৩টি স্ট্যাটাস কার্ড -->
+            <div class="sk-dashboard-banner" style="gap: 7px; margin-bottom: 10px;">
+                <div class="sk-banner-card sk-card-green" style="padding: 8px 9px;"><small style="font-size: 10px;">সঞ্চয়</small><b id="detPageBal" style="font-size: 13.5px;">৳ ০</b></div>
+                <div class="sk-banner-card sk-card-purple" style="padding: 8px 9px;"><small style="font-size: 10px;">ঋণ</small><b id="detPageLoan" style="font-size: 13.5px;">৳ ০</b></div>
+                <div class="sk-banner-card" style="background: #f97316; padding: 8px 9px;"><small style="font-size: 10px;">বকেয়া</small><b id="detPageDues" style="font-size: 13.5px;">৳ ০</b></div>
+            </div>
+
+            <!-- স্টেটমেন্ট PDF ও আইডি কার্ড বাটন (পাশাপাশি ১ লাইনে) -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+                <button class="btn" style="background: #047857; margin: 0; min-height: 38px; padding: 8px 6px; font-size: 11.5px;" onclick="downloadSingleMemberPDF(activeId)"><i class="fas fa-file-pdf"></i> স্টেটমেন্ট PDF</button>
+                <button class="btn" style="background: #0f172a; margin: 0; min-height: 38px; padding: 8px 6px; font-size: 11.5px;" onclick="downloadDigitalIDCard(activeId)"><i class="fas fa-id-card"></i> আইডি কার্ড JPG</button>
+            </div>
+
+            <!-- তথ্য সংশোধন (২-কলাম গ্রিডে গোছানো) -->
+            <div style="background: #f8fafc; border: 1px solid var(--sk-border); padding: 11px; border-radius: 13px; margin-bottom: 10px;">
+                <h4 style="margin: 0 0 8px 0; color: var(--sk-primary); font-size: 12.5px; display: flex; align-items: center; gap: 6px;"><i class="fas fa-user-edit"></i> তথ্য সংশোধন</h4>
                 
-                <small style="color:var(--sk-text-muted); font-size: 11px; display:block; margin-top:6px;">প্রোফাইল ছবি পরিবর্তন:</small>
-                <div class="photo-picker-box" style="background:#ffffff; border:1px dashed var(--sk-primary); padding:10px; border-radius:10px; cursor:pointer;" onclick="triggerPhotoChooser('editPhotoFile', 'editPhotoBase64')">
-                    <span style="display: block; font-size: 11.5px; font-weight: bold; color: var(--sk-primary); text-align:center;">নতুন ছবি আপলোড</span>
+                <div style="margin-bottom: 7px;">
+                    <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">নাম:</small>
+                    <input type="text" id="editName" style="min-height: 36px; height: 36px; padding: 6px 10px; margin: 2px 0 0; font-size: 12.5px; border-radius: 9px;">
                 </div>
-                <input type="file" id="editPhotoFile" accept="image/*" onchange="compressAndGetBase64(this, 'editPhotoBase64')" style="display: none;">
-                <input type="hidden" id="editPhotoBase64">
 
-                <button class="btn" style="margin-top:10px;" onclick="updateProfileAdmin()">তথ্য সেভ করুন</button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 7px;">
+                    <div>
+                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">আইডি:</small>
+                        <input type="text" id="editId" style="min-height: 36px; height: 36px; padding: 6px 10px; margin: 2px 0 0; font-size: 12.5px; border-radius: 9px;">
+                    </div>
+                    <div>
+                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">মোবাইল নম্বর:</small>
+                        <input type="tel" id="editPhone" style="min-height: 36px; height: 36px; padding: 6px 10px; margin: 2px 0 0; font-size: 12.5px; border-radius: 9px;">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; margin-bottom: 9px;">
+                    <div>
+                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">পাসওয়ার্ড:</small>
+                        <input type="text" id="editPass" style="min-height: 36px; height: 36px; padding: 6px 10px; margin: 2px 0 0; font-size: 12.5px; border-radius: 9px;">
+                    </div>
+                    <div>
+                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">প্রোফাইল ছবি:</small>
+                        <div class="photo-picker-box" style="background: #ffffff; border: 1px dashed var(--sk-primary); height: 36px; border-radius: 9px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 2px;" onclick="triggerPhotoChooser('editPhotoFile', 'editPhotoBase64')">
+                            <i class="fas fa-camera" style="font-size: 11px; color: var(--sk-primary);"></i>
+                            <span style="font-size: 11px; font-weight: 700; color: var(--sk-primary);">ছবি আপলোড</span>
+                        </div>
+                        <input type="file" id="editPhotoFile" accept="image/*" onchange="compressAndGetBase64(this, 'editPhotoBase64')" style="display: none;">
+                        <input type="hidden" id="editPhotoBase64">
+                    </div>
+                </div>
+
+                <button class="btn" style="margin: 0; min-height: 38px; padding: 8px; font-size: 12.5px;" onclick="updateProfileAdmin()"><i class="fas fa-save"></i> তথ্য সেভ করুন</button>
             </div>
 
-            <h3 style="font-size:13.5px; color: var(--sk-primary); margin-top: 16px; justify-content: flex-start;"><i class="fas fa-coins"></i> ম্যানুয়াল টাকা সমন্বয়</h3>
-            <select id="mField" style="padding: 8px;"><option value="balance">সঞ্চয়</option><option value="loan">ঋণ</option><option value="dues">বকেয়া</option></select>
-            <input type="number" id="mAmt" placeholder="পরিমাণ" style="padding: 8px;">
-            <div style="display:flex; gap:8px;">
-                <button class="btn" style="flex:1" onclick="updateMoney('add')">যোগ</button>
-                <button class="btn" style="background:#dc2626; flex:1" onclick="updateMoney('minus')">বিয়োগ</button>
+            <!-- ম্যানুয়াল টাকা সমন্বয় (পাশাপাশি ১ সারিতে) -->
+            <div style="background: #f8fafc; border: 1px solid var(--sk-border); padding: 11px; border-radius: 13px; margin-bottom: 10px;">
+                <h4 style="margin: 0 0 8px 0; color: var(--sk-primary); font-size: 12.5px; display: flex; align-items: center; gap: 6px;"><i class="fas fa-coins"></i> ম্যানুয়াল টাকা সমন্বয়</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                    <select id="mField" style="min-height: 36px; height: 36px; padding: 5px 8px; margin: 0; font-size: 12.5px; border-radius: 9px;">
+                        <option value="balance">সঞ্চয়</option>
+                        <option value="loan">ঋণ</option>
+                        <option value="dues">বকেয়া</option>
+                    </select>
+                    <input type="number" id="mAmt" placeholder="টাকার পরিমাণ" style="min-height: 36px; height: 36px; padding: 6px 10px; margin: 0; font-size: 12.5px; border-radius: 9px;">
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn" style="flex: 1; margin: 0; min-height: 36px; padding: 7px; font-size: 12px;" onclick="updateMoney('add')"><i class="fas fa-plus"></i> যোগ</button>
+                    <button class="btn" style="background: #dc2626; flex: 1; margin: 0; min-height: 36px; padding: 7px; font-size: 12px;" onclick="updateMoney('minus')"><i class="fas fa-minus"></i> বিয়োগ</button>
+                </div>
             </div>
-            
-            <button id="btnDeleteMember" class="btn" style="background:#dc2626; margin-top:20px;" onclick="permanentDeleteUser()">✖️ সদস্য ডিলিট</button>
-            <button class="btn" style="background:#64748b !important; box-shadow:none; margin-top: 8px;" onclick="showAdminTab('mPage', document.getElementById('tabMAdmin')); showPage('adminDashboardPage');">ফিরে যান</button>
+
+            <!-- ডিলিট ও ফিরে যান বাটন (পাশাপাশি) -->
+            <div style="display: flex; gap: 8px;">
+                <button id="btnDeleteMember" class="btn" style="background: #dc2626; flex: 1; margin: 0; min-height: 38px; padding: 8px; font-size: 12px;" onclick="permanentDeleteUser()">✖️ সদস্য ডিলিট</button>
+                <button class="btn" style="background: #64748b !important; box-shadow: none; flex: 1; margin: 0; min-height: 38px; padding: 8px; font-size: 12px;" onclick="showAdminTab('mPage', document.getElementById('tabMAdmin')); showPage('adminDashboardPage');">ফিরে যান</button>
+            </div>
         </div>
     </div>
 
     <!-- Full-page Khata / Statement -->
     <div id="adminKhataPage" class="page">
-        <div class="card" style="text-align: left; padding: 16px; margin-bottom: 12px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div>
-                    <h2 id="khataPageName" style="color: var(--sk-primary); margin: 0; font-size: 16px; font-weight: 800;">নাম</h2>
-                    <p id="khataPageId" style="font-size:11px; color:var(--sk-text-muted); margin:0;">ID: ---</p>
+        <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                <div style="flex: 1; min-width: 0;">
+                    <h2 id="khataPageName" style="color: var(--sk-primary); margin: 0 0 3px 0; font-size: clamp(13.5px, 3.8vw, 15.5px); font-weight: 800; line-height: 1.25; word-break: break-word;">নাম</h2>
+                    <p id="khataPageId" style="font-size: 11px; color: var(--sk-text-muted); margin: 0; font-weight: 600;">ID: ---</p>
                 </div>
-                <div style="text-align: right;">
-                    <small style="font-size: 10px; color: var(--sk-text-muted); font-weight: 700; display: block;">মোট জমা</small>
-                    <b id="khataPageTotal" style="color: var(--sk-primary); font-size: 18px; font-weight: 900;">৳ ০</b>
+                <div style="text-align: right; flex-shrink: 0; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 6px 11px; border-radius: 12px;">
+                    <small style="font-size: 9.5px; color: #065f46; font-weight: 700; display: block; white-space: nowrap;">মোট জমা</small>
+                    <b id="khataPageTotal" style="color: #047857; font-size: 16px; font-weight: 900; white-space: nowrap; display: block;">৳ ০</b>
                 </div>
             </div>
-            <div style="display: flex; gap: 8px; margin-top: 10px;">
-                <button class="btn" style="flex: 1.5; margin: 0; padding: 9px; font-size: 11px;" onclick="downloadSingleMemberPDF(currentKhataUid)">
+            <div style="display: flex; gap: 8px; margin-top: 11px;">
+                <button class="btn" style="flex: 1.4; margin: 0; min-height: 38px; padding: 8px; font-size: 11.5px;" onclick="downloadSingleMemberPDF(currentKhataUid)">
                     <i class="fas fa-file-pdf"></i> মেম্বার স্টেটমেন্ট (PDF)
                 </button>
-                <button class="btn" style="background:#e2e8f0; color:#334155 !important; flex: 1; margin: 0; padding: 9px; font-size: 11px; box-shadow:none;" onclick="showAdminTab('mPage', document.getElementById('tabMAdmin')); showPage('adminDashboardPage');">
+                <button class="btn" style="background:#e2e8f0; color:#334155 !important; flex: 1; margin: 0; min-height: 38px; padding: 8px; font-size: 11.5px; box-shadow:none;" onclick="showAdminTab('mPage', document.getElementById('tabMAdmin')); showPage('adminDashboardPage');">
                     ফিরে যান
                 </button>
             </div>
@@ -3845,72 +4000,71 @@ function customCollectionConfirm(msg) {
                     কোনো লেনদেনের তথ্য পাওয়া যায়নি
                 </div>`; 
         } else {
-            let tableHTML = `
-                <div class="table-container" style="border-radius: 16px; border: 1.5px solid var(--sk-border); box-shadow: var(--shadow-card); overflow: hidden; margin-top: 6px;">
-                    <table class="statement-table" style="width: 100%; border-collapse: collapse; font-size: 11.5px;">
-                        <thead>
-                            <tr style="background: #f8fafc; border-bottom: 2px solid var(--sk-border);">
-                                <th style="padding: 11px 4px; text-align: center; color: #334155; font-weight: 800; width: 17%;">তারিখ</th>
-                                <th style="padding: 11px 4px; text-align: center; color: #334155; font-weight: 800; width: 19%;">মাস</th>
-                                <th style="padding: 11px 4px; text-align: center; color: #334155; font-weight: 800; width: 18%;">পরিমাণ</th>
-                                <th style="padding: 11px 8px; text-align: left; color: #334155; font-weight: 800; width: 30%;">মাধ্যম ও TrxID</th>
-                                <th style="padding: 11px 4px; text-align: center; color: #334155; font-weight: 800; width: 16%;">অ্যাকশন</th>
-                            </tr>
-                        </thead>
-                        <tbody>
+            const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+            let ledgerHTML = `
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 8px; font-size: 11.5px; font-weight: 800; color: var(--sk-primary);">
+                    <span><i class="fas fa-list-ul" style="color: #d97706; margin-right: 5px;"></i> লেনদেন বিবরণী (${toBn(txs.length)} টি)</span>
+                    <span style="color: #64748b; font-size: 10.5px;">সর্বশেষ আগে</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
             `;
 
-            txs.forEach((t, idx) => { 
+            txs.forEach((t) => { 
                 sum += parseFloat(t.amount || 0); 
                 currentKhataTxs[t.id] = t;
-                const rowBg = idx % 2 === 0 ? '#ffffff' : '#fafafa';
 
-                let methodBg = '#e0f2fe', methodColor = '#0369a1';
+                let methodBg = '#e0f2fe', methodColor = '#0369a1', accentColor = '#0b2545';
                 const mLower = (t.method || '').toLowerCase();
-                if (mLower.includes('বিকাশ') || mLower.includes('bkash')) { methodBg = '#fce7f3'; methodColor = '#be185d'; }
-                else if (mLower.includes('নগদ') || mLower.includes('nagad')) { methodBg = '#ffedd5'; methodColor = '#c2410c'; }
-                else if (mLower.includes('হ্যান্ড') || mLower.includes('cash')) { methodBg = '#dcfce7'; methodColor = '#15803d'; }
+                if (mLower.includes('বিকাশ') || mLower.includes('bkash')) { methodBg = '#fce7f3'; methodColor = '#be185d'; accentColor = '#db2777'; }
+                else if (mLower.includes('নগদ') || mLower.includes('nagad')) { methodBg = '#ffedd5'; methodColor = '#c2410c'; accentColor = '#ea580c'; }
+                else if (mLower.includes('হ্যান্ড') || mLower.includes('cash')) { methodBg = '#dcfce7'; methodColor = '#15803d'; accentColor = '#16a34a'; }
 
-                tableHTML += `
-                    <tr style="background: ${rowBg}; border-bottom: 1px solid #f1f5f9; transition: background 0.15s;">
-                        <td style="padding: 11px 4px; text-align: center; color: var(--sk-text-muted); font-size: 11px; font-weight: 600;">
-                            ${t.date || 'N/A'}
-                        </td>
-                        <td style="padding: 11px 4px; text-align: center;">
-                            <span style="background: #f1f5f9; color: #1e293b; padding: 3px 8px; border-radius: 8px; font-weight: 700; font-size: 10.5px; border: 1px solid #e2e8f0; display: inline-block;">
-                                ${t.months || 'চলতি মাস'}
-                            </span>
-                        </td>
-                        <td style="padding: 11px 4px; text-align: center;">
-                            <b style="color: var(--sk-primary); font-size: 13px; font-weight: 900;">৳${parseFloat(t.amount || 0).toLocaleString('bn-BD')}</b>
-                        </td>
-                        <td style="padding: 11px 8px; text-align: left;">
-                            <span style="background: ${methodBg}; color: ${methodColor}; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; display: inline-block; margin-bottom: 2px;">
+                ledgerHTML += `
+                    <div style="background: #ffffff; border: 1px solid #dbe3ed; border-left: 4px solid ${accentColor}; border-radius: 13px; padding: 9px 11px; box-shadow: 0 2px 8px rgba(11,37,69,0.04);">
+                        
+                        <!-- সারি ১: মাস, তারিখ ও টাকার পরিমাণ -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px dashed #e2e8f0;">
+                            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0;">
+                                <span style="background: #eff6ff; color: #0b2545; padding: 2px 8px; border-radius: 7px; font-weight: 800; font-size: 11px; border: 1px solid #bfdbfe;">
+                                    ${t.months || 'চলতি মাস'}
+                                </span>
+                                <span style="color: #64748b; font-size: 11px; font-weight: 600;">
+                                    <i class="far fa-calendar-alt" style="font-size: 10px;"></i> ${t.date || 'N/A'}
+                                </span>
+                            </div>
+                            <b style="color: #047857; font-size: 14.5px; font-weight: 900; white-space: nowrap; flex-shrink: 0;">
+                                + ৳${parseFloat(t.amount || 0).toLocaleString('bn-BD')}
+                            </b>
+                        </div>
+
+                        <!-- সারি ২: মাধ্যম এবং এডিট/রসিদ বাটন -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px;">
+                            <span style="background: ${methodBg}; color: ${methodColor}; padding: 3px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 800; display: inline-block;">
                                 ${t.method || 'বিকাশ'}
                             </span>
-                            <div style="font-family: monospace; font-size: 10px; color: var(--sk-text-muted); word-break: break-all;">
-                                ${t.trx || 'Admin Cash'}
-                            </div>
-                        </td>
-                        <td style="padding: 11px 4px; text-align: center;">
-                            <div style="display: inline-flex; gap: 4px; align-items: center; justify-content: center;">
-                                <button style="background: #f97316; color: white; border: none; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 6px rgba(249, 115, 22, 0.25);" onclick="openTxnEdit('${id}', '${t.id}')" title="সংশোধন ও ডিলিট">
-                                    <i class="fas fa-edit" style="font-size: 11px;"></i>
+                            <div style="display: inline-flex; gap: 5px; flex-shrink: 0;">
+                                <button style="background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; padding: 4px 8px; border-radius: 7px; font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" onclick="openTxnEdit('${id}', '${t.id}')">
+                                    <i class="fas fa-edit"></i> এডিট
                                 </button>
-                                <button style="background: var(--sk-primary); color: white; border: none; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 6px rgba(4, 120, 87, 0.25);" onclick="downloadReceipt('${id}', '${t.id}')" title="রসিদ ডাউনলোড">
-                                    <i class="fas fa-receipt" style="font-size: 11px;"></i>
+                                <button style="background: var(--sk-primary); color: #fbbf24; border: none; padding: 4px 9px; border-radius: 7px; font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" onclick="downloadReceipt('${id}', '${t.id}')">
+                                    <i class="fas fa-receipt"></i> রসিদ
                                 </button>
                             </div>
-                        </td>
-                    </tr>
+                        </div>
+
+                        <!-- সারি ৩: পুরো জায়গাজুড়ে TrxID -->
+                        <div style="margin-top: 5px; font-size: 11px; color: #334155; font-weight: 600; background: #f8fafc; padding: 4px 8px; border-radius: 7px; border: 1px solid #f1f5f9; word-break: break-word; line-height: 1.35;">
+                            <span style="color: #64748b; font-weight: 700;">Trx:</span> ${t.trx || 'Admin Cash'}
+                        </div>
+
+                    </div>
                 `;
             }); 
 
-            tableHTML += `</tbody></table></div>`;
-            list.innerHTML = tableHTML;
+            ledgerHTML += `</div>`;
+            list.innerHTML = ledgerHTML;
         }
-
-        document.getElementById('khataPageTotal').innerText = "৳ " + sum.toLocaleString('bn-BD'); 
+ document.getElementById('khataPageTotal').innerText = "৳ " + sum.toLocaleString('bn-BD'); 
         showPage('adminKhataPage'); 
     }
 
@@ -5367,26 +5521,32 @@ async function downloadReceipt(uid, txnId) {
     function syncDrawerData() {
         const nameEl = document.getElementById('uNameDisp');
         const idEl = document.getElementById('uIdDisp');
-        const phoneEl = document.getElementById('uPhoneDisp');
         const balEl = document.getElementById('uBal');
+        const dueEl = document.getElementById('uDues');
         const badgeEl = document.getElementById('userBadge');
         const adminMenuBtn = document.getElementById('adminMenuBtn');
 
         const dName = document.getElementById('drawerUserName');
         const dId = document.getElementById('drawerUserId');
-        const dPhone = document.getElementById('drawerUserPhone');
         const dBal = document.getElementById('drawerUserBal');
+        const dDue = document.getElementById('drawerUserDue');
         const dAvatar = document.getElementById('drawerAvatar');
         const dAdmin = document.getElementById('drawerAdminBtn');
 
+        const toBnDigits = s => String(s || '').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
         if (dName && nameEl) dName.innerText = nameEl.innerText;
         if (dId && idEl) dId.innerText = idEl.innerText;
-        if (dPhone && phoneEl) dPhone.innerText = phoneEl.innerText;
-        if (dBal && balEl) dBal.innerText = balEl.innerText;
+        if (dBal && balEl) dBal.innerText = toBnDigits(balEl.innerText);
+        if (dDue && dueEl) dDue.innerText = toBnDigits(dueEl.innerText);
         if (dAvatar && badgeEl) dAvatar.innerHTML = badgeEl.innerHTML;
         if (dAdmin && adminMenuBtn) {
             dAdmin.style.display = (adminMenuBtn.style.display !== 'none') ? 'flex' : 'none';
         }
+
+        document.querySelectorAll('#appDrawer .drawer-item[data-page]').forEach(item => {
+            item.classList.toggle('active-drawer-item', item.dataset.page === currentPage);
+        });
     }
 
     function updateDrawerToggleVisibility() {
