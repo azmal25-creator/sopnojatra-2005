@@ -1778,12 +1778,16 @@
             <input type="text" id="passRecSrch" oninput="filterPasswordRecovery()" placeholder="নাম, আইডি বা মোবাইল নম্বর দিয়ে খুঁজুন..." style="width:100%; height:42px; min-height:42px; margin:0; padding:0 16px 0 40px; border-radius:50px; border:1px solid #dbe3ed; background:#ffffff; font-size:13px; font-weight:600; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
         </div>
 
-        <!-- ক্লিন গ্রুপড লিস্ট -->
-        <div id="passRecList" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; overflow:hidden; box-shadow:0 4px 16px rgba(15,23,42,0.05);">
+        <!-- কার্ড লিস্ট -->
+        <div id="passRecList">
             <center style="padding:24px;"><small style="color:#64748b;">লোড হচ্ছে...</small></center>
         </div>
+
+        <button type="button" class="btn" style="background:#64748b !important; box-shadow:none; margin-top: 14px;" onclick="showAdminTab('kPage', document.getElementById('tabKAdmin')); showPage('adminDashboardPage');">
+            <i class="fas fa-arrow-left"></i> ফিরে যান
+        </button>
     </div>
-    
+        
     <!-- Full-page Transaction Edit -->
     <div id="adminTxnEditPage" class="page">
         <div class="card" style="text-align: left; padding: 18px;">
@@ -2669,8 +2673,10 @@ function customCollectionConfirm(msg) {
 
     function showPage(id) {
         if (typeof closeMemberActionSheet === 'function') closeMemberActionSheet(true);
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+        }
         toggleLoader(true);
-        
         setTimeout(() => {
             const pageEl = document.getElementById(id);
             if (!pageEl) { toggleLoader(false); return; }
@@ -2706,6 +2712,20 @@ function customCollectionConfirm(msg) {
             if (id === 'reportPage') {
                 renderReportMonthlyChart();
             }
+
+            // প্রতিটি পেজ সবসময় একদম উপর (প্রথম লাইন) থেকে ওপেন করবে
+            const scrollPageToTop = () => {
+                window.scrollTo(0, 0);
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
+                ['passRecList', 'plPageContent', 'prevPageContent'].forEach(boxId => {
+                    const box = document.getElementById(boxId);
+                    if (box) box.scrollTop = 0;
+                });
+            };
+            scrollPageToTop();
+            requestAnimationFrame(scrollPageToTop);
+
             toggleLoader(false);
         }, 150);
     }
@@ -5230,7 +5250,7 @@ function renderPasswordRecoveryList() {
                     style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:#1d4ed8;font-family:monospace;font-size:12px;font-weight:800;">
                     <i class="fas fa-key" style="color:#64748b;font-size:11px;"></i>
                     ${dispPass}
-                    <i class="far fa-copy" style="font-size:10px;color:#94a3b8;"></i>
+                    
                 </span>
             `;
 
@@ -5297,7 +5317,7 @@ function renderPasswordRecoveryList() {
                                 font-weight:900;
                                 color:#172554;
                                 line-height:1.5;
-                                overflow-wrap:anywhere;
+                                overflow-wrap: break-word;
                             ">${name}</div>
 
                             <div style="
