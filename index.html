@@ -1421,6 +1421,9 @@
             </div>
 
             <div class="card" style="text-align: left; padding: 14px;">
+                <h3 style="color: var(--sk-primary); font-size: 14px; margin-bottom: 10px; justify-content: flex-start;">
+                    <i class="fas fa-file-invoice"></i> মাসিক রিপোর্ট ও পাসওয়ার্ড ব্যাকআপ
+                </h3>
                 <div style="display: flex; gap: 8px; margin-bottom:10px;">
                     <select id="reportMonth">
                         <option value="All">সব মাস</option><option value="জানুয়ারি">জানুয়ারি</option><option value="ফেব্রুয়ারি">ফেব্রুয়ারি</option><option value="মার্চ">মার্চ</option><option value="এপ্রিল">এপ্রিল</option><option value="মে">মে</option><option value="জুন">জুন</option><option value="জুলাই">জুলাই</option><option value="আগস্ট">আগস্ট</option><option value="সেপ্টেম্বর">সেপ্টেম্বর</option><option value="অক্টোবর">অক্টোবর</option><option value="নভেম্বর">নভেম্বর</option><option value="ডিসেম্বর">ডিসেম্বর</option>
@@ -1429,6 +1432,7 @@
                 </div>
                 <button class="btn" style="background:#0f172a;" onclick="prepareFullPDFPreview()"><i class="fas fa-file-pdf"></i> রিপোর্ট প্রিভিউ ও ডাউনলোড (PDF)</button>
                 <button class="btn" style="background:#334155; margin-top: 8px;" onclick="downloadCredentialsPDF()"><i class="fas fa-key"></i> সদস্য পাসওয়ার্ড ব্যাকআপ (PDF)</button>
+                <button class="btn" style="background: linear-gradient(135deg, #0b2545 0%, #1d4ed8 100%); margin-top: 8px;" onclick="openPasswordRecoveryPage()"><i class="fas fa-unlock-alt"></i> পাসওয়ার্ড পুনরুদ্ধার</button>
             </div>
             
             <div class="card" style="text-align: left; padding: 14px; margin-bottom: 14px;">
@@ -1739,7 +1743,7 @@
         <div class="card" style="text-align: left; padding: 18px;">
             <h3 id="prevPageTitle" style="color: var(--sk-primary); margin: 0 0 10px 0; font-size: 16px;">Report Preview</h3>
             
-            <div id="previewKpiContainer" class="preview-kpi-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;"></div>
+                                    <div id="previewKpiContainer" class="preview-kpi-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;"></div>
             <div id="prevPageContent" style="max-height: 380px; overflow-y: auto;"></div>
             
             <div style="display: flex; gap: 8px; margin-top: 14px;">
@@ -1752,6 +1756,34 @@
         </div>
     </div>
 
+<!-- Full-page Password Recovery Dashboard (Modern Minimal UI) -->
+    <div id="adminPasswordRecoveryPage" class="page">
+        <!-- ক্লিন টপ বার -->
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 2px 12px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button type="button" onclick="showAdminTab('kPage', document.getElementById('tabKAdmin')); showPage('adminDashboardPage');" style="width:36px; height:36px; border-radius:12px; border:1px solid #dbe3ed; background:#ffffff; color:#0b2545; display:flex; align-items:center; justify-content:center; font-size:15px; cursor:pointer; box-shadow:0 2px 6px rgba(11,37,69,0.06);">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div>
+                    <b style="font-size:16px; color:#0b2545; display:block; line-height:1.2;">পাসওয়ার্ড ম্যানেজার</b>
+                    <small style="font-size:11px; color:#64748b; font-weight:600;">সদস্যদের পাসওয়ার্ড দেখুন ও রিসেট করুন</small>
+                </div>
+            </div>
+            <span id="passRecTotalBadge" style="background:#ffffff; border:1px solid #dbe3ed; color:#0b2545; font-size:11px; font-weight:800; padding:5px 10px; border-radius:20px; white-space:nowrap;">মোট: ০ জন</span>
+        </div>
+
+        <!-- স্লিম সার্চ বার -->
+        <div style="position:relative; margin-bottom:12px;">
+            <i class="fas fa-search" style="position:absolute; left:15px; top:14px; color:#64748b; font-size:14px;"></i>
+            <input type="text" id="passRecSrch" onkeyup="filterPasswordRecovery()" placeholder="নাম, আইডি বা মোবাইল নম্বর দিয়ে খুঁজুন..." style="width:100%; height:42px; min-height:42px; margin:0; padding:0 16px 0 40px; border-radius:50px; border:1px solid #dbe3ed; background:#ffffff; font-size:13px; font-weight:600; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+        </div>
+
+        <!-- ক্লিন গ্রুপড লিস্ট -->
+        <div id="passRecList" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:18px; overflow:hidden; box-shadow:0 4px 16px rgba(15,23,42,0.05);">
+            <center style="padding:24px;"><small style="color:#64748b;">লোড হচ্ছে...</small></center>
+        </div>
+    </div>
+    
     <!-- Full-page Transaction Edit -->
     <div id="adminTxnEditPage" class="page">
         <div class="card" style="text-align: left; padding: 18px;">
@@ -2651,7 +2683,7 @@ function customCollectionConfirm(msg) {
             const hBadge = document.getElementById('userBadge');
             const titleTextEl = document.getElementById('hTitleText');
             
-            if (['loginPage', 'regPage', 'savedAccountsPage', 'adminDashboardPage', 'adminMemberDetPage', 'adminKhataPage', 'adminCollectionPage', 'adminPaymentListPage', 'adminReportPreviewPage', 'adminTxnEditPage'].includes(id)) {
+            if (['loginPage', 'regPage', 'savedAccountsPage', 'adminDashboardPage', 'adminMemberDetPage', 'adminKhataPage', 'adminCollectionPage', 'adminPaymentListPage', 'adminReportPreviewPage', 'adminTxnEditPage', 'adminPasswordRecoveryPage'].includes(id)) {
                 if(bNav) bNav.style.display = 'none';
                 if(hBadge) hBadge.style.display = 'none';
                 if(titleTextEl) titleTextEl.innerText = id.startsWith('admin') || id === 'savedAccountsPage' ? "অ্যাডমিন প্যানেল" : "স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি";
@@ -2938,6 +2970,10 @@ function customCollectionConfirm(msg) {
             closeMemberActionSheet();
             return;
         }
+        if (document.getElementById('passResetModalOverlay')) {
+            closeResetUserPasswordModal();
+            return;
+        }
         // ক্যালেন্ডার, ড্রয়ার বা সেভড অ্যাকাউন্ট শিট খোলা থাকলে আগে সেটি বন্ধ হবে
         if (document.getElementById('sjCalendarBackdrop')?.classList.contains('open')) {
             closeSjCalendar();
@@ -2957,7 +2993,7 @@ function customCollectionConfirm(msg) {
             showPage('adminDashboardPage');
         } else if (currentPage === 'adminTxnEditPage') {
             openKhata(editingUid);
-        } else if (currentPage === 'adminPaymentListPage' || currentPage === 'adminReportPreviewPage') {
+        } else if (currentPage === 'adminPaymentListPage' || currentPage === 'adminReportPreviewPage' || currentPage === 'adminPasswordRecoveryPage') {
             showAdminTab('kPage', document.getElementById('tabKAdmin')); 
             showPage('adminDashboardPage');
         } else if (currentPage === 'adminDashboardPage') {
@@ -5112,7 +5148,348 @@ function customCollectionConfirm(msg) {
         navigator.clipboard?.writeText(document.getElementById('prevPageContent').innerText);
         showToast("কপি করা হয়েছে!");
     }
+function escPassHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
 
+    async function openPasswordRecoveryPage() {
+        if (!isAdminMode) return customAlert("শুধুমাত্র অ্যাডমিন প্রবেশ করতে পারবেন!");
+        showPage('adminPasswordRecoveryPage');
+        const listEl = document.getElementById('passRecList');
+        if (listEl) listEl.innerHTML = `<center style="padding:20px;"><small style="color:var(--sk-text-muted);">তথ্য লোড হচ্ছে...</small></center>`;
+        const srchEl = document.getElementById('passRecSrch');
+        if (srchEl) srchEl.value = "";
+
+        toggleLoader(true);
+        try {
+            const { data: allUsers, error } = await supabaseClient.from('users').select('*');
+            toggleLoader(false);
+            if (error) return customAlert("তথ্য লোড করতে সমস্যা হয়েছে!");
+
+            if (allUsers) {
+                users = {};
+                allUsers.forEach(u => { users[u.id] = u; });
+            }
+            renderPasswordRecoveryList();
+        } catch (e) {
+            toggleLoader(false);
+            customAlert("সার্ভারের সাথে সংযোগ ব্যর্থ!");
+        }
+    }
+
+    
+
+function renderPasswordRecoveryList() {
+    const listEl = document.getElementById('passRecList');
+    const badgeEl = document.getElementById('passRecTotalBadge');
+    if (!listEl) return;
+
+    const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+    const sortedIds = getSortedUserIds();
+
+    let cardsHTML = "";
+    let count = 0;
+
+    sortedIds.forEach(id => {
+        const u = users[id];
+        if (!u) return;
+
+        count++;
+
+        const isProtectedSuper =
+            id === SUPER_ADMIN_ID && curId !== SUPER_ADMIN_ID;
+
+        const safeIdArg = escPassHtml(id);
+        const name = escPassHtml(u.name || 'সদস্য');
+        const safeId = escPassHtml(id);
+        const rawPass = String(u.pass || '---');
+        const dispPass = isProtectedSuper
+            ? '••••••'
+            : escPassHtml(rawPass);
+
+        const isPending = u.status === 'Pending';
+
+        const statusHTML = isPending
+            ? `<span style="background:#fff7ed;color:#c2410c;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;">
+                 ● Pending
+               </span>`
+            : `<span style="background:#ecfdf5;color:#047857;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;">
+                 ● Active
+               </span>`;
+
+        const passwordHTML = isProtectedSuper
+            ? `<span style="font-family:monospace;letter-spacing:2px;color:#94a3b8;font-weight:800;">••••••</span>`
+            : `
+                <span
+                    onclick="copyMemberPassword('${safeIdArg}')"
+                    style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:#1d4ed8;font-family:monospace;font-size:12px;font-weight:800;">
+                    <i class="fas fa-key" style="color:#64748b;font-size:11px;"></i>
+                    ${dispPass}
+                    <i class="far fa-copy" style="font-size:10px;color:#94a3b8;"></i>
+                </span>
+            `;
+
+        const actionsHTML = isProtectedSuper
+            ? `<span style="font-size:10px;font-weight:900;color:#0369a1;background:#e0f2fe;padding:6px 12px;border-radius:7px;">SUPER ADMIN</span>`
+            : `
+                <div style="display:flex;gap:7px;align-items:center;">
+                    <button
+                        type="button"
+                        onclick="copyMemberPassword('${safeIdArg}')"
+                        title="পাসওয়ার্ড কপি"
+                        style="height:34px;width:38px;border:1px solid #dbe3ed;background:#f8fafc;color:#334155;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0;">
+                        <i class="far fa-copy"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openResetUserPasswordModal('${safeIdArg}')"
+                        style="height:34px;padding:0 13px;border:0;background:#f59e0b;color:white;border-radius:9px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap;">
+                        <i class="fas fa-sync-alt"></i>
+                        রিসেট
+                    </button>
+                </div>
+            `;
+
+        cardsHTML += `
+            <div
+                data-search="${escPassHtml(`${u.name || ''} ${id} ${u.phone || ''}`)}"
+                style="
+                    background:#ffffff;
+                    border:1px solid #e2e8f0;
+                    border-radius:13px;
+                    padding:12px;
+                    margin-bottom:10px;
+                    box-shadow:0 2px 7px rgba(15,23,42,0.045);
+                    overflow:hidden;
+                ">
+
+                <div style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:flex-start;
+                    gap:8px;
+                ">
+                    <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                        <div style="
+                            width:37px;
+                            height:37px;
+                            min-width:37px;
+                            border-radius:11px;
+                            background:#eff6ff;
+                            color:#2563eb;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            font-size:15px;
+                        ">
+                            <i class="fas fa-user"></i>
+                        </div>
+
+                        <div style="min-width:0;">
+                            <div style="
+                                font-size:12px;
+                                font-weight:900;
+                                color:#172554;
+                                line-height:1.5;
+                                overflow-wrap:anywhere;
+                            ">${name}</div>
+
+                            <div style="
+                                font-size:10px;
+                                color:#64748b;
+                                font-weight:700;
+                                margin-top:2px;
+                            ">ID: ${safeId}</div>
+                        </div>
+                    </div>
+
+                    <div style="flex-shrink:0;">
+                        ${statusHTML}
+                    </div>
+                </div>
+
+                <div style="
+                    height:1px;
+                    background:#edf1f5;
+                    margin:11px 0;
+                "></div>
+
+                <div style="
+                    display:flex;
+                    align-items:center;
+                    justify-content:space-between;
+                    gap:8px;
+                    flex-wrap:wrap;
+                ">
+                    <div style="min-width:0;">
+                        <div style="
+                            font-size:9px;
+                            font-weight:800;
+                            color:#94a3b8;
+                            margin-bottom:5px;
+                            letter-spacing:.3px;
+                        ">PASSWORD</div>
+
+                        <div style="font-size:12px;">
+                            ${passwordHTML}
+                        </div>
+                    </div>
+
+                    <div style="flex-shrink:0;">
+                        ${actionsHTML}
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    if (badgeEl) {
+        badgeEl.innerText = `মোট: ${toBn(count)} জন`;
+    }
+
+    listEl.innerHTML = count > 0
+        ? `
+            <div style="width:100%;padding:2px 0;">
+                ${cardsHTML}
+            </div>
+        `
+        : `
+            <div style="
+                text-align:center;
+                padding:30px 15px;
+                background:#f8fafc;
+                border:1px dashed #cbd5e1;
+                border-radius:13px;
+                color:#94a3b8;
+            ">
+                <i class="fas fa-users" style="font-size:25px;margin-bottom:9px;"></i>
+                <div style="font-size:12px;font-weight:700;">
+                    কোনো সদস্য পাওয়া যায়নি
+                </div>
+            </div>
+        `;
+
+    filterPasswordRecovery();
+}
+
+
+
+    function filterPasswordRecovery() {
+        const q = (document.getElementById('passRecSrch')?.value || '').toLowerCase().trim();
+        document.querySelectorAll('#passRecList table tbody tr').forEach(row => {
+            const searchTxt = (row.getAttribute('data-search') || row.innerText || '').toLowerCase();
+            row.style.display = searchTxt.includes(q) ? '' : 'none';
+        });
+    }
+
+    function copyMemberPassword(uid) {
+        const u = users[uid];
+        if (!u) return;
+        if (uid === SUPER_ADMIN_ID && curId !== SUPER_ADMIN_ID) return customAlert("অনুমতি নেই!");
+        const pass = String(u.pass || '');
+        if (!pass) return showToast("পাসওয়ার্ড খালি!", "error");
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pass).then(() => showToast(`${u.name}-এর পাসওয়ার্ড কপি হয়েছে!`));
+        } else {
+            const el = document.createElement('textarea');
+            el.value = pass;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast(`${u.name}-এর পাসওয়ার্ড কপি হয়েছে!`);
+        }
+    }
+
+    function openResetUserPasswordModal(uid) {
+        const u = users[uid];
+        if (!u) return;
+        if (uid === SUPER_ADMIN_ID && curId !== SUPER_ADMIN_ID) {
+            return customAlert("সুপার অ্যাডমিনের পাসওয়ার্ড রিসেট করার অনুমতি নেই!");
+        }
+
+        closeResetUserPasswordModal();
+
+        const overlay = document.createElement('div');
+        overlay.id = 'passResetModalOverlay';
+        overlay.style.cssText = 'position:fixed; inset:0; z-index:999999; background:rgba(7,25,48,0.62); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; padding:18px;';
+
+        const box = document.createElement('div');
+        box.style.cssText = 'width:100%; max-width:380px; background:#ffffff; border-radius:20px; overflow:hidden; box-shadow:0 20px 55px rgba(7,25,48,0.32); border:1.5px solid #dbe3ed;';
+
+        box.innerHTML = `
+            <div style="background:linear-gradient(135deg, #071930 0%, #0b2545 70%, #1e40af 100%); color:#ffffff; padding:16px 18px; border-bottom:3px solid #d97706; display:flex; align-items:center; justify-content:space-between;">
+                <div>
+                    <b style="font-size:15px; color:#fbbf24; display:block;"><i class="fas fa-sync-alt"></i> পাসওয়ার্ড রিসেট</b>
+                    <small style="font-size:11px; color:#e2e8f0;">${escPassHtml(u.name)} (ID: ${escPassHtml(uid)})</small>
+                </div>
+                <button type="button" onclick="closeResetUserPasswordModal()" style="width:30px; height:30px; border-radius:50%; border:none; background:rgba(255,255,255,0.16); color:#ffffff; font-size:18px; cursor:pointer;">&times;</button>
+            </div>
+            <div style="padding:16px 18px; text-align:left;">
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px 12px; font-size:11.5px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="color:#64748b; font-weight:700;">বর্তমান পাসওয়ার্ড:</span>
+                    <b style="font-family:monospace; color:#dc2626; font-size:13px;">${escPassHtml(u.pass || '---')}</b>
+                </div>
+
+                <label style="font-size:11.5px; font-weight:800; color:#0b2545; display:block; margin-bottom:4px;">নতুন পাসওয়ার্ড লিখুন:</label>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="text" id="resetPassNewInput" placeholder="নতুন পাসওয়ার্ড দিন" style="margin:0; flex:1; font-weight:700;">
+                    <button type="button" onclick="generateRandomPassForReset()" style="height:42px; padding:0 12px; border-radius:12px; border:1px solid #bfdbfe; background:#eff6ff; color:#1d4ed8; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;">
+                        <i class="fas fa-magic"></i> অটো
+                    </button>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:16px;">
+                    <button type="button" onclick="closeResetUserPasswordModal()" style="flex:1; height:42px; border-radius:12px; border:1px solid #cbd5e1; background:#f1f5f9; color:#334155; font-size:13px; font-weight:700; cursor:pointer;">বাতিল</button>
+                    <button type="button" onclick="submitResetUserPassword('${escPassHtml(uid)}')" style="flex:1.4; height:42px; border-radius:12px; border:none; background:linear-gradient(135deg, #047857, #059669); color:#ffffff; font-size:13px; font-weight:800; cursor:pointer;">পাসওয়ার্ড সেভ করুন</button>
+                </div>
+            </div>
+        `;
+
+        overlay.appendChild(box);
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeResetUserPasswordModal();
+        });
+        document.body.appendChild(overlay);
+        setTimeout(() => document.getElementById('resetPassNewInput')?.focus(), 100);
+    }
+
+    function closeResetUserPasswordModal() {
+        document.getElementById('passResetModalOverlay')?.remove();
+    }
+
+    function generateRandomPassForReset() {
+        const rand = String(Math.floor(100000 + Math.random() * 900000));
+        const inp = document.getElementById('resetPassNewInput');
+        if (inp) inp.value = rand;
+    }
+
+    async function submitResetUserPassword(uid) {
+        const newPass = (document.getElementById('resetPassNewInput')?.value || '').trim();
+        if (!newPass) return customAlert("অনুগ্রহ করে নতুন পাসওয়ার্ড লিখুন!");
+
+        toggleLoader(true);
+        try {
+            const { error } = await supabaseClient.from('users').update({ pass: newPass }).eq('id', uid);
+            toggleLoader(false);
+            if (error) return customAlert("পাসওয়ার্ড আপডেট ব্যর্থ: " + error.message);
+
+            if (users[uid]) users[uid].pass = newPass;
+            closeResetUserPasswordModal();
+            renderPasswordRecoveryList();
+            showToast(`${users[uid]?.name || uid}-এর পাসওয়ার্ড রিসেট হয়েছে!`);
+        } catch (e) {
+            toggleLoader(false);
+            customAlert("সার্ভারে সমস্যা হয়েছে!");
+        }
+    }
    /* লোগো ও ডিজিটাল বারকোডসহ আধুনিক মানি রসিদ ডাউনলোড (সম্পূর্ণ আপডেটেড কোড) */
 async function downloadReceipt(uid, txnId) {
     toggleLoader(true);
@@ -5215,7 +5592,7 @@ async function downloadReceipt(uid, txnId) {
                         <img src="${RECEIPT_LOGO_URL}" crossorigin="anonymous" style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; background: #ffffff;">
                         <div>
                             <div style="font-size: 19px; font-weight: 800; color: #0b2545; line-height: 1.25;">স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি</div>
-                            <div style="font-size: 11.5px; color: #d97706; font-weight: 700; margin-top: 2px;">ডিজিটাল মানি রিসিট • বন্ধুত্ব | সঞ্চয় | প্রবৃত্তি</div>
+                            <div style="font-size: 11.5px; color: #d97706; font-weight: 700; margin-top: 2px;">ডিজিটাল মানি রিসিট • বন্ধুত্ব | সঞ্চয় | প্রবৃদ্ধি</div>
                         </div>
                     </div>
                     <div style="background: #059669; color: #ffffff; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap;">PAID / অনুমোদিত</div>
@@ -5240,7 +5617,7 @@ async function downloadReceipt(uid, txnId) {
                 <!-- জমার পরিমাণ ও সঞ্চয়/বকেয়া -->
                 <div style="background: rgba(239, 246, 255, 0.45); border: 1.5px solid #0b2545; border-radius: 10px; padding: 12px; margin-bottom: 12px; position: relative; z-index: 1;">
                     <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 6px;">
-                        <span><b>কিস্তির মাস:</b> ${t.months}</span>
+                        <span><b>সঞ্চয়ের মাস:</b> ${t.months}</span>
                         <span style="font-size: 18px; font-weight: 800; color: #0b2545;">জমা: ৳${parseFloat(t.amount || 0).toLocaleString('bn-BD')}</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; border-top: 1px dashed #94a3b8; padding-top: 6px;">
