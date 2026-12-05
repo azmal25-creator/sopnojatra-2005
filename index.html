@@ -5246,12 +5246,21 @@ function renderPasswordRecoveryList() {
             ? `<span style="font-family:monospace;letter-spacing:2px;color:#94a3b8;font-weight:800;">••••••</span>`
             : `
                 <span
-                    onclick="copyMemberPassword('${safeIdArg}')"
-                    style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:#1d4ed8;font-family:monospace;font-size:12px;font-weight:800;">
+                    class="recovery-pass-text"
+                    data-password="${escPassHtml(rawPass)}"
+                    data-hidden="true"
+                    style="display:inline-flex;align-items:center;gap:7px;color:#1d4ed8;font-family:monospace;font-size:12px;font-weight:800;">
                     <i class="fas fa-key" style="color:#64748b;font-size:11px;"></i>
-                    ${dispPass}
-                    
+                    <span>••••••••</span>
                 </span>
+
+                <button
+                    type="button"
+                    onclick="togglePassRecoveryEye(this)"
+                    title="পাসওয়ার্ড দেখুন"
+                    style="border:0;background:#eff6ff;color:#2563eb;border-radius:6px;width:29px;height:27px;margin-left:5px;cursor:pointer;">
+                    <i class="fas fa-eye"></i>
+                </button>
             `;
 
         const actionsHTML = isProtectedSuper
@@ -5356,7 +5365,12 @@ function renderPasswordRecoveryList() {
                             letter-spacing:.3px;
                         ">PASSWORD</div>
 
-                        <div style="font-size:12px;">
+                        <div style="
+                            font-size:12px;
+                            display:flex;
+                            align-items:center;
+                            gap:3px;
+                        ">
                             ${passwordHTML}
                         </div>
                     </div>
@@ -5399,8 +5413,37 @@ function renderPasswordRecoveryList() {
 }
 
 
+// Password Show / Hide
+function togglePassRecoveryEye(btn) {
+    const card = btn.closest('[data-search]');
+    if (!card) return;
 
-    function filterPasswordRecovery() {
+    const passEl = card.querySelector('.recovery-pass-text');
+    if (!passEl) return;
+
+    const textEl = passEl.querySelector('span');
+    const isHidden = passEl.dataset.hidden === 'true';
+
+    if (isHidden) {
+        textEl.textContent = passEl.dataset.password;
+        passEl.dataset.hidden = 'false';
+
+        // Show অবস্থায় Eye-off
+        btn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+        btn.title = 'পাসওয়ার্ড লুকান';
+
+    } else {
+        textEl.textContent = '••••••••';
+        passEl.dataset.hidden = 'true';
+
+        // Hide অবস্থায় Eye
+        btn.innerHTML = '<i class="fas fa-eye"></i>';
+        btn.title = 'পাসওয়ার্ড দেখুন';
+    }
+}
+
+
+function filterPasswordRecovery() {
         const q = (document.getElementById('passRecSrch')?.value || '').toLowerCase().trim();
         document.querySelectorAll('#passRecList [data-search]').forEach(card => {
             const searchTxt = (card.getAttribute('data-search') || card.innerText || '').toLowerCase();
