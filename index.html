@@ -1239,7 +1239,7 @@
             <h3 style="text-align: center; color: var(--sk-primary); font-size: 16px; margin-top:0;">লেনদেন ইতিহাস</h3>
             <div class="search-container">
                 <i class="fas fa-search"></i>
-                <input type="text" id="histSearch" onkeyup="filterHistory()" placeholder="তারিখ, মাস বা পরিমাণ লিখে খুঁজুন...">
+                <input type="text" id="histSearch" oninput="filterHistory()" placeholder="তারিখ, মাস বা পরিমাণ লিখে খুঁজুন...">
             </div>
             <div class="filter-tabs">
                 <span class="filter-tab active-tab" id="tabAll" onclick="setHistFilter('all')">সব</span>
@@ -1775,7 +1775,7 @@
         <!-- স্লিম সার্চ বার -->
         <div style="position:relative; margin-bottom:12px;">
             <i class="fas fa-search" style="position:absolute; left:15px; top:14px; color:#64748b; font-size:14px;"></i>
-            <input type="text" id="passRecSrch" onkeyup="filterPasswordRecovery()" placeholder="নাম, আইডি বা মোবাইল নম্বর দিয়ে খুঁজুন..." style="width:100%; height:42px; min-height:42px; margin:0; padding:0 16px 0 40px; border-radius:50px; border:1px solid #dbe3ed; background:#ffffff; font-size:13px; font-weight:600; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+            <input type="text" id="passRecSrch" oninput="filterPasswordRecovery()" placeholder="নাম, আইডি বা মোবাইল নম্বর দিয়ে খুঁজুন..." style="width:100%; height:42px; min-height:42px; margin:0; padding:0 16px 0 40px; border-radius:50px; border:1px solid #dbe3ed; background:#ffffff; font-size:13px; font-weight:600; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
         </div>
 
         <!-- ক্লিন গ্রুপড লিস্ট -->
@@ -5382,9 +5382,9 @@ function renderPasswordRecoveryList() {
 
     function filterPasswordRecovery() {
         const q = (document.getElementById('passRecSrch')?.value || '').toLowerCase().trim();
-        document.querySelectorAll('#passRecList table tbody tr').forEach(row => {
-            const searchTxt = (row.getAttribute('data-search') || row.innerText || '').toLowerCase();
-            row.style.display = searchTxt.includes(q) ? '' : 'none';
+        document.querySelectorAll('#passRecList [data-search]').forEach(card => {
+            const searchTxt = (card.getAttribute('data-search') || card.innerText || '').toLowerCase();
+            card.style.display = searchTxt.includes(q) ? 'block' : 'none';
         });
     }
 
