@@ -3353,7 +3353,7 @@ function customCollectionConfirm(msg) {
             let totalDues = dueSummary.totalDue;
 
             if(u) {
-                document.getElementById('uBal').innerText = "৳ " + parseFloat(u.balance || 0).toLocaleString();
+                document.getElementById('uBal').innerText = "৳ " + parseFloat(u.balance || 0).toLocaleString('bn-BD');
                 document.getElementById('uDues').innerText = "৳ " + totalDues.toLocaleString('bn-BD');
                 document.getElementById('uNameDisp').innerText = u.name;
                 document.getElementById('uPhoneDisp').innerText = u.phone ? "📞 " + u.phone : "";
@@ -3374,7 +3374,7 @@ function customCollectionConfirm(msg) {
                 
                 document.getElementById('repName').innerText = u.name;
                 document.getElementById('repPhone').innerText = u.phone || "---";
-                document.getElementById('repBal').innerText = "৳ " + parseFloat(u.balance || 0).toLocaleString();
+                document.getElementById('repBal').innerText = "৳ " + parseFloat(u.balance || 0).toLocaleString('bn-BD');
                 document.getElementById('repDue').innerText = "৳ " + totalDues.toLocaleString('bn-BD');
                 document.getElementById('repId').innerText = curId;
                 renderReportMonthlyChart();
@@ -3388,7 +3388,7 @@ function customCollectionConfirm(msg) {
 
             const { data: allApprovedUsers } = await supabaseClient.from('users').select('balance').eq('status', 'Approved');
             if(allApprovedUsers) {
-                document.getElementById('bankBal').innerText = "৳ " + allApprovedUsers.reduce((sum, r) => sum + parseFloat(r.balance || 0), 0).toLocaleString();
+                document.getElementById('bankBal').innerText = "৳ " + allApprovedUsers.reduce((sum, r) => sum + parseFloat(r.balance || 0), 0).toLocaleString('bn-BD');
             }
 
             const { data: notices } = await supabaseClient.from('notices').select('*').order('id', { ascending: false });
