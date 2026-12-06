@@ -924,7 +924,7 @@
             <i class="fas fa-bars"></i>
         </div>
         <div class="brand">
-            <img src="https://i.ibb.co.com/qL1pzwXD/ei-1780837828216-removebg-preview.webp" alt="logo">
+            <img src="https://bzoltdbzowebkdnhoqvc.supabase.co/storage/v1/object/public/logo/20261206_001707.png" alt="logo">
             <span id="hTitleText">স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি</span>
         </div>
     </div>
@@ -938,7 +938,7 @@
     <!-- টপ ব্র্যান্ড রো -->
     <div class="drawer-top-bar">
         <div style="display:flex; align-items:center; gap:8px;">
-            <img src="https://i.ibb.co.com/qL1pzwXD/ei-1780837828216-removebg-preview.webp" style="width:26px; height:26px; border-radius:50%; object-fit:contain;" alt="logo">
+            <img src="https://bzoltdbzowebkdnhoqvc.supabase.co/storage/v1/object/public/logo/20261206_001707.png" style="width:26px; height:26px; border-radius:50%; object-fit:contain;" alt="logo">
             <b style="font-size:13.5px; color:#0b2545; font-weight:800;">স্বপ্নযাত্রা ২০০৫</b>
         </div>
         <button class="drawer-close-btn" onclick="closeAppDrawer()">&times;</button>
@@ -993,7 +993,7 @@
 
    <!-- Login Page -->
     <div id="loginPage" class="page">
-        <center><img src="https://i.ibb.co.com/qL1pzwXD/ei-1780837828216-removebg-preview.webp" style="width: 85px; margin: 15px 0;" alt="logo"></center>
+        <center><img src="https://bzoltdbzowebkdnhoqvc.supabase.co/storage/v1/object/public/logo/20261206_001707.png" style="width: 85px; margin: 15px 0;" alt="logo"></center>
         <div class="card">
             <h3 style="margin-top:0; color:var(--sk-primary); justify-content: center;"><i class="fas fa-lock"></i> সদস্য লগইন পোর্টাল</h3>
             <form id="loginForm" onsubmit="event.preventDefault(); login();" autocomplete="on">
@@ -1933,7 +1933,7 @@
     let globalReportHTML = "", globalReportFilename = "";
     let globalReportRawData = [];
     
-    const FINAL_LOGO_URL = "https://i.ibb.co.com/qL1pzwXD/ei-1780837828216-removebg-preview.webp";
+    const FINAL_LOGO_URL = "https://bzoltdbzowebkdnhoqvc.supabase.co/storage/v1/object/public/logo/20261206_001707.png";
 
     let currentPlType = ""; 
     let currentPlData = []; 
@@ -3099,6 +3099,10 @@ function customCollectionConfirm(msg) {
             closeMemberActionSheet();
             return;
         }
+        if (document.getElementById('passwordOtpOverlay')) {
+    document.getElementById('passwordOtpOverlay').remove();
+    return;
+}
         if (document.getElementById('passResetModalOverlay')) {
             closeResetUserPasswordModal();
             return;
@@ -5662,7 +5666,65 @@ function filterPasswordRecovery() {
             customAlert("সার্ভারে সমস্যা হয়েছে!");
         }
     }
-   /* লোগো ও ডিজিটাল বারকোডসহ আধুনিক মানি রসিদ ডাউনলোড (সম্পূর্ণ আপডেটেড কোড) */
+    
+   /* লোগো ও ডিজিটাল বারকোডসহ আধুনিক মানি রসিদ ডাউনলোড (১০০% লোগো-গ্যারান্টি ফিক্সসহ) */
+async function receiptImgToSafeDataUri(url, timeoutMs = 3500) {
+    if (!url) return null;
+    // ১. fetch দিয়ে Blob -> PNG DataURI কনভার্ট (Android WebView ও CORS-এর জন্য সবচেয়ে নিরাপদ)
+    try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        const res = await fetch(url, { mode: 'cors', signal: ctrl.signal });
+        clearTimeout(timer);
+        if (res.ok) {
+            const blob = await res.blob();
+            const rawDataUrl = await new Promise((resolve, reject) => {
+                const fr = new FileReader();
+                fr.onload = () => resolve(fr.result);
+                fr.onerror = reject;
+                fr.readAsDataURL(blob);
+            });
+            return await new Promise((resolve) => {
+                const im = new Image();
+                im.onload = () => {
+                    try {
+                        const c = document.createElement('canvas');
+                        c.width = im.naturalWidth || 220;
+                        c.height = im.naturalHeight || 220;
+                        c.getContext('2d').drawImage(im, 0, 0);
+                        resolve(c.toDataURL('image/png'));
+                    } catch (e) { resolve(rawDataUrl); }
+                };
+                im.onerror = () => resolve(rawDataUrl);
+                im.src = rawDataUrl;
+            });
+        }
+    } catch (e) {}
+
+    // ২. Fallback: Image + crossOrigin দিয়ে Canvas -> PNG DataURI
+    try {
+        return await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.crossOrigin = 'anonymous';
+            const timer = setTimeout(() => reject(new Error('timeout')), timeoutMs);
+            im.onload = () => {
+                clearTimeout(timer);
+                try {
+                    const c = document.createElement('canvas');
+                    c.width = im.naturalWidth || 220;
+                    c.height = im.naturalHeight || 220;
+                    c.getContext('2d').drawImage(im, 0, 0);
+                    resolve(c.toDataURL('image/png'));
+                } catch (err) { reject(err); }
+            };
+            im.onerror = () => { clearTimeout(timer); reject(new Error('img error')); };
+            im.src = url;
+        });
+    } catch (e) {}
+
+    return null;
+}
+
 async function downloadReceipt(uid, txnId) {
     toggleLoader(true);
     let wrapper = null;
@@ -5716,7 +5778,20 @@ async function downloadReceipt(uid, txnId) {
 
         const advanceAmt = Math.max(0, Math.round(totalSavings - (expectedUpToNow - totalDue)));
 
-        const RECEIPT_LOGO_URL = "https://i.ibb.co.com/gb63ZYs1/20261121-121837.webp";
+        const RECEIPT_LOGO_URL = "https://bzoltdbzowebkdnhoqvc.supabase.co/storage/v1/object/public/logo/20261206_001707.png";
+        const FALLBACK_SVG_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><circle cx="110" cy="110" r="105" fill="#fff" stroke="#0b5ed7" stroke-width="5"/><circle cx="110" cy="110" r="95" fill="none" stroke="#0b5ed7" stroke-width="3.5" stroke-dasharray="28 12 4 12"/><circle cx="110" cy="72" r="40" fill="none" stroke="#d97706" stroke-width="4.5"/><circle cx="94" cy="52" r="6" fill="#0b5ed7"/><path d="M80 60 Q94 74 108 55" fill="none" stroke="#0b5ed7" stroke-width="6" stroke-linecap="round"/><circle cx="123" cy="50" r="6" fill="#f97316"/><path d="M108 54 Q123 70 136 53" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round"/><path d="M84 105 Q122 92 145 58" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/><polygon points="148,50 135,58 148,66" fill="#84cc16"/><text x="110" y="148" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="800" fill="#0b2545">স্বপ্নযাত্রা</text><text x="110" y="172" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="800" fill="#0b2545">২০০৫</text><text x="110" y="191" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0b2545">• বন্ধুত্ব | সঞ্চয় | প্রবৃত্তি •</text></svg>`);
+
+        const qrData = encodeURIComponent(`SHOPNOJATRA 2005\nRECEIPT: #SJ-${t.id}\nID: ${uid}\nNAME: ${u.name}\nAMOUNT: BDT ${t.amount}\nDATE: ${t.date}\nSTATUS: PAID`);
+        const qrCodeImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&margin=2&data=${qrData}`;
+
+        // লোগো ও QR আগে থেকে Base64 PNG-তে রূপান্তর
+        const [logoTry1, logoTry2, safeQrUri] = await Promise.all([
+            receiptImgToSafeDataUri(RECEIPT_LOGO_URL),
+            typeof FINAL_LOGO_URL !== 'undefined' ? receiptImgToSafeDataUri(FINAL_LOGO_URL) : Promise.resolve(null),
+            receiptImgToSafeDataUri(qrCodeImgUrl)
+        ]);
+        const finalReceiptLogo = logoTry1 || logoTry2 || FALLBACK_SVG_LOGO;
+        const finalQrSrc = safeQrUri || qrCodeImgUrl;
 
         // ডিজিটাল বারকোড (CODE128) তৈরি
         let barcodeImgHTML = "";
@@ -5740,14 +5815,10 @@ async function downloadReceipt(uid, txnId) {
             }
         } catch (bcErr) { console.error(bcErr); }
 
-        const qrData = encodeURIComponent(`SHOPNOJATRA 2005\nRECEIPT: #SJ-${t.id}\nID: ${uid}\nNAME: ${u.name}\nAMOUNT: BDT ${t.amount}\nDATE: ${t.date}\nSTATUS: PAID`);
-        const qrCodeImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&margin=2&data=${qrData}`;
-
         const dueOrAdvHtml = totalDue > 0
             ? `<span style="color:#dc2626; font-weight:700;">বকেয়া: ৳${totalDue.toLocaleString('bn-BD')}</span>`
             : `<span style="color:#059669; font-weight:700;">অগ্রিম: ৳${advanceAmt.toLocaleString('bn-BD')}</span>`;
 
-        // বড় নাম ও বড় TrxID অটো-অ্যাডজাস্ট
         const safeName = String(u.name || '');
         const nameFontSize = safeName.length > 34 ? '10.5px' : (safeName.length > 24 ? '11.5px' : '13px');
         const safeTrx = String(t.trx || 'N/A');
@@ -5756,15 +5827,15 @@ async function downloadReceipt(uid, txnId) {
         const receiptHTML = `
             <div style="width: 540px; background: #ffffff; padding: 24px; border: 3px solid #0b2545; border-radius: 16px; position: relative; overflow: hidden; box-sizing: border-box; font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif; color: #0f172a; text-align: left;">
                 <!-- জলছাপ লোগো -->
-                <img src="${RECEIPT_LOGO_URL}" crossorigin="anonymous" style="position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); width: 260px; height: 260px; opacity: 0.22; pointer-events: none; border-radius: 50%; object-fit: cover; z-index: 0;">
+                <img src="${finalReceiptLogo}" style="position: absolute; top: 52%; left: 50%; transform: translate(-50%, -50%); width: 260px; height: 260px; opacity: 0.22; pointer-events: none; border-radius: 50%; object-fit: cover; z-index: 0;">
 
                 <!-- হেডার -->
                 <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #d97706; padding-bottom: 12px; margin-bottom: 14px; position: relative; z-index: 1;">
                     <div style="display: flex; align-items: center; gap: 12px;">
-                        <img src="${RECEIPT_LOGO_URL}" crossorigin="anonymous" style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; background: #ffffff;">
+                        <img src="${finalReceiptLogo}" style="width: 58px; height: 58px; border-radius: 50%; object-fit: cover; background: #ffffff;">
                         <div>
                             <div style="font-size: 19px; font-weight: 800; color: #0b2545; line-height: 1.25;">স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি</div>
-                            <div style="font-size: 11.5px; color: #d97706; font-weight: 700; margin-top: 2px;">ডিজিটাল মানি রিসিট • বন্ধুত্ব | সঞ্চয় | প্রবৃদ্ধি</div>
+                            <div style="font-size: 11.5px; color: #d97706; font-weight: 700; margin-top: 2px;">ডিজিটাল মানি রিসিট • বন্ধুত্ব | সঞ্চয় | প্রবৃত্তি</div>
                         </div>
                     </div>
                     <div style="background: #059669; color: #ffffff; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap;">PAID / অনুমোদিত</div>
@@ -5804,7 +5875,7 @@ async function downloadReceipt(uid, txnId) {
                         ${barcodeImgHTML}
                         <div style="font-size: 10px; color: #64748b; margin-top: 4px;">স্বয়ংক্রিয়ভাবে তৈরি ডিজিটাল রসিদ (স্বাক্ষর নিষ্প্রয়োজন)</div>
                     </div>
-                    <img src="${qrCodeImgUrl}" crossorigin="anonymous" style="width: 76px; height: 76px; border: 1px solid #dbe3ed; padding: 2px; border-radius: 6px; background: #ffffff;">
+                    <img src="${finalQrSrc}" crossorigin="anonymous" style="width: 76px; height: 76px; border: 1px solid #dbe3ed; padding: 2px; border-radius: 6px; background: #ffffff;">
                 </div>
             </div>`;
 
