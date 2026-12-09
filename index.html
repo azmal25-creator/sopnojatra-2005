@@ -886,6 +886,32 @@
             background: #e2e8f0 !important;
             margin: 4px 6px !important;
         }
+        /* Push Notification Banner & Admin List Text Justify */
+        #pushBannerMsg {
+            display: block !important;
+            text-align: justify !important;
+            text-justify: inter-word;
+            line-height: 1.6 !important;
+            white-space: pre-wrap;
+        }
+        #pushList .item-row {
+            align-items: flex-start !important;
+            gap: 8px;
+        }
+        #pushList .item-row > div:first-child {
+            flex: 1;
+            max-width: none !important;
+            text-align: justify !important;
+            text-justify: inter-word;
+            line-height: 1.6;
+        }
+        #pushList .item-row > div:first-child span {
+            display: block;
+            margin-top: 4px;
+            white-space: pre-wrap;
+            text-align: justify !important;
+            text-justify: inter-word;
+        }
     </style>
 </head>
 <body>
