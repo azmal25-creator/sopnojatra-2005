@@ -15,6 +15,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.5/JsBarcode.all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
@@ -4399,40 +4400,226 @@ function goBackFromReportPreview() {
         showPage('adminDashboardPage');
     }
     async function downloadDigitalIDCard(targetUid) {
-        if (!targetUid || !users[targetUid]) return customAlert("তথ্য মেলেনি!");
-        toggleLoader(true);
-        const u = users[targetUid], d = new Date();
-        const dateStr = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
-        const photoBoxHTML = u.avatar_url ? `<img src="${u.avatar_url}" crossorigin="anonymous" style="width: 100px; height: 120px; border-radius: 8px; object-fit: cover;">` : `<div style="width: 100px; height: 120px; background: #047857; color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold;">${u.name.charAt(0).toUpperCase()}</div>`;
-        const idCardHTML = `
-            <div style="width: 600px; padding: 25px; background: #ffffff; color: #0f172a; border: 2.5px solid #047857; border-radius: 16px; box-sizing: border-box; text-align: center;">
-                <div style="display: flex; flex-direction: column; align-items: center; border-bottom: 2px solid #047857; padding-bottom: 12px; margin-bottom: 16px;">
-                    <img src="${FINAL_LOGO_URL}" crossorigin="anonymous" style="width: 50px; height: 50px; object-fit: contain;">
-                    <h2 style="margin: 4px 0 0 0; font-size: 20px; color: #047857; font-weight: 800;">স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি</h2>
-                    <p style="margin: 2px 0 0 0; font-size: 11px; color: #64748b;">ডিজিটাল সদস্য পরিচয়পত্র</p>
-                </div>
-                <div style="display: flex; gap: 16px; align-items: center; background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; text-align: left;">
-                    <div>${photoBoxHTML}</div>
-                    <div style="font-size: 13px; line-height: 1.8;">
-                        <div><b>সদস্য নাম:</b> <span style="font-size: 15px; font-weight: 800; color: #047857;">${u.name}</span></div>
-                        <div><b>সদস্য আইডি:</b> <span style="background: #e0f2fe; padding: 2px 8px; border-radius: 4px; color: #0284c7; font-weight: bold;">${targetUid}</span></div>
-                        <div><b>মোবাইল নম্বর:</b> <span>${u.phone || '---'}</span></div>
-                        <div><b>মোট সঞ্চয়:</b> <b style="color: #047857;">৳ ${parseFloat(u.balance || 0).toLocaleString('bn-BD')}</b></div>
-                    </div>
-                </div>
-                <div style="display: flex; justify-content: space-between; font-size: 10px; color: #64748b; margin-top: 12px;"><div>ইস্যু: ${dateStr}</div><div style="font-weight: bold; color: #047857;">ডিজিটাল ভেরিফাইড</div></div>
-            </div>`;
-        const wrapper = document.createElement('div'); wrapper.style.cssText = 'position:fixed; top:0; left:0; width:0; height:0; overflow:hidden;';
-        const container = document.createElement('div'); container.style.cssText = 'width:600px; background:white;'; container.innerHTML = idCardHTML;
-        wrapper.appendChild(container); document.body.appendChild(wrapper);
-        await waitForImages(container);
+        if (!targetUid || !users[targetUid]) return customAlert("সদস্যের তথ্য মেলেনি!");
+        toggleLoader(true, "স্মার্ট ডিজিটাল আইডি কার্ড তৈরি হচ্ছে...");
+        let wrapper = null;
+
         try {
-            const canvas = await html2canvasWithTimeout(container.firstElementChild, { scale: 2.5, useCORS: true });
-            const imgData = canvas.toDataURL('image/jpeg', 0.98), filename = `ID_Card_${targetUid}.jpg`;
-            if (typeof Android !== "undefined" && Android.savePDF) Android.savePDF(imgData.split(',')[1], filename);
-            else { const link = document.createElement('a'); link.href = imgData; link.download = filename; document.body.appendChild(link); link.click(); document.body.removeChild(link); }
-            wrapper.remove(); toggleLoader(false); showToast("আইডি কার্ড ডাউনলোড সম্পন্ন!");
-        } catch (err) { wrapper.remove(); toggleLoader(false); customAlert("আইডি কার্ড তৈরিতে সমস্যা হয়েছে!"); }
+            const u = users[targetUid];
+            const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const d = new Date();
+            const dateStr = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+
+            const nameStr = String(u.name || 'Member').trim();
+            const initialChar = esc(nameStr.charAt(0).toUpperCase());
+            const isApproved = !u.status || u.status === 'Approved';
+            const roleTitle = (String(targetUid) === SUPER_ADMIN_ID) ? 'সুপার অ্যাডমিন' : (isApproved ? 'অনুমোদিত সদস্য' : 'পেন্ডিং সদস্য');
+            const totalSav = parseFloat(u.balance || 0).toLocaleString('bn-BD');
+
+            // ডিজিটাল বারকোড তৈরি (অফলাইন)
+            let barcodeImgHTML = "";
+            try {
+                if (typeof JsBarcode !== "undefined") {
+                    const bcCanvas = document.createElement('canvas');
+                    const bcValue = (`SJ2005-${targetUid}`).replace(/[^\x20-\x7E]/g, '') || `SJ2005`;
+                    JsBarcode(bcCanvas, bcValue, {
+                        format: "CODE128",
+                        lineColor: "#0b2545",
+                        width: 1.8,
+                        height: 36,
+                        displayValue: true,
+                        fontSize: 10,
+                        font: "monospace",
+                        margin: 2,
+                        background: "#f8fafc"
+                    });
+                    barcodeImgHTML = `<img src="${bcCanvas.toDataURL('image/png')}" style="height: 44px; max-width: 230px; object-fit: contain; display: block;">`;
+                }
+            } catch (bcErr) { console.error(bcErr); }
+
+            // ডিজিটাল QR কোড তৈরি (অফলাইন ক্যানভাস + অনলাইন ফলব্যাক)
+            const qrPayload = `SHOPNOJATRA 2005\nID: ${targetUid}\nNAME: ${nameStr}\nPHONE: ${u.phone || 'N/A'}\nSAVINGS: BDT ${parseFloat(u.balance || 0)}\nSTATUS: ${isApproved ? 'VERIFIED' : 'PENDING'}`;
+            let qrImgHTML = "";
+            try {
+                if (typeof qrcode !== "undefined") {
+                    const qr = qrcode(0, 'M');
+                    qr.addData(qrPayload);
+                    qr.make();
+                    const mCount = qr.getModuleCount();
+                    const qrCanvas = document.createElement('canvas');
+                    const size = 180;
+                    qrCanvas.width = size;
+                    qrCanvas.height = size;
+                    const ctx = qrCanvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, size, size);
+                    ctx.fillStyle = '#0b2545';
+                    const cell = size / mCount;
+                    for (let r = 0; r < mCount; r++) {
+                        for (let c = 0; c < mCount; c++) {
+                            if (qr.isDark(r, c)) {
+                                const x1 = Math.floor(c * cell), y1 = Math.floor(r * cell);
+                                const x2 = Math.floor((c + 1) * cell), y2 = Math.floor((r + 1) * cell);
+                                ctx.fillRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
+                            }
+                        }
+                    }
+                    qrImgHTML = `<img src="${qrCanvas.toDataURL('image/png')}" style="width: 100%; height: 100%; object-fit: contain; display: block;">`;
+                }
+            } catch (qrErr) { console.error(qrErr); }
+
+            if (!qrImgHTML) {
+                const qrUrl = `https://quickchart.io/qr?size=140&margin=1&text=${encodeURIComponent(qrPayload)}`;
+                qrImgHTML = `<img src="${qrUrl}" crossorigin="anonymous" style="width: 100%; height: 100%; object-fit: contain; display: block;">`;
+            }
+
+            // প্রোফাইল ছবি
+            const hasAvatar = !!(u.avatar_url && String(u.avatar_url).trim());
+            const photoBoxHTML = `
+                <div style="width: 112px; height: 132px; border-radius: 14px; background: linear-gradient(135deg, #0b2545 0%, #1e40af 100%); border: 2.5px solid #d97706; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(11,37,69,0.18);">
+                    <span style="color: #fbbf24; font-size: 42px; font-weight: 800;">${initialChar}</span>
+                    ${hasAvatar ? `<img src="${esc(u.avatar_url)}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">` : ''}
+                </div>`;
+
+            const idCardHTML = `
+                <div style="width: 660px; background: #ffffff; color: #0f172a; border: 2px solid #0b2545; border-radius: 22px; box-sizing: border-box; overflow: hidden; position: relative; font-family: 'Noto Sans Bengali', 'Hind Siliguri', Arial, sans-serif;">
+                    <!-- হেডার ব্যানার -->
+                    <div style="background: linear-gradient(135deg, #071930 0%, #0b2545 65%, #1e3a8a 100%); padding: 16px 22px; color: #ffffff; border-bottom: 4px solid #d97706; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 52px; height: 52px; border-radius: 50%; background: #ffffff; padding: 3px; border: 2px solid #fbbf24; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <img src="${FINAL_LOGO_URL}" crossorigin="anonymous" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            <div>
+                                <div style="font-size: 19px; font-weight: 800; color: #ffffff; line-height: 1.2;">স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি</div>
+                                <div style="font-size: 11px; color: #fde68a; font-weight: 700; margin-top: 2px;">ডিজিটাল স্মার্ট সদস্য পরিচয়পত্র (SMART MEMBER ID)</div>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="background: ${isApproved ? '#059669' : '#d97706'}; color: #ffffff; padding: 4px 10px; border-radius: 20px; font-size: 10.5px; font-weight: 800; display: inline-block; border: 1px solid rgba(255,255,255,0.35);">
+                                ${isApproved ? '✓ VERIFIED' : '⏳ PENDING'}
+                            </span>
+                            <div style="font-size: 10px; color: #cbd5e1; font-family: monospace; font-weight: 700; margin-top: 4px;">CARD #SJ-${esc(targetUid)}</div>
+                        </div>
+                    </div>
+
+                    <!-- মেইন বডি + নিখুঁত ওয়াটারমার্ক -->
+                    <div style="padding: 20px 22px; position: relative; background: #ffffff;">
+                        <img src="${FINAL_LOGO_URL}" crossorigin="anonymous" style="position: absolute; top: 50%; left: 50%; width: 175px; height: 175px; margin-top: -87px; margin-left: -87px; object-fit: contain; opacity: 0.085; pointer-events: none; z-index: 0;">
+
+                        <div style="display: flex; align-items: center; gap: 18px; position: relative; z-index: 1;">
+                            <!-- বাম: ছবি ও চিপ -->
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0;">
+                                ${photoBoxHTML}
+                                <span style="background: #eff6ff; color: #0b2545; border: 1px solid #bfdbfe; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 800;">
+                                    ${roleTitle}
+                                </span>
+                            </div>
+
+                            <!-- মাঝখান: তথ্য -->
+                            <div style="flex: 1; min-width: 0; text-align: left;">
+                                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                                    <div style="width: 32px; height: 22px; border-radius: 5px; background: linear-gradient(135deg, #fcd34d 0%, #d97706 100%); border: 1px solid #92400e; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                        <div style="width: 18px; height: 12px; border: 1px solid rgba(120,53,15,0.55); border-radius: 2px;"></div>
+                                    </div>
+                                    <span style="font-size: 10.5px; color: #64748b; font-weight: 800; letter-spacing: 0.5px;">DIGITAL IDENTITY</span>
+                                </div>
+
+                                <div style="font-size: 19px; font-weight: 800; color: #071930; line-height: 1.25; margin-bottom: 6px; overflow-wrap: break-word;">
+                                    ${esc(nameStr)}
+                                </div>
+
+                                <div style="display: inline-block; background: #0b2545; color: #fbbf24; padding: 3px 11px; border-radius: 8px; font-size: 12px; font-weight: 800; font-family: monospace; margin-bottom: 10px;">
+                                    ID: ${esc(targetUid)}
+                                </div>
+
+                                <div style="background: rgba(248,250,252,0.62); border: 1px solid #dbe3ed; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.75;">
+                                    <div><span style="color: #64748b; font-weight: 700;">মোবাইল নম্বর:</span> <b style="color: #0f172a;">${esc(u.phone || '---')}</b></div>
+                                    <div><span style="color: #64748b; font-weight: 700;">মোট সঞ্চয়:</span> <b style="color: #047857; font-size: 14px;">৳ ${totalSav}</b></div>
+                                    <div><span style="color: #64748b; font-weight: 700;">ইস্যু তারিখ:</span> <b style="color: #0f172a;">${dateStr}</b></div>
+                                </div>
+                            </div>
+
+                            <!-- ডান: QR কোড -->
+                            <div style="text-align: center; background: #f8fafc; border: 1px solid #dbe3ed; border-radius: 14px; padding: 10px; flex-shrink: 0;">
+                                <div style="width: 92px; height: 92px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px; display: flex; align-items: center; justify-content: center;">
+                                    ${qrImgHTML}
+                                </div>
+                                <div style="font-size: 9px; font-weight: 800; color: #0b2545; margin-top: 5px; letter-spacing: 0.4px;">SCAN TO VERIFY</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- নিচের ডিজিটাল বারকোড ও সিল -->
+                    <div style="background: #f8fafc; border-top: 1.5px dashed #cbd5e1; padding: 10px 22px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>${barcodeImgHTML}</div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 11px; font-weight: 800; color: #047857;">ডিজিটাল ভেরিফাইড পরিচয়পত্র</div>
+                            <div style="font-size: 9.5px; color: #64748b; margin-top: 2px;">স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি • অফিসিয়াল রেকর্ড</div>
+                        </div>
+                    </div>
+                </div>`;
+
+            wrapper = document.createElement('div');
+            wrapper.style.cssText = 'position:fixed; top:0; left:0; width:0; height:0; overflow:hidden; z-index:-1;';
+            const container = document.createElement('div');
+            container.style.cssText = 'width:660px; background:#ffffff;';
+            container.innerHTML = idCardHTML;
+            wrapper.appendChild(container);
+            document.body.appendChild(wrapper);
+
+            const imgs = Array.from(container.querySelectorAll('img'));
+            await Promise.all(imgs.map(async (img) => {
+                const src = img.getAttribute('src') || '';
+                if (!src || src.startsWith('data:')) return;
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 5000);
+                    const resp = await fetch(src, { mode: 'cors', cache: 'no-store', signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                    const blob = await resp.blob();
+                    const dataUrl = await new Promise((res, rej) => {
+                        const fr = new FileReader();
+                        fr.onload = () => res(fr.result);
+                        fr.onerror = rej;
+                        fr.readAsDataURL(blob);
+                    });
+                    img.removeAttribute('crossorigin');
+                    img.src = dataUrl;
+                } catch (e) {
+                    img.remove();
+                }
+            }));
+            await waitForImages(container);
+
+            const canvas = await html2canvasWithTimeout(
+                container.firstElementChild,
+                { scale: 2.3, useCORS: true, backgroundColor: '#ffffff', width: 660 },
+                20000
+            );
+            const imgData = canvas.toDataURL('image/jpeg', 0.96);
+            const filename = `ID_Card_${targetUid}.jpg`.replace(/[\\/:*?"<>|\s]+/g, '_');
+
+            if (typeof Android !== "undefined" && Android.savePDF) {
+                Android.savePDF(imgData.split(',')[1], filename);
+            } else {
+                const link = document.createElement('a');
+                link.href = imgData;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            toggleLoader(false);
+            showToast("ডিজিটাল আইডি কার্ড ডাউনলোড সম্পন্ন!");
+        } catch (err) {
+            console.error("ID Card Error:", err);
+            toggleLoader(false);
+            customAlert("আইডি কার্ড তৈরিতে সমস্যা হয়েছে! (" + (err?.message || "ত্রুটি") + ")");
+        } finally {
+            if (wrapper) wrapper.remove();
+        }
     }
 
     const PL_ALL_MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
