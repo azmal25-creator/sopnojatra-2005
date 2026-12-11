@@ -913,6 +913,45 @@
             text-align: justify !important;
             text-justify: inter-word;
         }
+        /* ==================== টাইটেল গ্রেডিয়েন্ট অ্যানিমেশন ==================== */
+        @keyframes sopnoTitleGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        #hTitleText {
+            display: inline-block;
+            padding: 2px 0;
+            line-height: 1.38 !important;
+            background: linear-gradient(90deg, #ffffff 0%, #fde68a 25%, #fbbf24 50%, #7dd3fc 75%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: sopnoTitleGradient 3.5s linear infinite;
+        }
+
+        .drawer-top-bar b {
+            display: inline-block;
+            padding: 2px 0;
+            line-height: 1.35;
+            background: linear-gradient(90deg, #0b2545 0%, #2563eb 35%, #d97706 70%, #0b2545 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: sopnoTitleGradient 3.5s linear infinite;
+        }
+        header .brand img {
+            width: 38px !important;
+            height: 38px !important;
+            min-width: 38px;
+            padding: 1px !important;
+            border: 2px solid #fde68a !important;
+            object-fit: contain;
+        }
     </style>
 </head>
 <body>
@@ -998,7 +1037,6 @@
         <div style="text-align:center; font-size:10px; color:#94a3b8; font-weight:700; margin-top:7px;">মাসিক সঞ্চয় ৳১,০০০ • ১–১৫ তারিখ</div>
     </div>
 </aside>
-
 <div class="container">
 
    <!-- Login Page -->
@@ -1195,7 +1233,7 @@
             </div>
             <div id="repMonthlyChartGrid" class="rep-chart-grid"></div>
         </div>
-<button type="button" class="btn" style="background: linear-gradient(135deg, #047857 0%, #059669 100%); margin-top: 2px; margin-bottom: 8px;" onclick="downloadUserTotalStatementPDF()">
+        <button type="button" class="btn" style="background: linear-gradient(135deg, #047857 0%, #059669 100%); margin-top: 2px; margin-bottom: 8px;" onclick="downloadUserTotalStatementPDF()">
             <i class="fas fa-file-pdf"></i> সকল স্টেটমেন্ট ডাউনলোড (PDF)
         </button>
         <button class="btn" style="background:#64748b !important; box-shadow:none; margin-top: 5px;" onclick="handleBackPress()">ফিরে যান</button>
@@ -1876,7 +1914,6 @@
         </div>
     </div>
 </div>
-
 <!-- ==================== LOGIC AND APIS SCRIPT ==================== -->
 <script>
     const SUPABASE_URL = "https://bzoltdbzowebkdnhoqvc.supabase.co";
@@ -2109,7 +2146,6 @@
         }
         container.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000001; width: min(86vw, 315px); pointer-events: none; display: flex; align-items: center; justify-content: center;';
 
-        // আগের টোস্ট ও টাইমার পরিষ্কার করা যাতে একটার ওপর আরেকটা না চাপে
         if (window.__sjToastTimer) clearTimeout(window.__sjToastTimer);
         container.innerHTML = '';
 
@@ -2875,7 +2911,7 @@
             openKhata(editingUid);
         } else if (currentPage === 'adminReportPreviewPage') {
             goBackFromReportPreview();
-        } else if (currentPage === 'adminPaymentListPage' || currentPage === 'adminPasswordRecoveryPage') {
+        } else if (currentPage === 'adminPaymentListPage' || currentPage === 'adminPasswordRecoveryPage' || currentPage === 'adminAuditLogPage') {
             showAdminTab('kPage', document.getElementById('tabKAdmin')); 
             showPage('adminDashboardPage');
         } else if (currentPage === 'adminDashboardPage') { showPage('homePage'); }
@@ -2994,7 +3030,8 @@
             if (homeDot) homeDot.style.display = 'none';
         }
     }
-async function downloadUserTotalStatementPDF() {
+
+    async function downloadUserTotalStatementPDF() {
         if (!curId) return customAlert("সদস্য তথ্য পাওয়া যায়নি!");
         const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
         toggleLoader(true, "PDF প্রস্তুত করা হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন");
@@ -3183,6 +3220,7 @@ async function downloadUserTotalStatementPDF() {
             if (wrapper) wrapper.remove();
         }
     }
+
     async function refreshUserData() {
         if(!curId) return;
         try {
@@ -4064,7 +4102,7 @@ async function downloadUserTotalStatementPDF() {
         activeId = editId; refreshAdminData(); openMemberDetails(activeId);
     }
 
-function updateVerifyBadge() {
+    function updateVerifyBadge() {
         let pV = 0;
         for (let id in users) { if(users[id].status === "Pending") pV++; }
         const toBn = n => n.toString().replace(/\d/g, d => ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][d]);
@@ -4147,13 +4185,13 @@ function updateVerifyBadge() {
             pageRows.forEach((r, idx) => {
                 const rowBg = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
                 if (isCredentials) {
-                    fullHTML += `<tr style="background: ${rowBg}; height: 35px;"><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.serial}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800;">${r.id}</td><td style="border: 1px solid #64748b; padding: 4px 6px; text-align: left;">${r.name}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; color: #dc2626; font-weight: 800;">${r.pass}</td></tr>`;
+                    fullHTML += `<tr style="background: ${rowBg}; height: 35px;"><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.serial}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800; overflow-wrap: anywhere;">${r.id}</td><td style="border: 1px solid #64748b; padding: 4px 6px; text-align: left; overflow-wrap: break-word;">${r.name}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; color: #dc2626; font-weight: 800; word-break: break-all; overflow-wrap: anywhere;">${r.pass}</td></tr>`;
                 } else if (isPaymentList) {
                     const statusColor = r.status === 'পরিশোধিত' ? '#047857' : '#dc2626';
                     const amtStr = r.status === 'পরিশোধিত' ? `৳${r.rawAmount || r.amount}` : `বকেয়া: ৳${r.dues || 0}`;
-                    fullHTML += `<tr style="background: ${rowBg}; height: 35px;"><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.serial}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.id}</td><td style="border: 1px solid #64748b; padding: 4px 6px; text-align: left;">${r.name}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800;">${amtStr}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.months}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; color: ${statusColor}; font-weight: 800;">${r.status}</td></tr>`;
+                    fullHTML += `<tr style="background: ${rowBg}; height: 35px;"><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.serial}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; overflow-wrap: anywhere;">${r.id}</td><td style="border: 1px solid #64748b; padding: 4px 6px; text-align: left; overflow-wrap: break-word;">${r.name}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800;">${amtStr}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; overflow-wrap: break-word;">${r.months}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; color: ${statusColor}; font-weight: 800; word-break: break-word;">${r.status}</td></tr>`;
                 } else {
-                    fullHTML += `<tr style="background: ${rowBg}; height: 35px;"><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.serial}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.date}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800;">${r.id}</td><td style="border: 1px solid #64748b; padding: 4px 6px; text-align: left;">${r.name}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800;">${r.amount}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.months}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.method}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.trx}</td></tr>`;
+                    fullHTML += `<tr style="background: ${rowBg}; height: 35px;"><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.serial}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${r.date}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800; overflow-wrap: anywhere;">${r.id}</td><td style="border: 1px solid #64748b; padding: 4px 6px; text-align: left; overflow-wrap: break-word;">${r.name}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800;">${r.amount}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; overflow-wrap: break-word; line-height: 1.25;">${r.months}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; overflow-wrap: break-word;">${r.method}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-size: 9.5px; line-height: 1.25; word-break: break-all; overflow-wrap: anywhere;">${r.trx}</td></tr>`;
                 }
             });
             fullHTML += `</tbody></table><div style="position: absolute; bottom: 10px; right: 25px; font-size: 9px; color: #64748b;">পৃষ্ঠা ${page + 1} / ${totalPages}</div></div>`;
@@ -4183,7 +4221,7 @@ function updateVerifyBadge() {
     }
 
     async function prepareFullPDFPreview() {
-    window.reportPreviewReturnTarget = 'kPage';
+        window.reportPreviewReturnTarget = 'kPage';
         const selMonth = document.getElementById('reportMonth').value, selYear = document.getElementById('reportYear').value;
         toggleLoader(true);
         try {
@@ -4202,8 +4240,8 @@ function updateVerifyBadge() {
                     const tx = userTxMap[id.toLowerCase()];
                     if (tx) {
                         paidCount++;
-const mCnt = (tx.months ? ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"].filter(m => tx.months.includes(m)).length : 1) || 1;
-totalAmtSum += (selMonth === "All") ? parseFloat(tx.amount || 0) : Math.round(parseFloat(tx.amount || 0) / mCnt);
+                        const mCnt = (tx.months ? ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"].filter(m => tx.months.includes(m)).length : 1) || 1;
+                        totalAmtSum += (selMonth === "All") ? parseFloat(tx.amount || 0) : Math.round(parseFloat(tx.amount || 0) / mCnt);
                         reportRows.push({ serial: index + 1, date: tx.date, id: id, name: u.name, amount: `৳${tx.amount}`, months: tx.months, method: tx.method, trx: tx.trx, status: 'পরিশোধিত' });
                         globalReportRawData.push({ "ক্রমিক": index + 1, "তারিখ": tx.date, "আইডি": id, "নাম": u.name, "পরিমাণ": tx.amount, "মাস": tx.months, "মাধ্যম": tx.method, "Trx ID": tx.trx, "অবস্থা": "পরিশোধিত" });
                     } else {
@@ -4214,13 +4252,14 @@ totalAmtSum += (selMonth === "All") ? parseFloat(tx.amount || 0) : Math.round(pa
                 }
             });
 
-            const headers = `<th style="border:1px solid #000; padding:4px; width:6%;">ক্রমিক</th><th style="border:1px solid #000; padding:4px; width:10%;">তারিখ</th><th style="border:1px solid #000; padding:4px; width:9%;">আইডি</th><th style="border:1px solid #000; padding:4px; width:19%;">নাম</th><th style="border:1px solid #000; padding:4px; width:11%;">পরিমাণ</th><th style="border:1px solid #000; padding:4px; width:16%;">মাস</th><th style="border:1px solid #000; padding:4px; width:9%;">মাধ্যম</th><th style="border:1px solid #000; padding:4px; width:20%;">${typeof isSingle !== 'undefined' ? 'বিবরণ' : 'অবস্থা'}</th>`;
+            const headers = `<th style="border:1px solid #000; padding:4px; width:6%;">ক্রমিক</th><th style="border:1px solid #000; padding:4px; width:10%;">তারিখ</th><th style="border:1px solid #000; padding:4px; width:9%;">আইডি</th><th style="border:1px solid #000; padding:4px; width:19%;">নাম</th><th style="border:1px solid #000; padding:4px; width:11%;">পরিমাণ</th><th style="border:1px solid #000; padding:4px; width:16%;">মাস</th><th style="border:1px solid #000; padding:4px; width:9%;">মাধ্যম</th><th style="border:1px solid #000; padding:4px; width:20%;">অবস্থা</th>`;
             globalReportHTML = generateChunkedPDFHTML(`সদস্য সঞ্চয় ও বকেয়া রিপোর্ট (${selMonth} - ${selYear})`, headers, reportRows, false);
             globalReportFilename = `Report_${selMonth}_${selYear}.pdf`;
             toggleLoader(false);
             renderPreviewKPIs(paidCount, unpaidCount, totalAmtSum);
-           const kpiBoxes = document.querySelectorAll('#previewKpiContainer > div');
-if (selMonth !== 'All' && kpiBoxes[2]) kpiBoxes[2].innerHTML = `<small style="font-size:8.5px; color:#dc2626;">বকেয়া (${unpaidCount})</small><b style="font-size:11.5px; color:#dc2626; display:block;">৳${unpaidCount * 1000}</b>`; renderModernScreenPreview(reportRows, false, false, 'prevPageContent');
+            const kpiBoxes = document.querySelectorAll('#previewKpiContainer > div');
+            if (selMonth !== 'All' && kpiBoxes[2]) kpiBoxes[2].innerHTML = `<small style="font-size:8.5px; color:#dc2626;">বকেয়া (${unpaidCount})</small><b style="font-size:11.5px; color:#dc2626; display:block;">৳${unpaidCount * 1000}</b>`;
+            renderModernScreenPreview(reportRows, false, false, 'prevPageContent');
             document.getElementById('prevPageTitle').innerText = `মাসিক রিপোর্ট (${selMonth})`;
             showPage('adminReportPreviewPage');
         } catch(e) { toggleLoader(false); customAlert("প্রিভিউ ব্যর্থ!"); }
@@ -4391,7 +4430,8 @@ if (selMonth !== 'All' && kpiBoxes[2]) kpiBoxes[2].innerHTML = `<small style="fo
             customAlert("মেম্বার স্টেটমেন্ট তৈরিতে সমস্যা হয়েছে!");
         }
     }
-function goBackFromReportPreview() {
+
+    function goBackFromReportPreview() {
         if (window.reportPreviewReturnTarget === 'mPage') {
             showAdminTab('mPage', document.getElementById('tabMAdmin'));
         } else {
@@ -4399,6 +4439,7 @@ function goBackFromReportPreview() {
         }
         showPage('adminDashboardPage');
     }
+
     async function downloadDigitalIDCard(targetUid) {
         if (!targetUid || !users[targetUid]) return customAlert("সদস্যের তথ্য মেলেনি!");
         toggleLoader(true, "স্মার্ট ডিজিটাল আইডি কার্ড তৈরি হচ্ছে...");
@@ -4413,10 +4454,17 @@ function goBackFromReportPreview() {
             const nameStr = String(u.name || 'Member').trim();
             const initialChar = esc(nameStr.charAt(0).toUpperCase());
             const isApproved = !u.status || u.status === 'Approved';
-            const roleTitle = (String(targetUid) === SUPER_ADMIN_ID) ? 'সুপার অ্যাডমিন' : (isApproved ? 'অনুমোদিত সদস্য' : 'পেন্ডিং সদস্য');
+            let isTargetAdmin = false;
+            try {
+                const { data: adminRow } = await supabaseClient.from('admins').select('id').eq('id', String(targetUid).trim()).maybeSingle();
+                isTargetAdmin = !!adminRow;
+            } catch (admErr) { console.error(admErr); }
+
+            const roleTitle = (String(targetUid).trim() === SUPER_ADMIN_ID)
+                ? 'সুপার অ্যাডমিন'
+                : (isTargetAdmin ? 'অ্যাডমিন' : (isApproved ? 'অনুমোদিত সদস্য' : 'পেন্ডিং সদস্য'));
             const totalSav = parseFloat(u.balance || 0).toLocaleString('bn-BD');
 
-            // ডিজিটাল বারকোড তৈরি (অফলাইন)
             let barcodeImgHTML = "";
             try {
                 if (typeof JsBarcode !== "undefined") {
@@ -4437,7 +4485,6 @@ function goBackFromReportPreview() {
                 }
             } catch (bcErr) { console.error(bcErr); }
 
-            // ডিজিটাল QR কোড তৈরি (অফলাইন ক্যানভাস + অনলাইন ফলব্যাক)
             const qrPayload = `SHOPNOJATRA 2005\nID: ${targetUid}\nNAME: ${nameStr}\nPHONE: ${u.phone || 'N/A'}\nSAVINGS: BDT ${parseFloat(u.balance || 0)}\nSTATUS: ${isApproved ? 'VERIFIED' : 'PENDING'}`;
             let qrImgHTML = "";
             try {
@@ -4473,7 +4520,6 @@ function goBackFromReportPreview() {
                 qrImgHTML = `<img src="${qrUrl}" crossorigin="anonymous" style="width: 100%; height: 100%; object-fit: contain; display: block;">`;
             }
 
-            // প্রোফাইল ছবি
             const hasAvatar = !!(u.avatar_url && String(u.avatar_url).trim());
             const photoBoxHTML = `
                 <div style="width: 112px; height: 132px; border-radius: 14px; background: linear-gradient(135deg, #0b2545 0%, #1e40af 100%); border: 2.5px solid #d97706; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(11,37,69,0.18);">
@@ -4483,7 +4529,6 @@ function goBackFromReportPreview() {
 
             const idCardHTML = `
                 <div style="width: 660px; background: #ffffff; color: #0f172a; border: 2px solid #0b2545; border-radius: 22px; box-sizing: border-box; overflow: hidden; position: relative; font-family: 'Noto Sans Bengali', 'Hind Siliguri', Arial, sans-serif;">
-                    <!-- হেডার ব্যানার -->
                     <div style="background: linear-gradient(135deg, #071930 0%, #0b2545 65%, #1e3a8a 100%); padding: 16px 22px; color: #ffffff; border-bottom: 4px solid #d97706; display: flex; align-items: center; justify-content: space-between;">
                         <div style="display: flex; align-items: center; gap: 12px;">
                             <div style="width: 52px; height: 52px; border-radius: 50%; background: #ffffff; padding: 3px; border: 2px solid #fbbf24; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -4502,20 +4547,17 @@ function goBackFromReportPreview() {
                         </div>
                     </div>
 
-                    <!-- মেইন বডি + নিখুঁত ওয়াটারমার্ক -->
                     <div style="padding: 20px 22px; position: relative; background: #ffffff;">
                         <img src="${FINAL_LOGO_URL}" crossorigin="anonymous" style="position: absolute; top: 50%; left: 50%; width: 175px; height: 175px; margin-top: -87px; margin-left: -87px; object-fit: contain; opacity: 0.085; pointer-events: none; z-index: 0;">
 
                         <div style="display: flex; align-items: center; gap: 18px; position: relative; z-index: 1;">
-                            <!-- বাম: ছবি ও চিপ -->
                             <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0;">
                                 ${photoBoxHTML}
-                                <span style="background: #eff6ff; color: #0b2545; border: 1px solid #bfdbfe; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 800;">
+                                <span style="background: ${(roleTitle === 'সুপার অ্যাডমিন' || roleTitle === 'অ্যাডমিন') ? '#fef3c7' : '#eff6ff'}; color: ${(roleTitle === 'সুপার অ্যাডমিন' || roleTitle === 'অ্যাডমিন') ? '#b45309' : '#0b2545'}; border: 1px solid ${(roleTitle === 'সুপার অ্যাডমিন' || roleTitle === 'অ্যাডমিন') ? '#fcd34d' : '#bfdbfe'}; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 800;">
                                     ${roleTitle}
                                 </span>
                             </div>
 
-                            <!-- মাঝখান: তথ্য -->
                             <div style="flex: 1; min-width: 0; text-align: left;">
                                 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
                                     <div style="width: 32px; height: 22px; border-radius: 5px; background: linear-gradient(135deg, #fcd34d 0%, #d97706 100%); border: 1px solid #92400e; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -4539,7 +4581,6 @@ function goBackFromReportPreview() {
                                 </div>
                             </div>
 
-                            <!-- ডান: QR কোড -->
                             <div style="text-align: center; background: #f8fafc; border: 1px solid #dbe3ed; border-radius: 14px; padding: 10px; flex-shrink: 0;">
                                 <div style="width: 92px; height: 92px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px; display: flex; align-items: center; justify-content: center;">
                                     ${qrImgHTML}
@@ -4549,7 +4590,6 @@ function goBackFromReportPreview() {
                         </div>
                     </div>
 
-                    <!-- নিচের ডিজিটাল বারকোড ও সিল -->
                     <div style="background: #f8fafc; border-top: 1.5px dashed #cbd5e1; padding: 10px 22px; display: flex; justify-content: space-between; align-items: center;">
                         <div>${barcodeImgHTML}</div>
                         <div style="text-align: right;">
@@ -4749,7 +4789,7 @@ function goBackFromReportPreview() {
     async function downloadPaymentListPDF() { confirmDownloadPDF(); }
 
     async function downloadCredentialsPDF() {
-    window.reportPreviewReturnTarget = 'kPage';
+        window.reportPreviewReturnTarget = 'kPage';
         toggleLoader(true);
         let reportRows = [], index = 1;
         getSortedUserIds().forEach(id => { const u = users[id]; if(u?.status === 'Approved' || !u?.status) reportRows.push({ serial: index++, id: id, name: u.name, pass: u.pass || '---' }); });
@@ -4860,7 +4900,7 @@ function goBackFromReportPreview() {
         } catch (e) { toggleLoader(false); customAlert("সার্ভারে সমস্যা হয়েছে!"); }
     }
     
-    /* ==================== লোগো, ডিজিটাল বারকোড ও ডাইরেক্ট WhatsApp শেয়ারসহ মানি রসিদ ==================== */
+    /* ==================== লোগো, ডিজিটাল বারকোড ও অফলাইন QR-সহ মানি রসিদ ==================== */
     async function receiptImgToSafeDataUri(url, timeoutMs = 3500) {
         if (!url) return null;
         if (String(url).startsWith('data:')) return url;
@@ -4922,16 +4962,28 @@ function goBackFromReportPreview() {
             const RECEIPT_LOGO_URL = "https://bzoltdbzowebkdnhoqvc.supabase.co/storage/v1/object/public/logo/20261206_001707.png";
             const FALLBACK_SVG_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><circle cx="110" cy="110" r="105" fill="#fff" stroke="#0b5ed7" stroke-width="5"/><circle cx="110" cy="110" r="95" fill="none" stroke="#0b5ed7" stroke-width="3.5" stroke-dasharray="28 12 4 12"/><circle cx="110" cy="72" r="40" fill="none" stroke="#d97706" stroke-width="4.5"/><circle cx="94" cy="52" r="6" fill="#0b5ed7"/><path d="M80 60 Q94 74 108 55" fill="none" stroke="#0b5ed7" stroke-width="6" stroke-linecap="round"/><circle cx="123" cy="50" r="6" fill="#f97316"/><path d="M108 54 Q123 70 136 53" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round"/><path d="M84 105 Q122 92 145 58" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/><polygon points="148,50 135,58 148,66" fill="#84cc16"/><text x="110" y="148" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="800" fill="#0b2545">স্বপ্নযাত্রা</text><text x="110" y="172" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="800" fill="#0b2545">২০০৫</text><text x="110" y="191" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0b2545">• বন্ধুত্ব | সঞ্চয় | প্রবৃদ্ধি  •</text></svg>`);
 
-            const qrData = encodeURIComponent(`SHOPNOJATRA 2005\nRECEIPT: #SJ-${t.id}\nID: ${uid}\nNAME: ${u.name}\nAMOUNT: BDT ${t.amount}\nDATE: ${t.date}\nSTATUS: PAID`);
-            const qrCodeImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&margin=2&data=${qrData}`;
+            const rawQrText = `SHOPNOJATRA 2005\nRECEIPT: #SJ-${t.id}\nID: ${uid}\nNAME: ${u.name}\nAMOUNT: BDT ${t.amount}\nDATE: ${t.date}\nSTATUS: PAID`;
+            let offlineQrUri = null;
+            try {
+                if (typeof qrcode !== "undefined") {
+                    const qr = qrcode(0, 'M'); qr.addData(rawQrText); qr.make();
+                    const mCnt = qr.getModuleCount(), qCanvas = document.createElement('canvas'), qSize = 140;
+                    qCanvas.width = qSize; qCanvas.height = qSize;
+                    const qCtx = qCanvas.getContext('2d'); qCtx.fillStyle = '#ffffff'; qCtx.fillRect(0, 0, qSize, qSize);
+                    qCtx.fillStyle = '#0b2545'; const qCell = qSize / mCnt;
+                    for (let r = 0; r < mCnt; r++) for (let c = 0; c < mCnt; c++) if (qr.isDark(r, c)) qCtx.fillRect(Math.floor(c * qCell), Math.floor(r * qCell), Math.max(1, Math.floor((c + 1) * qCell) - Math.floor(c * qCell)), Math.max(1, Math.floor((r + 1) * qCell) - Math.floor(r * qCell)));
+                    offlineQrUri = qCanvas.toDataURL('image/png');
+                }
+            } catch (qErr) {}
 
+            const qrCodeImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&margin=2&data=${encodeURIComponent(rawQrText)}`;
             const [logoTry1, logoTry2, safeQrUri] = await Promise.all([
                 receiptImgToSafeDataUri(RECEIPT_LOGO_URL),
                 typeof FINAL_LOGO_URL !== 'undefined' ? receiptImgToSafeDataUri(FINAL_LOGO_URL) : Promise.resolve(null),
-                receiptImgToSafeDataUri(qrCodeImgUrl)
+                offlineQrUri ? Promise.resolve(offlineQrUri) : receiptImgToSafeDataUri(qrCodeImgUrl)
             ]);
             const finalReceiptLogo = logoTry1 || logoTry2 || FALLBACK_SVG_LOGO;
-            const finalQrSrc = safeQrUri || qrCodeImgUrl;
+            const finalQrSrc = safeQrUri || FALLBACK_SVG_LOGO;
 
             let barcodeImgHTML = "";
             try {
@@ -4986,12 +5038,12 @@ function goBackFromReportPreview() {
                     </div>
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; position: relative; z-index: 1;">
                         <div>${barcodeImgHTML}<div style="font-size: 10px; color: #64748b; margin-top: 4px;">স্বয়ংক্রিয়ভাবে তৈরি ডিজিটাল রসিদ (স্বাক্ষর নিষ্প্রয়োজন)</div></div>
-                        <img src="${finalQrSrc}" crossorigin="anonymous" style="width: 76px; height: 76px; border: 1px solid #dbe3ed; padding: 2px; border-radius: 6px; background: #ffffff;">
+                        <img src="${finalQrSrc}" style="width: 76px; height: 76px; border: 1px solid #dbe3ed; padding: 2px; border-radius: 6px; background: #ffffff;">
                     </div>
                 </div>`;
 
             wrapper = document.createElement('div');
-            wrapper.style.cssText = 'position:absolute; top:-9999px; left:-9999px; width:540px; background:#ffffff;';
+            wrapper.style.cssText = 'position:fixed; top:0; left:0; width:0; height:0; overflow:hidden; z-index:-1;';
             const container = document.createElement('div'); container.style.cssText = 'width:540px; background:white;'; container.innerHTML = receiptHTML;
             wrapper.appendChild(container); document.body.appendChild(wrapper);
 
@@ -5281,7 +5333,9 @@ function goBackFromReportPreview() {
     }
 
     async function downloadDateWiseStatementPDF() {
-        toggleLoader(true); let container = null;
+        const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+        toggleLoader(true, "PDF প্রস্তুত করা হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন");
+        let wrapper = null;
         try {
             const res = await fetchDateWiseTransactions(); if (!res) { toggleLoader(false); return; }
             renderDateWiseStmtTable(res);
@@ -5289,14 +5343,14 @@ function goBackFromReportPreview() {
             if (list.length === 0) { toggleLoader(false); return customAlert("ডাউনলোড করার মতো কোনো ট্রাঞ্জেকশন পাওয়া যায়নি!"); }
 
             const rangeLabel = (fromVal && toVal) ? `${formatToDDMMYY(fromVal)} হতে ${formatToDDMMYY(toVal)}` : (fromVal ? `${formatToDDMMYY(fromVal)} হতে` : (toVal ? `${formatToDDMMYY(toVal)} পর্যন্ত` : 'সকল তারিখ'));
-            const ROWS_PER_PAGE = 9, totalPages = Math.ceil(list.length / ROWS_PER_PAGE) || 1, toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+            const ROWS_PER_PAGE = 9, totalPages = Math.ceil(list.length / ROWS_PER_PAGE) || 1;
             let fullHTML = '';
             for (let page = 0; page < totalPages; page++) {
                 const pageRows = list.slice(page * ROWS_PER_PAGE, (page + 1) * ROWS_PER_PAGE), isLastPage = (page === totalPages - 1);
                 fullHTML += `<div class="pdf-page-wrapper" style="width: 1000px; height: 620px; padding: 15px 25px; background: #ffffff; color: #000000; box-sizing: border-box; position: relative; overflow: hidden; margin-bottom: 20px;"><div style="text-align: center; border-bottom: 2px solid #047857; padding-bottom: 5px; margin-bottom: 10px;"><img src="${FINAL_LOGO_URL}" crossorigin="anonymous" style="width: 38px; height: 38px; object-fit: contain;"><h2 style="margin: 0; color: #047857; font-size: 16px; font-weight: 800;">স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি</h2><p style="margin: 2px 0 0 0; font-size: 11px; color: #1e293b; font-weight: 700;">তারিখ অনুযায়ী ট্রাঞ্জেকশন স্টেটমেন্ট (${rangeLabel})</p></div><table class="pdf-table" style="width: 100%; border-collapse: collapse; font-size: 10px; table-layout: fixed;"><thead><tr style="background: #047857 !important; color: #ffffff !important; height: 30px;"><th style="border:1px solid #000; padding:4px; width: 6%;">ক্রমিক</th><th style="border:1px solid #000; padding:4px; width: 12%;">তারিখ</th><th style="border:1px solid #000; padding:4px; width: 11%;">আইডি</th><th style="border:1px solid #000; padding:4px; width: 22%;">সদস্যের নাম</th><th style="border:1px solid #000; padding:4px; width: 16%;">মাস</th><th style="border:1px solid #000; padding:4px; width: 11%;">মাধ্যম</th><th style="border:1px solid #000; padding:4px; width: 12%;">Trx ID</th><th style="border:1px solid #000; padding:4px; width: 10%;">পরিমাণ</th></tr></thead><tbody>`;
                 pageRows.forEach((t, idx) => {
                     const serial = (page * ROWS_PER_PAGE) + idx + 1, rowBg = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
-                    fullHTML += `<tr style="background: ${rowBg}; height: 35px;"><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${serial}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${escStmtHtml(t._dispDate)}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800;">${escStmtHtml(t.user_id || '---')}</td><td style="border: 1px solid #64748b; padding: 4px 6px; text-align: left;">${escStmtHtml(t._userName)}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${escStmtHtml(t.months || '---')}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${escStmtHtml(t.method || 'বিকাশ')}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; word-break: break-all;">${escStmtHtml(t.trx || 'N/A')}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800; color: #047857;">৳${parseFloat(t.amount || 0).toLocaleString('bn-BD')}</td></tr>`;
+                    fullHTML += `<tr style="background: ${rowBg}; height: 35px;"><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${serial}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${escStmtHtml(t._dispDate)}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800; overflow-wrap: anywhere;">${escStmtHtml(t.user_id || '---')}</td><td style="border: 1px solid #64748b; padding: 4px 6px; text-align: left; overflow-wrap: break-word;">${escStmtHtml(t._userName)}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; overflow-wrap: break-word;">${escStmtHtml(t.months || '---')}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center;">${escStmtHtml(t.method || 'বিকাশ')}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; word-break: break-all; overflow-wrap: anywhere;">${escStmtHtml(t.trx || 'N/A')}</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; font-weight: 800; color: #047857;">৳${parseFloat(t.amount || 0).toLocaleString('bn-BD')}</td></tr>`;
                 });
                 if (isLastPage) fullHTML += `<tr style="background: #ecfdf5; height: 36px; font-weight: 800;"><td colspan="7" style="border: 1px solid #64748b; padding: 4px 8px; text-align: right; color: #065f46;">সর্বমোট (${toBn(list.length)} টি লেনদেন):</td><td style="border: 1px solid #64748b; padding: 4px; text-align: center; color: #047857; font-size: 11px;">৳${totalAmount.toLocaleString('bn-BD')}</td></tr>`;
                 fullHTML += `</tbody></table><div style="position: absolute; bottom: 10px; right: 25px; font-size: 9px; color: #64748b;">পৃষ্ঠা ${page + 1} / ${totalPages}</div></div>`;
@@ -5313,27 +5367,31 @@ function goBackFromReportPreview() {
             await prepareImagesForCanvas(container);
             const pageElements = container.querySelectorAll('.pdf-page-wrapper');
             const jsPDFClass = window.jspdf?.jsPDF || window.jsPDF || (typeof jsPDF !== 'undefined' ? jsPDF : null);
-
             if (!jsPDFClass) throw new Error("jsPDF লাইব্রেরি লোড হয়নি");
 
             const pdf = new jsPDFClass({ orientation: 'landscape', unit: 'mm', format: 'a4' });
             for (let i = 0; i < pageElements.length; i++) {
+                toggleLoader(true, `PDF তৈরি হচ্ছে... (${toBn(i + 1)}/${toBn(pageElements.length)} পৃষ্ঠা)`);
+                await new Promise(r => setTimeout(r, 25));
                 const canvas = await html2canvasWithTimeout(
                     pageElements[i],
-                    { scale: 1.5, useCORS: true, backgroundColor: '#ffffff', width: 1000, height: 620 },
+                    { scale: 2.2, useCORS: true, backgroundColor: '#ffffff', width: 1000, height: 620 },
                     20000
                 );
-                const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                const imgData = canvas.toDataURL('image/jpeg', 0.96);
                 if (i > 0) pdf.addPage('a4', 'landscape');
                 pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
             }
 
-            const filename = `Txn_Statement_${fromVal ? formatToDDMMYY(fromVal) : 'Start'}_to_${toVal ? formatToDDMMYY(toVal) : 'End'}.pdf`.replace(/[^\w.\-]/g, '_');
+            toggleLoader(true, "PDF ফাইল সেভ হচ্ছে...");
+            await new Promise(r => setTimeout(r, 25));
+
+            const filename = `Txn_Statement_${fromVal ? formatToDDMMYY(fromVal) : 'Start'}_to_${toVal ? formatToDDMMYY(toVal) : 'End'}.pdf`.replace(/[\\/:*?"<>|\s]+/g, '_');
             if (typeof Android !== "undefined" && Android.savePDF) Android.savePDF(pdf.output('datauristring').split(',')[1], filename);
             else pdf.save(filename);
             toggleLoader(false); showToast("তারিখ অনুযায়ী স্টেটমেন্ট PDF ডাউনলোড সম্পন্ন!");
-        } catch (err) { toggleLoader(false); customAlert("PDF ডাউনলোড ব্যর্থ!"); }
-        finally { if (container) container.remove(); }
+        } catch (err) { toggleLoader(false); customAlert("PDF ডাউনলোড ব্যর্থ! (" + (err?.message || "ত্রুটি") + ")"); }
+        finally { if (wrapper) wrapper.remove(); }
     }
     document.addEventListener('DOMContentLoaded', initDateWiseStmtInputs);
 </script>
