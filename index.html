@@ -2995,14 +2995,18 @@
     }
 async function downloadUserTotalStatementPDF() {
         if (!curId) return customAlert("সদস্য তথ্য পাওয়া যায়নি!");
-        toggleLoader(true);
-        let container = null;
+        const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+        toggleLoader(true, "PDF প্রস্তুত করা হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন");
+        let wrapper = null;
 
         try {
-            const [{ data: u }, { data: approvedTxs }] = await Promise.all([
+            const [{ data: u, error: uErr }, { data: approvedTxs, error: txErr }] = await Promise.all([
                 supabaseClient.from('users').select('*').eq('id', curId).maybeSingle(),
                 supabaseClient.from('transactions').select('*').eq('user_id', curId).eq('status', 'Approved').order('id', { ascending: true })
             ]);
+
+            if (uErr) throw uErr;
+            if (txErr) throw txErr;
 
             if (!u) {
                 toggleLoader(false);
@@ -3016,7 +3020,6 @@ async function downloadUserTotalStatementPDF() {
             const totalDues = dueSummary.totalDue || 0;
             const totalTxAmount = txs.reduce((sum, t) => sum + parseFloat(t.amount || 0), 0);
 
-            const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
             const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             const printDate = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
 
@@ -3043,17 +3046,17 @@ async function downloadUserTotalStatementPDF() {
                 const isLast = pageIdx === totalPages - 1;
 
                 const summaryBoxHTML = isFirst ? `
-                    <div style="display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px 14px; margin-bottom:14px;">
-                        <div style="font-size:12px; line-height:1.6;">
+                    <div style="display:flex; gap:10px; align-items:stretch; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px 14px; margin-bottom:14px;">
+                        <div style="flex:1.5; font-size:12px; line-height:1.65;">
                             <div><span style="color:#64748b; font-weight:700;">সদস্যের নাম:</span> <b style="color:#0f172a;">${esc(u.name)}</b></div>
                             <div><span style="color:#64748b; font-weight:700;">সদস্য আইডি:</span> <b style="color:#0b2545;">${esc(curId)}</b></div>
                             <div><span style="color:#64748b; font-weight:700;">মোবাইল নম্বর:</span> <b>${esc(u.phone || '---')}</b></div>
                         </div>
-                        <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:10px; text-align:center; display:flex; flex-direction:column; justify-content:center;">
+                        <div style="flex:1; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:10px; text-align:center; display:flex; flex-direction:column; justify-content:center;">
                             <small style="font-size:10.5px; color:#065f46; font-weight:700;">মোট সঞ্চয় স্থিতি</small>
                             <b style="font-size:18px; color:#047857; margin-top:2px;">৳ ${totalSavings.toLocaleString('bn-BD')}</b>
                         </div>
-                        <div style="background:${totalDues > 0 ? '#fef2f2' : '#eff6ff'}; border:1px solid ${totalDues > 0 ? '#fecaca' : '#bfdbfe'}; border-radius:8px; padding:10px; text-align:center; display:flex; flex-direction:column; justify-content:center;">
+                        <div style="flex:1; background:${totalDues > 0 ? '#fef2f2' : '#eff6ff'}; border:1px solid ${totalDues > 0 ? '#fecaca' : '#bfdbfe'}; border-radius:8px; padding:10px; text-align:center; display:flex; flex-direction:column; justify-content:center;">
                             <small style="font-size:10.5px; color:${totalDues > 0 ? '#991b1b' : '#1e40af'}; font-weight:700;">মোট বকেয়া</small>
                             <b style="font-size:18px; color:${totalDues > 0 ? '#dc2626' : '#1d4ed8'}; margin-top:2px;">৳ ${totalDues.toLocaleString('bn-BD')}</b>
                         </div>
@@ -3070,9 +3073,9 @@ async function downloadUserTotalStatementPDF() {
                             <tr style="background:${bg}; height:34px;">
                                 <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-weight:700;">${toBn(globalSerial)}</td>
                                 <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${esc(t.date || '---')}</td>
-                                <td style="border:1px solid #cbd5e1; padding:5px 7px; text-align:left; font-weight:700;">${esc(t.months || '---')}</td>
+                                <td style="border:1px solid #cbd5e1; padding:5px 7px; text-align:left; font-weight:700; overflow-wrap:break-word;">${esc(t.months || '---')}</td>
                                 <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${esc(t.method || 'বিকাশ')}</td>
-                                <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-family:monospace; font-size:10px; word-break:break-all;">${esc(t.trx || 'N/A')}</td>
+                                <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-family:monospace; font-size:9.5px; word-break:break-all; overflow-wrap:anywhere;">${esc(t.trx || 'N/A')}</td>
                                 <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right; font-weight:800; color:#047857;">৳${parseFloat(t.amount || 0).toLocaleString('bn-BD')}</td>
                             </tr>`;
                     });
@@ -3106,10 +3109,10 @@ async function downloadUserTotalStatementPDF() {
                             <thead>
                                 <tr style="background:#0b2545; color:#ffffff; height:32px;">
                                     <th style="border:1px solid #0b2545; padding:5px; width:7%;">ক্রমিক</th>
-                                    <th style="border:1px solid #0b2545; padding:5px; width:14%;">তারিখ</th>
-                                    <th style="border:1px solid #0b2545; padding:5px 7px; text-align:left; width:28%;">জমার মাসসমূহ</th>
+                                    <th style="border:1px solid #0b2545; padding:5px; width:13%;">তারিখ</th>
+                                    <th style="border:1px solid #0b2545; padding:5px 7px; text-align:left; width:26%;">জমার মাসসমূহ</th>
                                     <th style="border:1px solid #0b2545; padding:5px; width:13%;">মাধ্যম</th>
-                                    <th style="border:1px solid #0b2545; padding:5px; width:22%;">TrxID / বিবরণ</th>
+                                    <th style="border:1px solid #0b2545; padding:5px; width:25%;">TrxID / বিবরণ</th>
                                     <th style="border:1px solid #0b2545; padding:5px 8px; text-align:right; width:16%;">পরিমাণ</th>
                                 </tr>
                             </thead>
@@ -3126,25 +3129,43 @@ async function downloadUserTotalStatementPDF() {
                     </div>`;
             });
 
-            container = document.createElement('div');
-            container.style.cssText = 'position:absolute; top:-9999px; left:-9999px; width:794px; background:#ffffff;';
+            wrapper = document.createElement('div');
+            wrapper.style.cssText = 'position:fixed; top:0; left:0; width:0; height:0; overflow:hidden; z-index:-1;';
+            const container = document.createElement('div');
+            container.style.cssText = 'width:794px; background:#ffffff;';
             container.innerHTML = fullHTML;
-            document.body.appendChild(container);
+            wrapper.appendChild(container);
+            document.body.appendChild(wrapper);
 
-            await waitForImages(container);
+            if (typeof prepareImagesForCanvas === 'function') {
+                await prepareImagesForCanvas(container);
+            } else {
+                await waitForImages(container);
+            }
+
             const pageElements = container.querySelectorAll('.pdf-page-wrapper');
             const jsPDFClass = window.jspdf?.jsPDF || window.jsPDF || (typeof jsPDF !== 'undefined' ? jsPDF : null);
-            if (!jsPDFClass) throw new Error("jsPDF not found");
+            if (!jsPDFClass) throw new Error("jsPDF লাইব্রেরি লোড হয়নি");
 
             const pdf = new jsPDFClass({ orientation: 'portrait', unit: 'mm', format: 'a4' });
             for (let i = 0; i < pageElements.length; i++) {
-                const canvas = await html2canvasWithTimeout(pageElements[i], { scale: 2, useCORS: true, width: 794, height: 1123 });
-                const imgData = canvas.toDataURL('image/jpeg', 0.96);
+                toggleLoader(true, `PDF তৈরি হচ্ছে... (${toBn(i + 1)}/${toBn(pageElements.length)} পৃষ্ঠা)`);
+                await new Promise(r => setTimeout(r, 25));
+
+                const canvas = await html2canvasWithTimeout(
+                    pageElements[i],
+                    { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 794, height: 1123 },
+                    20000
+                );
+                const imgData = canvas.toDataURL('image/jpeg', 0.95);
                 if (i > 0) pdf.addPage('a4', 'portrait');
                 pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
             }
 
-            const filename = `My_Statement_${curId}.pdf`;
+            toggleLoader(true, "PDF ফাইল সেভ হচ্ছে...");
+            await new Promise(r => setTimeout(r, 25));
+
+            const filename = `My_Statement_${curId}.pdf`.replace(/[\\/:*?"<>|\s]+/g, '_');
             if (typeof Android !== "undefined" && Android.savePDF) {
                 Android.savePDF(pdf.output('datauristring').split(',')[1], filename);
             } else {
@@ -3154,10 +3175,11 @@ async function downloadUserTotalStatementPDF() {
             toggleLoader(false);
             showToast("আপনার মোট স্টেটমেন্ট PDF ডাউনলোড হয়েছে!");
         } catch (e) {
+            console.error("User Statement PDF Error:", e);
             toggleLoader(false);
-            customAlert("স্টেটমেন্ট PDF তৈরিতে সমস্যা হয়েছে!");
+            customAlert("স্টেটমেন্ট PDF তৈরিতে সমস্যা হয়েছে! (" + (e?.message || "ত্রুটি") + ")");
         } finally {
-            if (container) container.remove();
+            if (wrapper) wrapper.remove();
         }
     }
     async function refreshUserData() {
