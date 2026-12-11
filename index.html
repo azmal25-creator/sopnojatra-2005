@@ -922,6 +922,7 @@
         <div class="loader-dots">
             <span></span><span></span><span></span>
         </div>
+        <div id="loaderMsg" style="display:none; font-size:12.5px; font-weight:800; color:var(--sk-primary); text-align:center; max-width:220px; line-height:1.4;"></div>
     </div>
 </div>
 
@@ -993,7 +994,7 @@
         <div onclick="closeAppDrawer(); logout();" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:10px; border-radius:12px; background:#fff5f5; color:#dc2626; font-size:13px; font-weight:800; border:1px solid #fecaca; cursor:pointer;">
             <i class="fas fa-sign-out-alt"></i> লগ আউট করুন
         </div>
-        <div style="text-align:center; font-size:10px; color:#94a3b8; font-weight:700; margin-top:7px;">মাসিক কিস্তি ৳১,০০০ • ১–১৫ তারিখ</div>
+        <div style="text-align:center; font-size:10px; color:#94a3b8; font-weight:700; margin-top:7px;">মাসিক সঞ্চয় ৳১,০০০ • ১–১৫ তারিখ</div>
     </div>
 </aside>
 
@@ -1186,14 +1187,16 @@
 
         <div class="card" style="text-align: left; padding: 15px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <h3 style="margin: 0; color: var(--sk-primary); font-size: 14px;"><i class="fas fa-calendar-check"></i> ১২ মাসের কিস্তি চার্ট</h3>
+                <h3 style="margin: 0; color: var(--sk-primary); font-size: 14px;"><i class="fas fa-calendar-check"></i> ১২ মাসের সঞ্চয় চার্ট</h3>
                 <select id="repChartYear" onchange="renderReportMonthlyChart()" style="width: 90px; min-height: 34px; padding: 4px 8px; margin: 0; font-size: 12px; font-weight: 800;">
                     <option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option>
                 </select>
             </div>
             <div id="repMonthlyChartGrid" class="rep-chart-grid"></div>
         </div>
-
+<button type="button" class="btn" style="background: linear-gradient(135deg, #047857 0%, #059669 100%); margin-top: 2px; margin-bottom: 8px;" onclick="downloadUserTotalStatementPDF()">
+            <i class="fas fa-file-pdf"></i> সকল স্টেটমেন্ট ডাউনলোড (PDF)
+        </button>
         <button class="btn" style="background:#64748b !important; box-shadow:none; margin-top: 5px;" onclick="handleBackPress()">ফিরে যান</button>
     </div>
 
@@ -1698,7 +1701,7 @@
                 <button class="btn" style="background: var(--sk-primary); flex: 1; padding: 10px; font-size: 12px; margin-top:0;" onclick="copyPreviewText()"><i class="fas fa-copy"></i> কপি</button>
             </div>
             
-            <button class="btn" style="background:#64748b !important; box-shadow:none; margin-top: 10px;" onclick="showAdminTab('kPage', document.getElementById('tabKAdmin')); showPage('adminDashboardPage');">ফিরে যান</button>
+            <button class="btn" style="background:#64748b !important; box-shadow:none; margin-top: 10px;" onclick="goBackFromReportPreview()">ফিরে যান</button>
         </div>
     </div>
 
@@ -2284,9 +2287,19 @@
         }
     }
 
-    function toggleLoader(show) { 
+    function toggleLoader(show, msg = "") { 
         const loader = document.getElementById('globalLoader');
-        if(loader) loader.style.display = show ? 'flex' : 'none'; 
+        const msgEl = document.getElementById('loaderMsg');
+        if (msgEl) {
+            if (show && msg) {
+                msgEl.innerText = msg;
+                msgEl.style.display = 'block';
+            } else {
+                msgEl.innerText = '';
+                msgEl.style.display = 'none';
+            }
+        }
+        if (loader) loader.style.display = show ? 'flex' : 'none'; 
     }
 
     function encodeSavedPass(str) {
@@ -2859,8 +2872,11 @@
             showAdminTab('mPage', document.getElementById('tabMAdmin')); showPage('adminDashboardPage');
         } else if (currentPage === 'adminTxnEditPage') {
             openKhata(editingUid);
-        } else if (currentPage === 'adminPaymentListPage' || currentPage === 'adminReportPreviewPage' || currentPage === 'adminPasswordRecoveryPage' || currentPage === 'adminAuditLogPage') {
-            showAdminTab('kPage', document.getElementById('tabKAdmin')); showPage('adminDashboardPage');
+        } else if (currentPage === 'adminReportPreviewPage') {
+            goBackFromReportPreview();
+        } else if (currentPage === 'adminPaymentListPage' || currentPage === 'adminPasswordRecoveryPage') {
+            showAdminTab('kPage', document.getElementById('tabKAdmin')); 
+            showPage('adminDashboardPage');
         } else if (currentPage === 'adminDashboardPage') { showPage('homePage'); }
         else if (['fundPage', 'historyPage', 'reportPage', 'devPage', 'noticePage', 'profilePage'].includes(currentPage)) { showPage('homePage'); }
         else if (currentPage === 'regPage' || currentPage === 'savedAccountsPage') { showPage('loginPage'); }
@@ -2977,7 +2993,173 @@
             if (homeDot) homeDot.style.display = 'none';
         }
     }
+async function downloadUserTotalStatementPDF() {
+        if (!curId) return customAlert("সদস্য তথ্য পাওয়া যায়নি!");
+        toggleLoader(true);
+        let container = null;
 
+        try {
+            const [{ data: u }, { data: approvedTxs }] = await Promise.all([
+                supabaseClient.from('users').select('*').eq('id', curId).maybeSingle(),
+                supabaseClient.from('transactions').select('*').eq('user_id', curId).eq('status', 'Approved').order('id', { ascending: true })
+            ]);
+
+            if (!u) {
+                toggleLoader(false);
+                return customAlert("সদস্যের প্রোফাইল লোড করা যায়নি!");
+            }
+
+            const txs = approvedTxs || [];
+            const now = new Date();
+            const dueSummary = calculateMemberDueSummary(txs, now);
+            const totalSavings = parseFloat(u.balance || 0);
+            const totalDues = dueSummary.totalDue || 0;
+            const totalTxAmount = txs.reduce((sum, t) => sum + parseFloat(t.amount || 0), 0);
+
+            const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+            const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const printDate = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+
+            const FIRST_PAGE_ROWS = 13;
+            const NEXT_PAGE_ROWS = 18;
+            const pages = [];
+            if (txs.length === 0) {
+                pages.push([]);
+            } else {
+                pages.push(txs.slice(0, FIRST_PAGE_ROWS));
+                let idx = FIRST_PAGE_ROWS;
+                while (idx < txs.length) {
+                    pages.push(txs.slice(idx, idx + NEXT_PAGE_ROWS));
+                    idx += NEXT_PAGE_ROWS;
+                }
+            }
+
+            const totalPages = pages.length;
+            let fullHTML = "";
+            let globalSerial = 0;
+
+            pages.forEach((pageRows, pageIdx) => {
+                const isFirst = pageIdx === 0;
+                const isLast = pageIdx === totalPages - 1;
+
+                const summaryBoxHTML = isFirst ? `
+                    <div style="display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap:10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px 14px; margin-bottom:14px;">
+                        <div style="font-size:12px; line-height:1.6;">
+                            <div><span style="color:#64748b; font-weight:700;">সদস্যের নাম:</span> <b style="color:#0f172a;">${esc(u.name)}</b></div>
+                            <div><span style="color:#64748b; font-weight:700;">সদস্য আইডি:</span> <b style="color:#0b2545;">${esc(curId)}</b></div>
+                            <div><span style="color:#64748b; font-weight:700;">মোবাইল নম্বর:</span> <b>${esc(u.phone || '---')}</b></div>
+                        </div>
+                        <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:8px; padding:10px; text-align:center; display:flex; flex-direction:column; justify-content:center;">
+                            <small style="font-size:10.5px; color:#065f46; font-weight:700;">মোট সঞ্চয় স্থিতি</small>
+                            <b style="font-size:18px; color:#047857; margin-top:2px;">৳ ${totalSavings.toLocaleString('bn-BD')}</b>
+                        </div>
+                        <div style="background:${totalDues > 0 ? '#fef2f2' : '#eff6ff'}; border:1px solid ${totalDues > 0 ? '#fecaca' : '#bfdbfe'}; border-radius:8px; padding:10px; text-align:center; display:flex; flex-direction:column; justify-content:center;">
+                            <small style="font-size:10.5px; color:${totalDues > 0 ? '#991b1b' : '#1e40af'}; font-weight:700;">মোট বকেয়া</small>
+                            <b style="font-size:18px; color:${totalDues > 0 ? '#dc2626' : '#1d4ed8'}; margin-top:2px;">৳ ${totalDues.toLocaleString('bn-BD')}</b>
+                        </div>
+                    </div>` : '';
+
+                let tbodyHTML = "";
+                if (pageRows.length === 0) {
+                    tbodyHTML = `<tr><td colspan="6" style="border:1px solid #cbd5e1; padding:24px; text-align:center; color:#64748b; font-size:12px;">এখনো কোনো অনুমোদিত লেনদেন পাওয়া যায়নি</td></tr>`;
+                } else {
+                    pageRows.forEach((t, i) => {
+                        globalSerial++;
+                        const bg = i % 2 === 0 ? '#ffffff' : '#f8fafc';
+                        tbodyHTML += `
+                            <tr style="background:${bg}; height:34px;">
+                                <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-weight:700;">${toBn(globalSerial)}</td>
+                                <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${esc(t.date || '---')}</td>
+                                <td style="border:1px solid #cbd5e1; padding:5px 7px; text-align:left; font-weight:700;">${esc(t.months || '---')}</td>
+                                <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${esc(t.method || 'বিকাশ')}</td>
+                                <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-family:monospace; font-size:10px; word-break:break-all;">${esc(t.trx || 'N/A')}</td>
+                                <td style="border:1px solid #cbd5e1; padding:5px 8px; text-align:right; font-weight:800; color:#047857;">৳${parseFloat(t.amount || 0).toLocaleString('bn-BD')}</td>
+                            </tr>`;
+                    });
+                }
+
+                const totalRowHTML = (isLast && txs.length > 0) ? `
+                    <tr style="background:#ecfdf5; height:36px; font-weight:800;">
+                        <td colspan="5" style="border:1px solid #cbd5e1; padding:6px 10px; text-align:right; color:#065f46; font-size:12px;">সর্বমোট অনুমোদিত জমা (${toBn(txs.length)} টি লেনদেন):</td>
+                        <td style="border:1px solid #cbd5e1; padding:6px 8px; text-align:right; color:#047857; font-size:13px;">৳${totalTxAmount.toLocaleString('bn-BD')}</td>
+                    </tr>` : '';
+
+                fullHTML += `
+                    <div class="pdf-page-wrapper" style="width:794px; height:1123px; padding:28px 34px; background:#ffffff; color:#0f172a; box-sizing:border-box; position:relative; overflow:hidden;">
+                        <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2.5px solid #0b2545; padding-bottom:10px; margin-bottom:14px;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <img src="${FINAL_LOGO_URL}" crossorigin="anonymous" style="width:48px; height:48px; object-fit:contain;">
+                                <div>
+                                    <h2 style="margin:0; color:#0b2545; font-size:19px; font-weight:800;">স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি</h2>
+                                    <p style="margin:2px 0 0 0; font-size:11.5px; color:#047857; font-weight:700;">সদস্যের সার্বিক সঞ্চয় ও লেনদেন স্টেটমেন্ট</p>
+                                </div>
+                            </div>
+                            <div style="text-align:right; font-size:11px; color:#475569; font-weight:700;">
+                                <div>আইডি: <b style="color:#0b2545;">${esc(curId)}</b></div>
+                                <div>প্রিন্ট তারিখ: ${printDate}</div>
+                            </div>
+                        </div>
+
+                        ${summaryBoxHTML}
+
+                        <table style="width:100%; border-collapse:collapse; font-size:11px; table-layout:fixed;">
+                            <thead>
+                                <tr style="background:#0b2545; color:#ffffff; height:32px;">
+                                    <th style="border:1px solid #0b2545; padding:5px; width:7%;">ক্রমিক</th>
+                                    <th style="border:1px solid #0b2545; padding:5px; width:14%;">তারিখ</th>
+                                    <th style="border:1px solid #0b2545; padding:5px 7px; text-align:left; width:28%;">জমার মাসসমূহ</th>
+                                    <th style="border:1px solid #0b2545; padding:5px; width:13%;">মাধ্যম</th>
+                                    <th style="border:1px solid #0b2545; padding:5px; width:22%;">TrxID / বিবরণ</th>
+                                    <th style="border:1px solid #0b2545; padding:5px 8px; text-align:right; width:16%;">পরিমাণ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${tbodyHTML}
+                                ${totalRowHTML}
+                            </tbody>
+                        </table>
+
+                        <div style="position:absolute; bottom:22px; left:34px; right:34px; display:flex; justify-content:space-between; border-top:1px dashed #cbd5e1; padding-top:8px; font-size:10px; color:#64748b;">
+                            <span>* এটি ডিজিটাল পদ্ধতিতে তৈরি স্টেটমেন্ট।</span>
+                            <span>পৃষ্ঠা ${toBn(pageIdx + 1)} / ${toBn(totalPages)}</span>
+                        </div>
+                    </div>`;
+            });
+
+            container = document.createElement('div');
+            container.style.cssText = 'position:absolute; top:-9999px; left:-9999px; width:794px; background:#ffffff;';
+            container.innerHTML = fullHTML;
+            document.body.appendChild(container);
+
+            await waitForImages(container);
+            const pageElements = container.querySelectorAll('.pdf-page-wrapper');
+            const jsPDFClass = window.jspdf?.jsPDF || window.jsPDF || (typeof jsPDF !== 'undefined' ? jsPDF : null);
+            if (!jsPDFClass) throw new Error("jsPDF not found");
+
+            const pdf = new jsPDFClass({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            for (let i = 0; i < pageElements.length; i++) {
+                const canvas = await html2canvasWithTimeout(pageElements[i], { scale: 2, useCORS: true, width: 794, height: 1123 });
+                const imgData = canvas.toDataURL('image/jpeg', 0.96);
+                if (i > 0) pdf.addPage('a4', 'portrait');
+                pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+            }
+
+            const filename = `My_Statement_${curId}.pdf`;
+            if (typeof Android !== "undefined" && Android.savePDF) {
+                Android.savePDF(pdf.output('datauristring').split(',')[1], filename);
+            } else {
+                pdf.save(filename);
+            }
+
+            toggleLoader(false);
+            showToast("আপনার মোট স্টেটমেন্ট PDF ডাউনলোড হয়েছে!");
+        } catch (e) {
+            toggleLoader(false);
+            customAlert("স্টেটমেন্ট PDF তৈরিতে সমস্যা হয়েছে!");
+        } finally {
+            if (container) container.remove();
+        }
+    }
     async function refreshUserData() {
         if(!curId) return;
         try {
@@ -3359,7 +3541,7 @@
                 <button type="button" onclick="closeMemberActionSheet()" style="width:32px; height:32px; border-radius:50%; border:none; background:#f1f5f9; color:#475569; font-size:18px; cursor:pointer; flex-shrink:0;">&times;</button>
             </div>
             <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
-                <div onclick="closeMemberActionSheet(true); openCollectionPage('${id}');" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; background:#ecfdf5; border:1px solid #a7f3d0; cursor:pointer;"><div style="width:36px; height:36px; border-radius:10px; background:#047857; color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:15px;"><i class="fas fa-hand-holding-dollar"></i></div><div style="flex:1;"><b style="font-size:13.5px; color:#065f46; display:block;">সঞ্চয় জমা করুন</b><small style="font-size:11px; color:#047857;">নতুন কিস্তি জমা ও বকেয়া আপডেট</small></div><i class="fas fa-chevron-right" style="color:#047857; font-size:12px;"></i></div>
+                <div onclick="closeMemberActionSheet(true); openCollectionPage('${id}');" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; background:#ecfdf5; border:1px solid #a7f3d0; cursor:pointer;"><div style="width:36px; height:36px; border-radius:10px; background:#047857; color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:15px;"><i class="fas fa-hand-holding-dollar"></i></div><div style="flex:1;"><b style="font-size:13.5px; color:#065f46; display:block;">সঞ্চয় জমা করুন</b><small style="font-size:11px; color:#047857;">নতুন সঞ্চয় জমা ও বকেয়া আপডেট</small></div><i class="fas fa-chevron-right" style="color:#047857; font-size:12px;"></i></div>
                 <div onclick="closeMemberActionSheet(true); openKhata('${id}');" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; cursor:pointer;"><div style="width:36px; height:36px; border-radius:10px; background:#dbeafe; color:#1d4ed8; display:flex; align-items:center; justify-content:center; font-size:15px;"><i class="fas fa-file-invoice"></i></div><div style="flex:1;"><b style="font-size:13.5px; color:#0f172a; display:block;">স্টেটমেন্ট</b><small style="font-size:11px; color:#64748b;">সব লেনদেন, রসিদ ও এডিট</small></div><i class="fas fa-chevron-right" style="color:#94a3b8; font-size:12px;"></i></div>
                 <div onclick="closeMemberActionSheet(true); openMemberDetails('${id}');" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; cursor:pointer;"><div style="width:36px; height:36px; border-radius:10px; background:#e2e8f0; color:#0b2545; display:flex; align-items:center; justify-content:center; font-size:15px;"><i class="fas fa-user"></i></div><div style="flex:1;"><b style="font-size:13.5px; color:#0f172a; display:block;">প্রোফাইল</b><small style="font-size:11px; color:#64748b;">সদস্য তথ্য সংশোধন ও আইডি কার্ড</small></div><i class="fas fa-chevron-right" style="color:#94a3b8; font-size:12px;"></i></div>
                 ${u.phone ? `<div onclick="closeMemberActionSheet(true); callMember('${u.phone}');" style="display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; cursor:pointer;"><div style="width:36px; height:36px; border-radius:10px; background:#dcfce7; color:#15803d; display:flex; align-items:center; justify-content:center; font-size:14px;"><i class="fas fa-phone-alt"></i></div><div style="flex:1;"><b style="font-size:13.5px; color:#0f172a; display:block;">কল করুন</b><small style="font-size:11px; color:#15803d; font-weight:700;">${u.phone}</small></div><i class="fas fa-chevron-right" style="color:#94a3b8; font-size:12px;"></i></div>` : ''}
@@ -3445,7 +3627,7 @@
         document.getElementById('colEditDues').value = liveDue;
         document.getElementById('colEditBal').value = u.balance || 0;
         const rmText = document.getElementById('colRunningMonthText');
-        if(rmText) rmText.innerHTML = (dueMonthsCount > 0) ? `<b style="color:#dc2626;">${dueMonthsCount} মাসের বকেয়া: ৳${liveDue} ⚠️</b>` : `<b style="color:#16a34a;">সকল কিস্তি পরিশোধিত ✅</b>`;
+        if(rmText) rmText.innerHTML = (dueMonthsCount > 0) ? `<b style="color:#dc2626;">${dueMonthsCount} মাসের বকেয়া: ৳${liveDue} ⚠️</b>` : `<b style="color:#16a34a;">সকল সঞ্চয় পরিশোধিত ✅</b>`;
 
         setTodayDate();
         document.getElementById('colAmt').value = ""; document.getElementById('colTrx').value = "";
@@ -3978,6 +4160,7 @@ function updateVerifyBadge() {
     }
 
     async function prepareFullPDFPreview() {
+    window.reportPreviewReturnTarget = 'kPage';
         const selMonth = document.getElementById('reportMonth').value, selYear = document.getElementById('reportYear').value;
         toggleLoader(true);
         try {
@@ -3995,7 +4178,9 @@ function updateVerifyBadge() {
                 if (u && u.status === "Approved") {
                     const tx = userTxMap[id.toLowerCase()];
                     if (tx) {
-                        paidCount++; totalAmtSum += parseFloat(tx.amount || 0);
+                        paidCount++;
+const mCnt = (tx.months ? ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"].filter(m => tx.months.includes(m)).length : 1) || 1;
+totalAmtSum += (selMonth === "All") ? parseFloat(tx.amount || 0) : Math.round(parseFloat(tx.amount || 0) / mCnt);
                         reportRows.push({ serial: index + 1, date: tx.date, id: id, name: u.name, amount: `৳${tx.amount}`, months: tx.months, method: tx.method, trx: tx.trx, status: 'পরিশোধিত' });
                         globalReportRawData.push({ "ক্রমিক": index + 1, "তারিখ": tx.date, "আইডি": id, "নাম": u.name, "পরিমাণ": tx.amount, "মাস": tx.months, "মাধ্যম": tx.method, "Trx ID": tx.trx, "অবস্থা": "পরিশোধিত" });
                     } else {
@@ -4006,64 +4191,191 @@ function updateVerifyBadge() {
                 }
             });
 
-            const headers = `<th style="border:1px solid #000; padding:4px;">ক্রমিক</th><th style="border:1px solid #000; padding:4px;">তারিখ</th><th style="border:1px solid #000; padding:4px;">আইডি</th><th style="border:1px solid #000; padding:4px;">নাম</th><th style="border:1px solid #000; padding:4px;">পরিমাণ</th><th style="border:1px solid #000; padding:4px;">মাস</th><th style="border:1px solid #000; padding:4px;">মাধ্যম</th><th style="border:1px solid #000; padding:4px;">অবস্থা</th>`;
+            const headers = `<th style="border:1px solid #000; padding:4px; width:6%;">ক্রমিক</th><th style="border:1px solid #000; padding:4px; width:10%;">তারিখ</th><th style="border:1px solid #000; padding:4px; width:9%;">আইডি</th><th style="border:1px solid #000; padding:4px; width:19%;">নাম</th><th style="border:1px solid #000; padding:4px; width:11%;">পরিমাণ</th><th style="border:1px solid #000; padding:4px; width:16%;">মাস</th><th style="border:1px solid #000; padding:4px; width:9%;">মাধ্যম</th><th style="border:1px solid #000; padding:4px; width:20%;">${typeof isSingle !== 'undefined' ? 'বিবরণ' : 'অবস্থা'}</th>`;
             globalReportHTML = generateChunkedPDFHTML(`সদস্য সঞ্চয় ও বকেয়া রিপোর্ট (${selMonth} - ${selYear})`, headers, reportRows, false);
             globalReportFilename = `Report_${selMonth}_${selYear}.pdf`;
             toggleLoader(false);
             renderPreviewKPIs(paidCount, unpaidCount, totalAmtSum);
-            renderModernScreenPreview(reportRows, false, false, 'prevPageContent');
+           const kpiBoxes = document.querySelectorAll('#previewKpiContainer > div');
+if (selMonth !== 'All' && kpiBoxes[2]) kpiBoxes[2].innerHTML = `<small style="font-size:8.5px; color:#dc2626;">বকেয়া (${unpaidCount})</small><b style="font-size:11.5px; color:#dc2626; display:block;">৳${unpaidCount * 1000}</b>`; renderModernScreenPreview(reportRows, false, false, 'prevPageContent');
             document.getElementById('prevPageTitle').innerText = `মাসিক রিপোর্ট (${selMonth})`;
             showPage('adminReportPreviewPage');
         } catch(e) { toggleLoader(false); customAlert("প্রিভিউ ব্যর্থ!"); }
     }
 
+    async function prepareImagesForCanvas(container) {
+        const imgs = Array.from(container.querySelectorAll('img'));
+        await Promise.all(imgs.map(async (img) => {
+            const src = img.getAttribute('src') || '';
+            if (!src || src.startsWith('data:')) return;
+            try {
+                const resp = await fetch(src, { mode: 'cors', cache: 'no-store' });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                const blob = await resp.blob();
+                const dataUrl = await new Promise((res, rej) => {
+                    const fr = new FileReader();
+                    fr.onload = () => res(fr.result);
+                    fr.onerror = rej;
+                    fr.readAsDataURL(blob);
+                });
+                img.removeAttribute('crossorigin');
+                img.src = dataUrl;
+            } catch (e) {
+                img.remove();
+            }
+        }));
+        await waitForImages(container);
+    }
+
     async function confirmDownloadPDF() {
-        if (!globalReportHTML) return;
-        toggleLoader(true);
+        if (!globalReportHTML) return customAlert("ডাউনলোড করার মতো কোনো রিপোর্ট নেই!");
+        const toBnNum = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+        toggleLoader(true, "PDF প্রস্তুত করা হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন");
+
+        const wrapper = document.createElement('div');
+        wrapper.style.cssText = 'position: fixed; top: 0; left: 0; width: 0; height: 0; overflow: hidden; z-index: -1;';
         const container = document.createElement('div');
-        container.style.cssText = 'position: absolute; top: -9999px; left: -9999px; width: 1000px; background: #ffffff;';
+        container.style.cssText = 'width: 1000px; background: #ffffff;';
         container.innerHTML = globalReportHTML;
-        document.body.appendChild(container);
+        wrapper.appendChild(container);
+        document.body.appendChild(wrapper);
 
         try {
-            await waitForImages(container);
+            await prepareImagesForCanvas(container);
             const pageElements = container.querySelectorAll('.pdf-page-wrapper');
-            let jsPDFClass = window.jspdf?.jsPDF || window.jsPDF || jsPDF;
-            if (jsPDFClass) {
-                const pdf = new jsPDFClass({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-                for (let i = 0; i < pageElements.length; i++) {
-                    const canvas = await html2canvasWithTimeout(pageElements[i], { scale: 2, useCORS: true, width: 1000, height: 620 });
-                    const imgData = canvas.toDataURL('image/jpeg', 0.98);
-                    if (i > 0) pdf.addPage('a4', 'landscape');
-                    pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
-                }
-                const filename = globalReportFilename || 'Report.pdf';
-                if (typeof Android !== "undefined" && Android.savePDF) Android.savePDF(pdf.output('datauristring').split(',')[1], filename);
-                else pdf.save(filename);
+            if (!pageElements || pageElements.length === 0) {
+                throw new Error("PDF পেজ তৈরি হয়নি");
             }
-            container.remove(); toggleLoader(false); showToast("পিডিএফ ডাউনলোড সম্পন্ন!");
-        } catch (err) { container.remove(); toggleLoader(false); customAlert("PDF ডাউনলোড ব্যর্থ!"); }
+
+            const jsPDFClass = window.jspdf?.jsPDF || window.jsPDF || (typeof jsPDF !== 'undefined' ? jsPDF : null);
+            if (!jsPDFClass) {
+                throw new Error("jsPDF লাইব্রেরি লোড হয়নি");
+            }
+
+            const pdf = new jsPDFClass({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            for (let i = 0; i < pageElements.length; i++) {
+                toggleLoader(true, `PDF তৈরি হচ্ছে... (${toBnNum(i + 1)}/${toBnNum(pageElements.length)} পৃষ্ঠা)`);
+                await new Promise(r => setTimeout(r, 25));
+
+                const canvas = await html2canvasWithTimeout(
+                    pageElements[i],
+                    { scale: 2.2, useCORS: true, backgroundColor: '#ffffff', width: 1000, height: 620 },
+                    20000
+                );
+                const imgData = canvas.toDataURL('image/jpeg', 0.96);
+                if (i > 0) pdf.addPage('a4', 'landscape');
+                pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
+            }
+
+            toggleLoader(true, "PDF ফাইল সেভ হচ্ছে...");
+            await new Promise(r => setTimeout(r, 25));
+
+            const filename = (globalReportFilename || 'Report.pdf').replace(/[\\/:*?"<>|\s]+/g, '_');
+            if (typeof Android !== "undefined" && Android.savePDF) {
+                Android.savePDF(pdf.output('datauristring').split(',')[1], filename);
+            } else {
+                pdf.save(filename);
+            }
+
+            toggleLoader(false);
+            showToast("পিডিএফ ডাউনলোড সম্পন্ন!");
+        } catch (err) {
+            console.error("PDF Export Error:", err);
+            toggleLoader(false);
+            customAlert("PDF ডাউনলোড ব্যর্থ! (" + (err?.message || "ত্রুটি") + ")");
+        } finally {
+            wrapper.remove();
+        }
     }
 
     function confirmDownloadExcel() { if (globalReportRawData && globalReportRawData.length > 0) exportToExcel(globalReportRawData, globalReportFilename.replace('.pdf', '.xlsx')); }
 
     async function downloadSingleMemberPDF(targetUid) {
         if (!targetUid) return;
+        window.reportPreviewReturnTarget = 'mPage';
         toggleLoader(true);
-        const u = users[targetUid] || { name: "Member" };
-        const { data: txs } = await supabaseClient.from('transactions').select('*').eq('user_id', targetUid);
-        toggleLoader(false);
-        let reportRows = [];
-        txs?.forEach((t, idx) => { reportRows.push({ serial: idx + 1, date: t.date, id: targetUid, name: u.name, amount: `৳${t.amount}`, months: t.months, method: t.method || 'বিকাশ', trx: t.trx || '', status: 'পরিশোধিত' }); });
-        const headers = `<th style="border:1px solid #000; padding:4px;">ক্রমিক</th><th style="border:1px solid #000; padding:4px;">তারিখ</th><th style="border:1px solid #000; padding:4px;">আইডি</th><th style="border:1px solid #000; padding:4px;">নাম</th><th style="border:1px solid #000; padding:4px;">পরিমাণ</th><th style="border:1px solid #000; padding:4px;">মাস</th><th style="border:1px solid #000; padding:4px;">মাধ্যম</th><th style="border:1px solid #000; padding:4px;">বিবরণ</th>`;
-        globalReportHTML = generateChunkedPDFHTML(`${u.name} (ID: ${targetUid}) - একাউন্ট স্টেটমেন্ট`, headers, reportRows, false);
-        globalReportFilename = `Statement_${targetUid}.pdf`;
-        document.getElementById('previewKpiContainer').innerHTML = "";
-        renderModernScreenPreview(reportRows, false, false, 'prevPageContent');
-        document.getElementById('prevPageTitle').innerText = `মেম্বার স্টেটমেন্ট`;
-        showPage('adminReportPreviewPage');
-    }
+        try {
+            const u = users[targetUid] || { name: "Member" };
+            const { data: txs, error } = await supabaseClient
+                .from('transactions')
+                .select('*')
+                .eq('user_id', targetUid)
+                .order('id', { ascending: true });
 
+            toggleLoader(false);
+            if (error) return customAlert("লেনদেন লোড করতে সমস্যা হয়েছে!");
+
+            let reportRows = [];
+            globalReportRawData = [];
+            let paidCount = 0, totalAmtSum = 0;
+            const approvedTxs = [];
+
+            (txs || []).forEach((t, idx) => {
+                const isApproved = !t.status || t.status === 'Approved';
+                if (isApproved) {
+                    paidCount++;
+                    totalAmtSum += parseFloat(t.amount || 0);
+                    approvedTxs.push(t);
+                }
+                const stText = isApproved ? 'পরিশোধিত' : 'পেন্ডিং';
+                reportRows.push({
+                    serial: idx + 1,
+                    date: t.date || '---',
+                    id: targetUid,
+                    name: u.name,
+                    amount: `৳${t.amount || 0}`,
+                    months: t.months || '---',
+                    method: t.method || 'বিকাশ',
+                    trx: t.trx || 'N/A',
+                    status: stText
+                });
+                globalReportRawData.push({
+                    "ক্রমিক": idx + 1,
+                    "তারিখ": t.date || '---',
+                    "আইডি": targetUid,
+                    "নাম": u.name,
+                    "পরিমাণ": t.amount || 0,
+                    "মাস": t.months || '---',
+                    "মাধ্যম": t.method || 'বিকাশ',
+                    "Trx ID": t.trx || 'N/A',
+                    "অবস্থা": stText
+                });
+            });
+
+            const dueSummary = calculateMemberDueSummary(approvedTxs, new Date());
+            const dueCount = dueSummary.dueCount || 0;
+            const totalDueAmt = dueSummary.totalDue || 0;
+
+            const headers = `<th style="border:1px solid #000; padding:4px; width:6%;">ক্রমিক</th><th style="border:1px solid #000; padding:4px; width:10%;">তারিখ</th><th style="border:1px solid #000; padding:4px; width:9%;">আইডি</th><th style="border:1px solid #000; padding:4px; width:19%;">নাম</th><th style="border:1px solid #000; padding:4px; width:11%;">পরিমাণ</th><th style="border:1px solid #000; padding:4px; width:16%;">মাস</th><th style="border:1px solid #000; padding:4px; width:9%;">মাধ্যম</th><th style="border:1px solid #000; padding:4px; width:20%;">বিবরণ</th>`;
+            const title = `${u.name} (ID: ${targetUid}) - একাউন্ট স্টেটমেন্ট | মোট জমা: ৳${Math.round(totalAmtSum)} | বকেয়া: ৳${totalDueAmt}`;
+            globalReportHTML = generateChunkedPDFHTML(title, headers, reportRows, false);
+            globalReportFilename = `Statement_${targetUid}.pdf`;
+
+            renderPreviewKPIs(paidCount, dueCount, totalAmtSum);
+            const kpiBoxes = document.querySelectorAll('#previewKpiContainer > div');
+            if (kpiBoxes.length >= 4) {
+                kpiBoxes[0].innerHTML = `<small style="font-size:8.5px; color:#64748b;">লেনদেন</small><b style="font-size:12px; display:block;">${paidCount} টি</b>`;
+                kpiBoxes[1].innerHTML = `<small style="font-size:8.5px; color:#15803d;">পরিশোধিত</small><b style="font-size:12px; color:#15803d; display:block;">${dueSummary.paidKeysSet.size} মাস</b>`;
+                kpiBoxes[2].innerHTML = `<small style="font-size:8.5px; color:#dc2626;">বকেয়া (${dueCount} মাস)</small><b style="font-size:11.5px; color:#dc2626; display:block;">৳${totalDueAmt}</b>`;
+                kpiBoxes[3].innerHTML = `<small style="font-size:8.5px; color:#b45309;">মোট জমা</small><b style="font-size:11.5px; color:#b45309; display:block;">৳${Math.round(totalAmtSum)}</b>`;
+            }
+
+            renderModernScreenPreview(reportRows, false, false, 'prevPageContent');
+            document.getElementById('prevPageTitle').innerText = `মেম্বার স্টেটমেন্ট (${u.name})`;
+            showPage('adminReportPreviewPage');
+        } catch (e) {
+            toggleLoader(false);
+            customAlert("মেম্বার স্টেটমেন্ট তৈরিতে সমস্যা হয়েছে!");
+        }
+    }
+function goBackFromReportPreview() {
+        if (window.reportPreviewReturnTarget === 'mPage') {
+            showAdminTab('mPage', document.getElementById('tabMAdmin'));
+        } else {
+            showAdminTab('kPage', document.getElementById('tabKAdmin'));
+        }
+        showPage('adminDashboardPage');
+    }
     async function downloadDigitalIDCard(targetUid) {
         if (!targetUid || !users[targetUid]) return customAlert("তথ্য মেলেনি!");
         toggleLoader(true);
@@ -4228,6 +4540,7 @@ function updateVerifyBadge() {
     async function downloadPaymentListPDF() { confirmDownloadPDF(); }
 
     async function downloadCredentialsPDF() {
+    window.reportPreviewReturnTarget = 'kPage';
         toggleLoader(true);
         let reportRows = [], index = 1;
         getSortedUserIds().forEach(id => { const u = users[id]; if(u?.status === 'Approved' || !u?.status) reportRows.push({ serial: index++, id: id, name: u.name, pass: u.pass || '---' }); });
@@ -4780,17 +5093,33 @@ function updateVerifyBadge() {
                 fullHTML += `</tbody></table><div style="position: absolute; bottom: 10px; right: 25px; font-size: 9px; color: #64748b;">পৃষ্ঠা ${page + 1} / ${totalPages}</div></div>`;
             }
 
-            container = document.createElement('div'); container.style.cssText = 'position: absolute; top: -9999px; left: -9999px; width: 1000px; background: #ffffff;'; container.innerHTML = fullHTML;
-            document.body.appendChild(container); await waitForImages(container);
-            const pageElements = container.querySelectorAll('.pdf-page-wrapper'), jsPDFClass = window.jspdf?.jsPDF || window.jsPDF || (typeof jsPDF !== 'undefined' ? jsPDF : null);
-            if (!jsPDFClass) throw new Error("jsPDF not found");
+            wrapper = document.createElement('div');
+            wrapper.style.cssText = 'position: fixed; top: 0; left: 0; width: 0; height: 0; overflow: hidden; z-index: -1;';
+            const container = document.createElement('div');
+            container.style.cssText = 'width: 1000px; background: #ffffff;';
+            container.innerHTML = fullHTML;
+            wrapper.appendChild(container);
+            document.body.appendChild(wrapper);
+
+            await prepareImagesForCanvas(container);
+            const pageElements = container.querySelectorAll('.pdf-page-wrapper');
+            const jsPDFClass = window.jspdf?.jsPDF || window.jsPDF || (typeof jsPDF !== 'undefined' ? jsPDF : null);
+
+            if (!jsPDFClass) throw new Error("jsPDF লাইব্রেরি লোড হয়নি");
+
             const pdf = new jsPDFClass({ orientation: 'landscape', unit: 'mm', format: 'a4' });
             for (let i = 0; i < pageElements.length; i++) {
-                const canvas = await html2canvasWithTimeout(pageElements[i], { scale: 2, useCORS: true, width: 1000, height: 620 });
+                const canvas = await html2canvasWithTimeout(
+                    pageElements[i],
+                    { scale: 1.5, useCORS: true, backgroundColor: '#ffffff', width: 1000, height: 620 },
+                    20000
+                );
+                const imgData = canvas.toDataURL('image/jpeg', 0.95);
                 if (i > 0) pdf.addPage('a4', 'landscape');
-                pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', 0, 0, 297, 210);
+                pdf.addImage(imgData, 'JPEG', 0, 0, 297, 210);
             }
-            const filename = `Txn_Statement_${fromVal ? formatToDDMMYY(fromVal) : 'Start'}_to_${toVal ? formatToDDMMYY(toVal) : 'End'}.pdf`;
+
+            const filename = `Txn_Statement_${fromVal ? formatToDDMMYY(fromVal) : 'Start'}_to_${toVal ? formatToDDMMYY(toVal) : 'End'}.pdf`.replace(/[^\w.\-]/g, '_');
             if (typeof Android !== "undefined" && Android.savePDF) Android.savePDF(pdf.output('datauristring').split(',')[1], filename);
             else pdf.save(filename);
             toggleLoader(false); showToast("তারিখ অনুযায়ী স্টেটমেন্ট PDF ডাউনলোড সম্পন্ন!");
