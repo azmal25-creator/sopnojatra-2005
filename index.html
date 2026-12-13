@@ -1368,10 +1368,10 @@
             <h3 style="text-align: center; color: var(--sk-primary); font-size: 16px; margin-top:0;">সদস্য প্রোফাইল</h3>
             <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 0 15px;">
                 <div id="profilePhotoPreview" onclick="triggerPhotoChooser('profilePhotoFile','profilePhotoBase64')" title="প্রোফাইল ছবি পরিবর্তন" style="width:94px;height:94px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#e0f2fe;color:#0284c7;font-size:34px;font-weight:800;border:3px solid var(--sk-primary);box-shadow:0 3px 12px rgba(11,37,69,.14);cursor:pointer;">U</div>
-                <button type="button" class="btn" style="width:auto;min-width:150px;margin:0;padding:8px 16px;font-size:12px;" onclick="triggerPhotoChooser('profilePhotoFile','profilePhotoBase64')"><i class="fas fa-camera"></i> ছবি পরিবর্তন করুন</button>
+                <button type="button" class="btn" style="width:auto;min-width:130px;min-height:32px;height:32px;margin:0;padding:0 14px;font-size:11.5px;border-radius:9px;" onclick="triggerPhotoChooser('profilePhotoFile','profilePhotoBase64')"><i class="fas fa-camera"></i> ছবি পরিবর্তন করুন</button>
                 <input type="file" id="profilePhotoFile" accept="image/*" onchange="compressAndGetBase64(this,'profilePhotoBase64')" style="display:none;">
                 <input type="hidden" id="profilePhotoBase64">
-                <button type="button" id="saveProfilePhotoBtn" class="btn" style="width:auto;min-width:150px;margin:0;padding:8px 16px;font-size:12px;background:#047857;display:none;" onclick="saveProfilePhoto()"><i class="fas fa-save"></i> ছবি সেভ করুন</button>
+                <button type="button" id="saveProfilePhotoBtn" class="btn" style="width:auto;min-width:130px;min-height:32px;height:32px;margin:0;padding:0 14px;font-size:11.5px;border-radius:9px;background:#047857;display:none;" onclick="saveProfilePhoto()"><i class="fas fa-save"></i> ছবি সেভ করুন</button>
             </div>
             <div class="report-row"><span>সদস্যের নাম:</span> <b id="profName">---</b></div>
             <div class="report-row"><span>সদস্য আইডি:</span> <b id="profId">---</b></div>
