@@ -6044,66 +6044,6 @@ async function saveProfilePhoto() {
     document.addEventListener('touchend', finishSwipe, { passive: true });
     document.addEventListener('touchcancel', finishSwipe, { passive: true });
 })();
-
-// ==================== CUSTOM EXIT CONFIRMATION ====================
-// প্রথম Back চাপলে সতর্কবার্তা, দ্বিতীয় Back চাপলে একই customConfirm ডায়লগ।
-(function setupExitConfirmation() {
-    let backPressCount = 0;
-    let exitDialogOpen = false;
-    let allowExit = false;
-
-    if (window.history && window.history.pushState) {
-        window.history.pushState({ sjExitGuard: true }, '', window.location.href);
-    }
-
-    window.addEventListener('popstate', async function () {
-        if (allowExit) return;
-
-        if (exitDialogOpen) {
-            if (window.history && window.history.pushState) {
-                window.history.pushState({ sjExitGuard: true }, '', window.location.href);
-            }
-            return;
-        }
-
-        backPressCount++;
-
-        if (backPressCount === 1) {
-            if (typeof showToast === 'function') {
-                showToast('অ্যাপ থেকে বের হতে আবার Back চাপুন।', 'info');
-            }
-            if (window.history && window.history.pushState) {
-                window.history.pushState({ sjExitGuard: true }, '', window.location.href);
-            }
-            return;
-        }
-
-        exitDialogOpen = true;
-        const shouldExit = await customConfirm(
-            'আপনি কি অ্যাপ থেকে বের হতে চান?',
-            {
-                title: 'এক্সিট নিশ্চিত করুন',
-                subtitle: 'আপনি কি স্বপ্নযাত্রা ২০০৫ অ্যাপটি বন্ধ করতে চান?',
-                icon: '↗',
-                confirmText: 'এক্সিট করুন',
-                confirmColor: 'linear-gradient(135deg,#dc2626,#b91c1c)'
-            }
-        );
-
-        exitDialogOpen = false;
-
-        if (shouldExit) {
-            allowExit = true;
-            // Back action ইতিমধ্যে আগের history entry-তে চলে এসেছে।
-            // তাই আরেকবার history.back() করা হচ্ছে না।
-        } else {
-            backPressCount = 0;
-            if (window.history && window.history.pushState) {
-                window.history.pushState({ sjExitGuard: true }, '', window.location.href);
-            }
-        }
-    });
-})();
 </script>
 </body>
 </html>
