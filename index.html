@@ -1391,38 +1391,14 @@
             </div>
             <div class="report-row"><span>সদস্যের নাম:</span> <b id="profName">---</b></div>
             <div class="report-row"><span>সদস্য আইডি:</span> <b id="profId">---</b></div>
-            <div class="report-row"><span>মোবাইল নম্বর:</span> <b id="profPhone">---</b></div>
-            <div class="report-row"><span>নমিনির নাম:</span> <b id="profNomName">---</b></div>
-            <div class="report-row"><span>নমিনির সম্পর্ক:</span> <b id="profNomRel">---</b></div>
-            <div class="report-row" style="border-bottom:none;"><span>নমিনির মোবাইল:</span> <b id="profNomPhone">---</b></div>
+            <div class="report-row" style="border-bottom:none;"><span>মোবাইল নম্বর:</span> <b id="profPhone">---</b></div>
+        </div>
         <div class="card" style="text-align: left; padding: 18px; margin-top: 14px;">
             <h3 style="color: var(--sk-text-main); font-size: 14px; margin-top:0; text-align: center;"><i class="fas fa-user-cog" style="color:var(--sk-primary);"></i> প্রোফাইল আপডেট</h3>
             <label style="font-size: 11px; font-weight: bold; display: block; margin-top: 8px;">সদস্যের নাম:</label>
             <input type="text" id="pNameNew" placeholder="আপনার নতুন নাম">
             <label style="font-size: 11px; font-weight: bold; display: block; margin-top: 8px;">মোবাইল নম্বর:</label>
             <input type="tel" id="pPhoneNew" placeholder="আপনার নতুন মোবাইল নম্বর">
-            <label style="font-size: 11px; font-weight: bold; display: block; margin-top: 8px;">নমিনির নাম:</label>
-            <input type="text" id="pNomNameNew" placeholder="নমিনির পুরো নাম">
-            <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; align-items:start; margin-top:8px;">
-                <div style="min-width:0;">
-                    <label style="font-size: 11px; font-weight: bold; display: block; margin:0 0 4px;">নমিনির সাথে সম্পর্ক:</label>
-                    <select id="pNomRelNew" style="margin:0; width:100%; box-sizing:border-box;">
-                        <option value="">-- সম্পর্ক নির্বাচন --</option>
-                        <option value="Father">Father</option>
-                        <option value="Mother">Mother</option>
-                        <option value="Husband">Husband</option>
-                        <option value="Wife">Wife</option>
-                        <option value="Brother">Brother</option>
-                        <option value="Sister">Sister</option>
-                        <option value="Son">Son</option>
-                        <option value="Daughter">Daughter</option>
-                        <option value="Other">Other</option></select>
-                </div>
-                <div style="min-width:0;">
-                    <label style="font-size: 11px; font-weight: bold; display: block; margin:0 0 4px;">নমিনির মোবাইল নম্বর:</label>
-                    <input type="tel" id="pNomPhoneNew" placeholder="নমিনির মোবাইল নম্বর" style="margin:0; width:100%; box-sizing:border-box;">
-                </div>
-            </div>
             <label style="font-size: 11px; font-weight: bold; display: block; margin-top: 8px;">নতুন পাসওয়ার্ড:</label>
             <div style="position:relative;">
                 <input type="password" id="pNew" placeholder="নতুন পাসওয়ার্ড">
@@ -1436,8 +1412,6 @@
             <button class="btn" onclick="updateProfile()">তথ্য আপডেট করুন</button>
         </div>
         <button class="btn" style="background:#64748b !important; box-shadow:none;" onclick="handleBackPress()">ফিরে যান</button>
-    </div>
-
     </div>
 
     <!-- Developer Page -->
@@ -1524,27 +1498,9 @@
                 </div>
             </div>
 
-            <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                    <h3 style="color: var(--sk-primary); font-size: 14px; margin: 0; justify-content: flex-start;"><i class="fas fa-chart-bar"></i> বার্ষিক জমা বনাম বকেয়া চার্ট</h3>
-                    <select id="adminChartYear" onchange="renderAdminAnalyticsChart()" style="width: 86px; min-height: 34px; height: 34px; padding: 4px 8px; margin: 0; font-size: 12px; font-weight: 800; border-radius: 9px;">
-                        <option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option>
-                    </select>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px; font-size:10.5px; font-weight:700;">
-                    <div style="display:flex; gap:10px; align-items:center;">
-                        <span style="display:inline-flex; align-items:center; gap:4px; color:#047857;"><span style="width:10px; height:10px; border-radius:3px; background:#059669; display:inline-block;"></span> জমা</span>
-                        <span style="display:inline-flex; align-items:center; gap:4px; color:#dc2626;"><span style="width:10px; height:10px; border-radius:3px; background:#ef4444; display:inline-block;"></span> বকেয়া</span>
-                    </div>
-                    <span id="adminChartYearTotal" style="color:#0b2545;">মোট জমা: ৳ ০</span>
-                </div>
-                <div id="adminChartSelectedInfo" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9px; padding:6px 10px; font-size:11px; color:#334155; font-weight:700; margin-bottom:10px; text-align:center;">যেকোনো মাসের বারে ট্যাপ করে বিস্তারিত দেখুন</div>
-                <div id="adminBarChartArea" style="display:flex; align-items:flex-end; gap:8px; overflow-x:auto; padding:10px 4px 4px; border-bottom:1.5px solid #cbd5e1; min-height:165px;"></div>
-            </div>
-
             <div class="card" style="text-align: left; padding: 14px;">
                 <h3 style="color: var(--sk-primary); font-size: 14px; margin-bottom: 10px; justify-content: flex-start;">
-                    <i class="fas fa-file-invoice"></i> মাসিক রিপোর্ট
+                    <i class="fas fa-file-invoice"></i> মাসিক রিপোর্ট ও পাসওয়ার্ড ব্যাকআপ
                 </h3>
                 <div style="display: flex; gap: 8px; margin-bottom:10px;">
                     <select id="reportMonth">
@@ -1553,6 +1509,9 @@
                     <select id="reportYear"><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option></select>
                 </div>
                 <button class="btn" style="background:#0f172a;" onclick="prepareFullPDFPreview()"><i class="fas fa-file-pdf"></i> রিপোর্ট প্রিভিউ ও ডাউনলোড (PDF)</button>
+                <button class="btn" style="background:#334155; margin-top: 8px;" onclick="downloadCredentialsPDF()"><i class="fas fa-key"></i> সদস্য পাসওয়ার্ড ব্যাকআপ (PDF)</button>
+                <button class="btn" style="background: linear-gradient(135deg, #0b2545 0%, #1d4ed8 100%); margin-top: 8px;" onclick="openPasswordRecoveryPage()"><i class="fas fa-unlock-alt"></i> পাসওয়ার্ড পুনরুদ্ধার</button>
+                <button id="btnOpenAuditLog" class="btn" style="display:none; background: linear-gradient(135deg, #071930 0%, #0b2545 100%); border: 1.5px solid #d97706; margin-top: 8px;" onclick="openAdminAuditLogPage()"><i class="fas fa-user-secret" style="color:#fbbf24;"></i> অ্যাডমিন অ্যাক্টিভিটি লগ</button>
             </div>
             
             <div class="card" style="text-align: left; padding: 14px; margin-bottom: 14px;">
@@ -1624,30 +1583,6 @@
         <div id="pPage" class="admin-sub-page" style="display: none;"><div id="pList"></div></div>
 
         <div id="sPage" class="admin-sub-page" style="display: none;">
-            <div class="card" style="text-align:left; padding:16px; margin-bottom:14px;">
-                <h3 style="color:var(--sk-primary); font-size:14px; margin-top:0; justify-content:flex-start;">
-                    <i class="fas fa-shield-alt"></i> পাসওয়ার্ড ও অ্যাডমিন ব্যবস্থাপনা
-                </h3>
-                <button class="btn" style="background:#334155; margin-top: 8px;" onclick="downloadCredentialsPDF()"><i class="fas fa-key"></i> সদস্য পাসওয়ার্ড ব্যাকআপ (PDF)</button>
-                <button class="btn" style="background: linear-gradient(135deg, #0b2545 0%, #1d4ed8 100%); margin-top: 8px;" onclick="openPasswordRecoveryPage()"><i class="fas fa-unlock-alt"></i> পাসওয়ার্ড পুনরুদ্ধার</button>
-                <button id="btnOpenAuditLog" class="btn" style="display:none; background: linear-gradient(135deg, #071930 0%, #0b2545 100%); border: 1.5px solid #d97706; margin-top: 8px;" onclick="openAdminAuditLogPage()"><i class="fas fa-user-secret" style="color:#fbbf24;"></i> অ্যাডমিন অ্যাক্টিভিটি লগ</button>
-            </div>
-            <div id="superAdminBackupCard" class="card" style="display:none; text-align:left; padding:16px; margin-bottom:14px; border-top:3px solid #d97706;">
-                <h3 style="color:var(--sk-primary); font-size:14px; margin-top:0; justify-content:flex-start;">
-                    <i class="fas fa-database" style="color:#d97706;"></i> ফুল ডাটাবেজ ব্যাকআপ (Super Admin)
-                </h3>
-                <p style="font-size:11.5px; color:var(--sk-text-muted); margin:0 0 10px 0; line-height:1.5;">
-                    সকল সদস্য (নমিনি সহ), লেনদেন, অ্যাডমিন, নোটিশ ও সেটিংস এক ক্লিকেই ব্যাকআপ রাখুন।
-                </p>
-                <div style="display:flex; gap:8px;">
-                    <button type="button" class="btn" style="flex:1; margin:0; background:linear-gradient(135deg,#047857,#059669); font-size:12px;" onclick="downloadFullDatabaseBackup('excel')">
-                        <i class="fas fa-file-excel"></i> ফুল Excel ব্যাকআপ
-                    </button>
-                    <button type="button" class="btn" style="flex:1; margin:0; background:linear-gradient(135deg,#0b2545,#1d4ed8); font-size:12px;" onclick="downloadFullDatabaseBackup('json')">
-                        <i class="fas fa-file-code"></i> ফুল JSON ব্যাকআপ
-                    </button>
-                </div>
-            </div>
             <div class="card" style="text-align: left; padding: 16px; margin-bottom: 14px;">
                 <h3 id="addAdminHeaderTitle" style="color: var(--sk-primary); font-size: 14px; margin-top: 0; justify-content: flex-start;">
                     <i class="fas fa-user-shield"></i> নতুন অ্যাডমিন তৈরি
@@ -1662,22 +1597,7 @@
 
             <div class="card" style="text-align: left;">
                 <h3 style="justify-content: flex-start;"><i class="fas fa-user-plus"></i> ম্যানুয়াল সদস্য এন্ট্রি</h3>
-                <input type="text" id="newMName" placeholder="নাম ইংরেজিতে"><input type="text" id="newMId" placeholder="পরিচিতি নম্বর"><input type="tel" id="newMPhone" placeholder="মোবাইল নম্বর"><input type="text" id="newMPass" placeholder="পাসওয়ার্ড">
-                <input type="text" id="newMNomName" placeholder="নমিনির নাম">
-                <select id="newMNomRel" style="margin-top:8px;">
-                    <option value="">-- সম্পর্ক নির্বাচন --</option>
-                    <option value="Father">Father</option>
-                    <option value="Mother">Mother</option>
-                    <option value="Husband">Husband</option>
-                    <option value="Wife">Wife</option>
-                    <option value="Brother">Brother</option>
-                    <option value="Sister">Sister</option>
-                    <option value="Son">Son</option>
-                    <option value="Daughter">Daughter</option>
-                    <option value="Other">Other</option>
-                </select>
-                <input type="tel" id="newMNomPhone" placeholder="নমিনির মোবাইল নম্বর">
-                <button class="btn" onclick="manualRegister()">সদস্য যোগ করুন</button>
+                <input type="text" id="newMName" placeholder="নাম ইংরেজিতে"><input type="text" id="newMId" placeholder="পরিচিতি নম্বর"><input type="tel" id="newMPhone" placeholder="মোবাইল নম্বর"><input type="text" id="newMPass" placeholder="পাসওয়ার্ড"><button class="btn" onclick="manualRegister()">সদস্য যোগ করুন</button>
             </div>
             <div class="card" style="text-align: left;">
                 <h3 style="justify-content: flex-start;"><i class="fas fa-wallet"></i> পেমেন্ট নম্বর পরিবর্তন</h3>
@@ -1741,46 +1661,19 @@
                         <input type="tel" id="editPhone" style="min-height: 36px; height: 36px; padding: 6px 10px; margin: 2px 0 0; font-size: 12.5px; border-radius: 9px;">
                     </div>
                 </div>
-                <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: start !important; margin-bottom: 9px;">
-                    <div style="min-width:0; align-self:start;">
-                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; line-height:14px; display:block; margin:0;">পাসওয়ার্ড:</small>
-                        <div style="position:relative; margin-top:2px; width:100%;">
-                            <input type="password" id="editPass" autocomplete="off" style="min-height:36px; height:36px; padding:6px 38px 6px 10px; margin:0; font-size:12.5px; border-radius:9px; width:100%; box-sizing:border-box;">
-                            <i id="editPassEye" class="fas fa-eye" role="button" aria-label="পাসওয়ার্ড দেখুন" onclick="toggleAdminMemberPassword()" style="position:absolute; right:11px; top:50%; transform:translateY(-50%); cursor:pointer; color:#64748b; font-size:15px;"></i>
-                        </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; margin-bottom: 9px;">
+                    <div>
+                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">পাসওয়ার্ড:</small>
+                        <input type="text" id="editPass" style="min-height: 36px; height: 36px; padding: 6px 10px; margin: 2px 0 0; font-size: 12.5px; border-radius: 9px;">
                     </div>
-                    <div style="min-width:0; align-self:start; display:flex; flex-direction:column; justify-content:flex-start; margin:0; padding:0;">
-                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; line-height:14px; display:block; margin:0;">প্রোফাইল ছবি:</small>
-                        <div class="photo-picker-box" style="background: #ffffff; border: 1px dashed var(--sk-primary); height: 36px; min-height:36px; box-sizing:border-box; flex:0 0 36px; border-radius: 9px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; margin: 2px 0 0; width:100%;" onclick="triggerPhotoChooser('editPhotoFile', 'editPhotoBase64')">
+                    <div>
+                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">প্রোফাইল ছবি:</small>
+                        <div class="photo-picker-box" style="background: #ffffff; border: 1px dashed var(--sk-primary); height: 36px; border-radius: 9px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 2px;" onclick="triggerPhotoChooser('editPhotoFile', 'editPhotoBase64')">
                             <i class="fas fa-camera" style="font-size: 11px; color: var(--sk-primary);"></i>
                             <span style="font-size: 11px; font-weight: 700; color: var(--sk-primary);">ছবি আপলোড</span>
                         </div>
                         <input type="file" id="editPhotoFile" accept="image/*" onchange="compressAndGetBase64(this, 'editPhotoBase64')" style="display: none;">
                         <input type="hidden" id="editPhotoBase64">
-                    </div>
-              </div>                                  
-                <div style="margin-bottom: 7px;">
-                    <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">নমিনির নাম:</small>
-                    <input type="text" id="editNomName" placeholder="নমিনির নাম" style="min-height: 36px; height: 36px; padding: 6px 10px; margin: 2px 0 0; font-size: 12.5px; border-radius: 9px; width:100%; box-sizing:border-box;">
-                </div>
-                <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin-bottom:9px; align-items:start;">
-                    <div style="min-width:0;">
-                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">নমিনির সম্পর্ক:</small>
-                        <select id="editNomRel" style="min-height: 36px; height: 36px; padding: 6px 8px; margin: 2px 0 0; font-size: 12.5px; border-radius: 9px; width:100%; box-sizing:border-box;">
-                            <option value="">-- সম্পর্ক নির্বাচন --</option>
-                        <option value="Father">Father</option>
-                        <option value="Mother">Mother</option>
-                        <option value="Husband">Husband</option>
-                        <option value="Wife">Wife</option>
-                        <option value="Brother">Brother</option>
-                        <option value="Sister">Sister</option>
-                        <option value="Son">Son</option>
-                        <option value="Daughter">Daughter</option>
-                        <option value="Other">Other</option></select>
-                    </div>
-                    <div style="min-width:0;">
-                        <small style="color: var(--sk-text-muted); font-size: 10.5px; font-weight: 700; display: block;">নমিনির মোবাইল নম্বর:</small>
-                        <input type="tel" id="editNomPhone" placeholder="নমিনির মোবাইল নম্বর" style="min-height: 36px; height: 36px; padding: 6px 8px; margin: 2px 0 0; font-size: 12.5px; border-radius: 9px; width:100%; box-sizing:border-box;">
                     </div>
                 </div>
                 <button class="btn" style="margin: 0; min-height: 38px; padding: 8px; font-size: 12.5px;" onclick="updateProfileAdmin()"><i class="fas fa-save"></i> তথ্য সেভ করুন</button>
@@ -2003,7 +1896,7 @@
                 <button class="btn" style="flex: 1; margin-top:0;" onclick="saveTxnEdit()">সংরক্ষণ</button>
                 <button class="btn" style="background: #64748b; flex: 1; box-shadow: none; margin-top:0;" onclick="openKhata(editingUid)">বাতিল</button>
             </div>
-            <button type="button" class="btn" style="background:#dc2626; margin-top:12px; white-space:nowrap; font-size:12px; padding:12px 6px;" onclick="deleteAdminTxn()"><i class="fas fa-trash-alt"></i> ভুল লেনদেন ডিলিট করুন (ব্যালেন্স সমন্বয়সহ)</button>
+            <button type="button" class="btn" style="background: #dc2626; margin-top: 12px;" onclick="deleteAdminTxn()"><i class="fas fa-trash-alt"></i> ভুল লেনদেন ডিলিট করুন (ব্যালেন্স সমন্বয়সহ)</button>
         </div>
     </div>
 
@@ -3475,12 +3368,6 @@ const profilePhoto = document.getElementById('profilePhotoPreview');
                 document.getElementById('profName').innerText = u.name;
                 document.getElementById('profId').innerText = curId;
                 document.getElementById('profPhone').innerText = u.phone || "---";
-          document.getElementById('profNomName').innerText = u.nominee_name || "---";
-                document.getElementById('profNomRel').innerText = u.nominee_relation || "---";
-                document.getElementById('profNomPhone').innerText = u.nominee_phone || "---";
-                document.getElementById('pNomNameNew').placeholder = u.nominee_name || "নমিনির পুরো নাম";
-                setNomineeRelationSelect("pNomRelNew", u.nominee_relation);
-                document.getElementById('pNomPhoneNew').placeholder = u.nominee_phone || "নমিনির মোবাইল নম্বর";      
                 document.getElementById('pNameNew').placeholder = u.name;
                 document.getElementById('pPhoneNew').placeholder = u.phone || "আপনার নতুন মোবাইল নম্বর";
             }
@@ -3549,8 +3436,7 @@ const profilePhoto = document.getElementById('profilePhotoPreview');
             initRunningMonthSelectors();
             const auditBtn = document.getElementById('btnOpenAuditLog');
             if (auditBtn) auditBtn.style.display = (curId === SUPER_ADMIN_ID) ? 'inline-flex' : 'none';
-const backupCard = document.getElementById('superAdminBackupCard');
-            if (backupCard) backupCard.style.display = (curId === SUPER_ADMIN_ID) ? 'block' : 'none';
+
             const { data: allUsers } = await supabaseClient.from('users').select('*');
             const { data: txs } = await supabaseClient.from('transactions').select('id, user_id, months, date, status, trx, amount').eq('status', 'Approved');
 
@@ -3603,7 +3489,6 @@ const backupCard = document.getElementById('superAdminBackupCard');
             const { data: paySettings } = await supabaseClient.from('settings').select('*').eq('key', 'payment_number').single();
             if(paySettings) document.getElementById('payNumInput').value = paySettings.value || "01675564435";
 
-            await renderAdminAnalyticsChart();
             fetchAndRenderAdmins();
         } catch (e) { console.error(e); }
     }
@@ -3623,7 +3508,7 @@ const backupCard = document.getElementById('superAdminBackupCard');
                 const u = users[adminId] || { name: (adminId === SUPER_ADMIN_ID ? "MD AZMOL HOSSAIN" : "অ্যাডমিন") };
                 const isTargetSuper = (adminId === SUPER_ADMIN_ID);
                 let rightActionHTML = isTargetSuper
-                    ? `<span style="background: #e0f2fe; color: #0284c7; padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 800;">SUPER ADMIN</span>`
+                    ? `<span style="background: #e0f2fe; color: #0284c7; padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 800;">SUPER</span>`
                     : (isCurrentSuper ? `<div onclick="removeAdminRole('${adminId}')" style="width: 32px; height: 32px; border-radius: 8px; background: #dc2626; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer;"><i class="fas fa-trash-alt" style="font-size: 13px;"></i></div>` : `<span style="background: #f1f5f9; color: var(--sk-text-muted); padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 700;">অ্যাডমিন</span>`);
 
                 html += `<div style="background: #ffffff; border: 1px solid var(--sk-border); border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;"><div><b style="font-size: 13px; color: var(--sk-text-main);">${u.name}</b><small style="color: var(--sk-text-muted); font-size: 11px; display:block;">ID: ${adminId}</small></div><div>${rightActionHTML}</div></div>`;
@@ -3731,195 +3616,6 @@ const backupCard = document.getElementById('superAdminBackupCard');
             document.getElementById('selMonthUnpaidCount').innerText = toBn(unpaidCount) + " জন";
         } catch (e) { console.error("Summary error:", e); }
     }
-    async function renderAdminAnalyticsChart() {
-        const area = document.getElementById('adminBarChartArea');
-        const yearSel = document.getElementById('adminChartYear');
-        const totalEl = document.getElementById('adminChartYearTotal');
-        const infoEl = document.getElementById('adminChartSelectedInfo');
-        if (!area || !yearSel) return;
-
-        if (!yearSel.dataset.userInit) {
-            const cy = new Date().getFullYear().toString();
-            if (![...yearSel.options].some(o => o.value === cy)) {
-                const opt = document.createElement('option'); opt.value = cy; opt.text = cy; yearSel.appendChild(opt);
-            }
-            yearSel.value = cy;
-            yearSel.dataset.userInit = "1";
-        }
-
-        const selYearNum = parseInt(yearSel.value || new Date().getFullYear(), 10);
-        const bnMonths = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
-        const shortBn = ["জানু", "ফেব", "মার্চ", "এপ্রি", "মে", "জুন", "জুল", "আগ", "সেপ্টে", "অক্টো", "নভে", "ডিসে"];
-        const bnToEn = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-        const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-        const fmtK = v => v >= 1000 ? `${toBn(Math.round(v / 100) / 10)}k` : toBn(Math.round(v));
-
-        try {
-            const { data: txs = [] } = await supabaseClient.from('transactions').select('user_id, amount, months, date, status').eq('status', 'Approved');
-            const monthCollected = new Array(12).fill(0);
-            const monthPaidSets = Array.from({ length: 12 }, () => new Set());
-
-            (txs || []).forEach(t => {
-                const mStr = (t.months || "").toString(), dStr = bnToEn(t.date || "").trim();
-                let txYear = selYearNum, txDateMonthIdx = -1;
-                let dm = dStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-                if (dm) { txDateMonthIdx = parseInt(dm[2], 10) - 1; txYear = parseInt(dm[3], 10); }
-                else {
-                    let ym = dStr.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
-                    if (ym) { txYear = parseInt(ym[1], 10); txDateMonthIdx = parseInt(ym[2], 10) - 1; }
-                    else { let yOnly = dStr.match(/20\d{2}/); if (yOnly) txYear = parseInt(yOnly[0], 10); }
-                }
-                const explicitYearMatch = bnToEn(mStr).match(/20\d{2}/);
-                const explicitYear = explicitYearMatch ? parseInt(explicitYearMatch[0], 10) : null;
-                const matched = [];
-                bnMonths.forEach((m, mIdx) => {
-                    if (!mStr.includes(m)) return;
-                    let targetYear = explicitYear || txYear;
-                    if (!explicitYear) {
-                        if (txYear === 2026 && mIdx < 6) targetYear = 2027;
-                        else if (txDateMonthIdx >= 10 && mIdx <= 2) targetYear = txYear + 1;
-                        else if (txDateMonthIdx >= 0 && txDateMonthIdx <= 1 && mIdx >= 9) targetYear = txYear - 1;
-                        if (targetYear < 2026) targetYear = 2026;
-                    }
-                    matched.push({ year: targetYear, idx: mIdx });
-                });
-                if (matched.length === 0 && txDateMonthIdx >= 0) matched.push({ year: txYear, idx: txDateMonthIdx });
-                const share = parseFloat(t.amount || 0) / (matched.length || 1);
-                matched.forEach(item => {
-                    if (item.year === selYearNum) {
-                        monthCollected[item.idx] += share;
-                        if (t.user_id) monthPaidSets[item.idx].add(t.user_id.toString().trim().toLowerCase());
-                    }
-                });
-            });
-
-            let approvedTotal = 0;
-            for (let id in users) {
-                const u = users[id];
-                if (u && (u.status === "Approved" || !u.status || u.status.toLowerCase() === "approved")) approvedTotal++;
-            }
-
-            const startIdx = (selYearNum === 2026) ? 6 : 0;
-            const now = new Date();
-            const curY = now.getFullYear(), curM = now.getMonth();
-            const items = [];
-            let maxVal = 1000, yearlyCol = 0;
-
-            for (let i = startIdx; i < 12; i++) {
-                const col = Math.round(monthCollected[i]);
-                const paidCnt = monthPaidSets[i].size;
-                const unpaidCnt = Math.max(0, approvedTotal - paidCnt);
-                const isFuture = (selYearNum > curY) || (selYearNum === curY && i > curM);
-                const due = isFuture ? 0 : (unpaidCnt * 1000);
-                yearlyCol += col;
-                if (col > maxVal) maxVal = col;
-                if (due > maxVal) maxVal = due;
-                items.push({ idx: i, name: bnMonths[i], short: shortBn[i], col, due, paidCnt, unpaidCnt });
-            }
-
-            if (totalEl) totalEl.innerText = `বার্ষিক জমা: ৳${yearlyCol.toLocaleString('bn-BD')}`;
-            area.innerHTML = items.map(it => {
-                const colH = Math.max(it.col > 0 ? 8 : 2, Math.round((it.col / maxVal) * 105));
-                const dueH = Math.max(it.due > 0 ? 8 : 2, Math.round((it.due / maxVal) * 105));
-                return `
-                    <div onclick="document.getElementById('adminChartSelectedInfo').innerHTML='<b style=color:#0b2545>${it.name} ${selYearNum}:</b> <span style=color:#047857>জমা ৳${it.col.toLocaleString('bn-BD')} (${toBn(it.paidCnt)} জন)</span> • <span style=color:#dc2626>বকেয়া ৳${it.due.toLocaleString('bn-BD')} (${toBn(it.unpaidCnt)} জন)</span>'" style="flex:1; min-width:44px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; cursor:pointer; padding:2px;">
-                        <div style="display:flex; align-items:flex-end; gap:3px; height:125px;">
-                            <div style="display:flex; flex-direction:column; align-items:center;">
-                                <small style="font-size:8.5px; font-weight:800; color:#047857; margin-bottom:2px;">${fmtK(it.col)}</small>
-                                <div style="width:13px; height:${colH}px; background:linear-gradient(180deg,#10b981,#047857); border-radius:4px 4px 0 0;"></div>
-                            </div>
-                            <div style="display:flex; flex-direction:column; align-items:center;">
-                                <small style="font-size:8.5px; font-weight:800; color:#dc2626; margin-bottom:2px;">${fmtK(it.due)}</small>
-                                <div style="width:13px; height:${dueH}px; background:linear-gradient(180deg,#f87171,#dc2626); border-radius:4px 4px 0 0;"></div>
-                            </div>
-                        </div>
-                        <span style="font-size:10px; font-weight:800; color:#475569; margin-top:5px;">${it.short}</span>
-                    </div>`;
-            }).join('');
-
-            if (infoEl && items.length > 0) {
-                const def = items.find(x => x.idx === curM && selYearNum === curY) || items[items.length - 1];
-                infoEl.innerHTML = `<b style="color:#0b2545">${def.name} ${selYearNum}:</b> <span style="color:#047857">জমা ৳${def.col.toLocaleString('bn-BD')} (${toBn(def.paidCnt)} জন)</span> • <span style="color:#dc2626">বকেয়া ৳${def.due.toLocaleString('bn-BD')} (${toBn(def.unpaidCnt)} জন)</span>`;
-            }
-        } catch (e) { console.error("Chart Error:", e); }
-    }
-
-    async function downloadFullDatabaseBackup(format = 'excel') {
-        if (curId !== SUPER_ADMIN_ID) return customAlert("শুধুমাত্র সুপার অ্যাডমিন এই ব্যাকআপ নিতে পারবেন!");
-        toggleLoader(true, "সম্পূর্ণ ডাটাবেজ ব্যাকআপ তৈরি হচ্ছে...");
-        try {
-            const [uRes, txRes, admRes, notRes, pushRes, setRes] = await Promise.all([
-                supabaseClient.from('users').select('*'),
-                supabaseClient.from('transactions').select('*').order('id', { ascending: true }),
-                supabaseClient.from('admins').select('*'),
-                supabaseClient.from('notices').select('*').order('id', { ascending: false }),
-                supabaseClient.from('push_notifications').select('*').order('id', { ascending: false }),
-                supabaseClient.from('settings').select('*')
-            ]);
-            let logsData = [];
-            try { const { data: lg } = await supabaseClient.from('admin_logs').select('*').order('id', { ascending: false }); if (lg) logsData = lg; } catch (e) {}
-
-            const stamp = new Date().toISOString().slice(0, 10);
-            if (format === 'json') {
-                const backupObj = {
-                    exported_at: new Date().toISOString(),
-                    society: "স্বপ্নযাত্রা ২০০৫ সমবায় সমিতি",
-                    users: uRes.data || [],
-                    transactions: txRes.data || [],
-                    admins: admRes.data || [],
-                    notices: notRes.data || [],
-                    push_notifications: pushRes.data || [],
-                    settings: setRes.data || [],
-                    admin_logs: logsData
-                };
-                const jsonStr = JSON.stringify(backupObj, null, 2);
-                const filename = `Sopnojatra_Full_Backup_${stamp}.json`;
-                if (typeof Android !== "undefined" && Android.savePDF) {
-                    const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
-                    Android.savePDF(base64, filename);
-                } else {
-                    const blob = new Blob([jsonStr], { type: 'application/json' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a'); a.href = url; a.download = filename;
-                    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                }
-                logAdminActivity('ফুল ডাটাবেজ ব্যাকআপ', 'System', 'JSON ব্যাকআপ ডাউনলোড');
-                toggleLoader(false);
-                showToast("সম্পূর্ণ JSON ব্যাকআপ ডাউনলোড হয়েছে!");
-            } else {
-                const wb = XLSX.utils.book_new();
-                const cleanUsers = (uRes.data || []).map(u => ({
-                    "ID": u.id, "Name": u.name, "Phone": u.phone || '', "Password": u.pass || '',
-                    "Balance": u.balance || 0, "Loan": u.loan || 0, "Dues": u.dues || 0, "Status": u.status || '',
-                    "Nominee_Name": u.nominee_name || '', "Nominee_Relation": u.nominee_relation || '', "Nominee_Phone": u.nominee_phone || '',
-                    "Has_Photo": u.avatar_url ? 'Yes' : 'No'
-                }));
-                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(cleanUsers.length ? cleanUsers : [{ Info: 'Empty' }]), "Members");
-                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet((txRes.data || []).length ? txRes.data : [{ Info: 'Empty' }]), "Transactions");
-                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet((notRes.data || []).length ? notRes.data : [{ Info: 'Empty' }]), "Notices");
-                XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([...(admRes.data || []).map(a => ({ Type: 'Admin', Key: a.id, Value: 'Admin' })), ...(setRes.data || []).map(s => ({ Type: 'Setting', Key: s.key, Value: s.value }))]), "Admins_Settings");
-
-                const buf = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-                const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-                const filename = `Sopnojatra_Full_Backup_${stamp}.xlsx`;
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const uri = e.target.result;
-                    if (typeof Android !== "undefined" && Android.savePDF) Android.savePDF(uri.split(',')[1], filename);
-                    else { const a = document.createElement('a'); a.href = uri; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); }
-                    logAdminActivity('ফুল ডাটাবেজ ব্যাকআপ', 'System', 'Excel ব্যাকআপ ডাউনলোড');
-                    toggleLoader(false);
-                    showToast("সম্পূর্ণ Excel ব্যাকআপ ডাউনলোড হয়েছে!");
-                };
-                reader.readAsDataURL(blob);
-            }
-        } catch (err) {
-            console.error(err);
-            toggleLoader(false);
-            customAlert("ব্যাকআপ তৈরিতে সমস্যা হয়েছে! (" + (err?.message || "ত্রুটি") + ")");
-        }
-    }
 
     function getSortedUserIds() { return users ? Object.keys(users).sort((a, b) => a.localeCompare(b, undefined, {numeric: true, sensitivity: 'base'})) : []; }
 
@@ -4015,16 +3711,6 @@ const backupCard = document.getElementById('superAdminBackupCard');
         setTimeout(() => { backdrop?.remove(); sheet?.remove(); }, 220);
     }    
 
-    function toggleAdminMemberPassword() {
-        const pass = document.getElementById('editPass');
-        const eye = document.getElementById('editPassEye');
-        if (!pass || !eye) return;
-        const show = pass.type === 'password';
-        pass.type = show ? 'text' : 'password';
-        eye.className = show ? 'fas fa-eye-slash' : 'fas fa-eye';
-        eye.setAttribute('aria-label', show ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখুন');
-    }
-
     function openMemberDetails(id) {
         activeId = id; const u = users[id]; if(!u) return;
         const info = (window.userDueInfoMap && window.userDueInfoMap[id.toString().trim().toLowerCase()]) || {};
@@ -4039,13 +3725,7 @@ const backupCard = document.getElementById('superAdminBackupCard');
         document.getElementById('editId').value = id;
         document.getElementById('editPhone').value = u.phone || "";
         document.getElementById('editPass').value = u.pass || "";
-        document.getElementById('editPass').type = 'password';
-        document.getElementById('editPassEye').className = 'fas fa-eye';
-        document.getElementById('editPassEye').setAttribute('aria-label', 'পাসওয়ার্ড দেখুন');
         document.getElementById('editPhotoBase64').value = u.avatar_url || "";
-        document.getElementById('editNomName').value = u.nominee_name || "";
-        setNomineeRelationSelect("editNomRel", u.nominee_relation);
-        document.getElementById('editNomPhone').value = u.nominee_phone || "";
         const delBtn = document.getElementById('btnDeleteMember');
         if (delBtn) delBtn.style.display = (curId === SUPER_ADMIN_ID) ? 'block' : 'none';
         showPage('adminMemberDetPage');
@@ -4422,20 +4102,16 @@ const backupCard = document.getElementById('superAdminBackupCard');
     }
 
     async function manualRegister() { 
-        const n = document.getElementById('newMName').value.trim(), i = document.getElementById('newMId').value.trim(), ph = document.getElementById('newMPhone').value.trim(), p = document.getElementById('newMPass').value.trim();
-        const nomineeName = document.getElementById('newMNomName').value.trim();
-        const nomineeRelation = document.getElementById('newMNomRel').value;
-        const nomineePhone = document.getElementById('newMNomPhone').value.trim();
+        const n = document.getElementById('newMName').value.trim(), i = document.getElementById('newMId').value.trim(), ph = document.getElementById('newMPhone').value.trim(), p = document.getElementById('newMPass').value.trim(); 
         if(!n || !i || !p) return customAlert("সব তথ্য দিন!");
         toggleLoader(true);
-        const { error } = await supabaseClient.from('users').insert([{ id: i, name: n, phone: ph, pass: p, nominee_name: nomineeName, nominee_relation: nomineeRelation, nominee_phone: nomineePhone, balance: 0, loan: 0, dues: 0, status: 'Approved' }]);
+        const { error } = await supabaseClient.from('users').insert([{ id: i, name: n, phone: ph, pass: p, balance: 0, loan: 0, dues: 0, status: 'Approved' }]);
         toggleLoader(false);
         if(error) customAlert("সদস্য যোগ ব্যর্থ!");
         else {
             logAdminActivity('ম্যানুয়াল সদস্য এন্ট্রি', i, `${n}-কে সরাসরি সদস্য করা হয়েছে`);
             showToast("সদস্য যোগ হয়েছে!");
             document.getElementById('newMName').value = ""; document.getElementById('newMId').value = ""; document.getElementById('newMPhone').value = ""; document.getElementById('newMPass').value = "";
-            document.getElementById('newMNomName').value = ""; document.getElementById('newMNomRel').value = ""; document.getElementById('newMNomPhone').value = "";
             refreshAdminData();
         }
     }
@@ -4495,24 +4171,8 @@ async function saveProfilePhoto() {
         await refreshUserData();
     }
     
-    function setNomineeRelationSelect(selectId, relation) {
-        const select = document.getElementById(selectId);
-        if (!select) return;
-        const rawValue = (relation || "").toString().trim();
-        const relationMap = {"পিতা":"Father", "মাতা":"Mother", "স্বামী":"Husband", "স্ত্রী":"Wife", "ভাই":"Brother", "বোন":"Sister", "ছেলে":"Son", "মেয়ে":"Daughter", "মেয়ে":"Daughter", "অন্যান্য":"Other"};
-        const value = relationMap[rawValue] || rawValue;
-        if (value && !Array.from(select.options).some(option => option.value === value)) {
-            const legacyOption = document.createElement("option");
-            legacyOption.value = value;
-            legacyOption.textContent = value;
-            select.appendChild(legacyOption);
-        }
-        select.value = value;
-    }
-
     async function updateProfile() {
         const newName = document.getElementById('pNameNew').value.trim(), newPhone = document.getElementById('pPhoneNew').value.trim();
-        const newNomName = document.getElementById('pNomNameNew').value.trim(), newNomRel = document.getElementById('pNomRelNew').value.trim(), newNomPhone = document.getElementById('pNomPhoneNew').value.trim();
         const newPass = document.getElementById('pNew').value, oldPass = document.getElementById('pOld').value;
         if(!oldPass) return customAlert("বর্তমান পাসওয়ার্ড দিন!");
         toggleLoader(true);
@@ -4522,34 +4182,26 @@ async function saveProfilePhoto() {
         let updateObj = {};
         if(newName) updateObj['name'] = newName;
         if(newPhone) updateObj['phone'] = newPhone;
-        if(newNomName) updateObj['nominee_name'] = newNomName;
-        if(newNomRel) updateObj['nominee_relation'] = newNomRel;
-        if(newNomPhone) updateObj['nominee_phone'] = newNomPhone;
         if(newPass) updateObj['pass'] = newPass;
         if(Object.keys(updateObj).length === 0) { toggleLoader(false); return customAlert("পরিবর্তনের জন্য নতুন তথ্য লিখুন!"); }
 
-        const { error } = await supabaseClient.from('users').update(updateObj).eq('id', curId);
-        toggleLoader(false);
-        if (error) return customAlert("আপডেট ব্যর্থ! " + (error.message || ""));
-        showToast("প্রোফাইল আপডেট হয়েছে!");
-        ['pNameNew','pPhoneNew','pNomNameNew','pNomRelNew','pNomPhoneNew','pNew','pOld'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+        await supabaseClient.from('users').update(updateObj).eq('id', curId);
+        toggleLoader(false); showToast("প্রোফাইল আপডেট হয়েছে!");
+        document.getElementById('pNameNew').value = ""; document.getElementById('pPhoneNew').value = ""; document.getElementById('pNew').value = ""; document.getElementById('pOld').value = "";
         refreshUserData();
     }
 
     async function updateProfileAdmin() {
         const editName = document.getElementById('editName').value.trim(), editId = document.getElementById('editId').value.trim();
         const editPhone = document.getElementById('editPhone').value.trim(), editPass = document.getElementById('editPass').value.trim();
-        const editNomName = document.getElementById('editNomName').value.trim(), editNomRel = document.getElementById('editNomRel').value.trim(), editNomPhone = document.getElementById('editNomPhone').value.trim();
         const editAvatar = document.getElementById('editPhotoBase64').value.trim();
         if(!editName || !editId || !editPass) return customAlert("সব তথ্য দিন!");
         toggleLoader(true);
-        let updateData = { id: editId, name: editName, phone: editPhone, pass: editPass, nominee_name: editNomName, nominee_relation: editNomRel, nominee_phone: editNomPhone };
+        let updateData = { id: editId, name: editName, phone: editPhone, pass: editPass };
         if(editAvatar) updateData.avatar_url = editAvatar;
-        const { error } = await supabaseClient.from('users').update(updateData).eq('id', activeId);
-        toggleLoader(false);
-        if (error) return customAlert("আপডেট ব্যর্থ! " + (error.message || ""));
+        await supabaseClient.from('users').update(updateData).eq('id', activeId);
         logAdminActivity('সদস্য প্রোফাইল আপডেট', editId, `নাম: ${editName}`);
-        showToast("তথ্য আপডেট হয়েছে!");
+        toggleLoader(false); showToast("তথ্য আপডেট হয়েছে!");
         activeId = editId; refreshAdminData(); openMemberDetails(activeId);
     }
 
@@ -6043,66 +5695,6 @@ async function saveProfilePhoto() {
 
     document.addEventListener('touchend', finishSwipe, { passive: true });
     document.addEventListener('touchcancel', finishSwipe, { passive: true });
-})();
-
-// ==================== CUSTOM EXIT CONFIRMATION ====================
-// প্রথম Back চাপলে সতর্কবার্তা, দ্বিতীয় Back চাপলে একই customConfirm ডায়লগ।
-(function setupExitConfirmation() {
-    let backPressCount = 0;
-    let exitDialogOpen = false;
-    let allowExit = false;
-
-    if (window.history && window.history.pushState) {
-        window.history.pushState({ sjExitGuard: true }, '', window.location.href);
-    }
-
-    window.addEventListener('popstate', async function () {
-        if (allowExit) return;
-
-        if (exitDialogOpen) {
-            if (window.history && window.history.pushState) {
-                window.history.pushState({ sjExitGuard: true }, '', window.location.href);
-            }
-            return;
-        }
-
-        backPressCount++;
-
-        if (backPressCount === 1) {
-            if (typeof showToast === 'function') {
-                showToast('অ্যাপ থেকে বের হতে আবার Back চাপুন।', 'info');
-            }
-            if (window.history && window.history.pushState) {
-                window.history.pushState({ sjExitGuard: true }, '', window.location.href);
-            }
-            return;
-        }
-
-        exitDialogOpen = true;
-        const shouldExit = await customConfirm(
-            'আপনি কি অ্যাপ থেকে বের হতে চান?',
-            {
-                title: 'এক্সিট নিশ্চিত করুন',
-                subtitle: 'আপনি কি স্বপ্নযাত্রা ২০০৫ অ্যাপটি বন্ধ করতে চান?',
-                icon: '↗',
-                confirmText: 'এক্সিট করুন',
-                confirmColor: 'linear-gradient(135deg,#dc2626,#b91c1c)'
-            }
-        );
-
-        exitDialogOpen = false;
-
-        if (shouldExit) {
-            allowExit = true;
-            // Back action ইতিমধ্যে আগের history entry-তে চলে এসেছে।
-            // তাই আরেকবার history.back() করা হচ্ছে না।
-        } else {
-            backPressCount = 0;
-            if (window.history && window.history.pushState) {
-                window.history.pushState({ sjExitGuard: true }, '', window.location.href);
-            }
-        }
-    });
 })();
 </script>
 </body>
