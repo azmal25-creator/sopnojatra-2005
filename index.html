@@ -2003,7 +2003,7 @@
                 <button class="btn" style="flex: 1; margin-top:0;" onclick="saveTxnEdit()">সংরক্ষণ</button>
                 <button class="btn" style="background: #64748b; flex: 1; box-shadow: none; margin-top:0;" onclick="openKhata(editingUid)">বাতিল</button>
             </div>
-            <button type="button" class="btn" style="background: #dc2626; margin-top: 12px;" onclick="deleteAdminTxn()"><i class="fas fa-trash-alt"></i> ভুল লেনদেন ডিলিট করুন (ব্যালেন্স সমন্বয়সহ)</button>
+            <button type="button" class="btn" style="background:#dc2626; margin-top:12px; white-space:nowrap; font-size:12px; padding:12px 6px;" onclick="deleteAdminTxn()"><i class="fas fa-trash-alt"></i> ভুল লেনদেন ডিলিট করুন (ব্যালেন্স সমন্বয়সহ)</button>
         </div>
     </div>
 
@@ -3114,7 +3114,20 @@
         else { showPage('homePage'); }
     }
 
-    function exitApp() {
+    async function exitApp() {
+        const confirmExit = await customConfirm(
+            "আপনি কি স্বপ্নযাত্রা ২০০৫ অ্যাপ থেকে বের হতে চান?",
+            {
+                title: "অ্যাপ বন্ধ করুন",
+                subtitle: "আপনি কি নিশ্চিত?",
+                icon: "🚪",
+                confirmText: "হ্যাঁ, বের হব",
+                confirmColor: "linear-gradient(135deg,#dc2626,#b91c1c)"
+            }
+        );
+
+        if (!confirmExit) return;
+
         if (typeof Android !== "undefined" && Android.exitApp) Android.exitApp();
         else if (typeof Android !== "undefined" && Android.finish) Android.finish();
     }
